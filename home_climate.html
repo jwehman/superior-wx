@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Climate</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+
+<style>
+:root {
+    color-scheme: light;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #172331;
+    --muted: #64748b;
+    --border: #dce3eb;
+    --blue: #2563eb;
+    --green: #16834b;
+    --orange: #ea580c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", Arial, sans-serif;
+}
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 16px;
+}
+
+h1 { margin: 12px 0 5px; font-size: 28px; }
+h2 { font-size: 20px; margin: 26px 0 12px; }
+h3 { font-size: 16px; margin: 0 0 14px; }
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+nav a, button {
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 13px;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+nav a.active, button.active {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    min-width: 0;
+}
+
+.label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 7px;
+}
+
+.value {
+    font-size: 25px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.detail {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr));
+    gap: 14px;
+}
+
+.chartbox {
+    position: relative;
+    height: 310px;
+}
+
+.wide { grid-column: 1 / -1; }
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.tablewrap { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+}
+
+th { background: #edf2f7; }
+
+.good { color: var(--green); }
+.warn { color: var(--orange); }
+
+.notice {
+    background: #fff8e8;
+    border: 1px solid #f1d398;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    margin: 14px 0;
+}
+
+footer {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 25px 0;
+}
+
+@media (max-width: 600px) {
+    main { padding: 10px; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .value { font-size: 21px; }
+    .chartbox { height: 270px; }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<nav>
+    <a href="index.html?v=71">Superior Weather</a>
+    <a href="kbjc.html?v=71">KBJC Airport</a>
+    <a href="forecast.html?v=71">Forecast Accuracy</a>
+    <a href="backyard.html?v=71">My Backyard</a>
+    <a class="active" href="home_climate.html?v=71">Home Climate</a>
+</nav>
+
+<h1>Home Climate</h1>
+<div class="subtitle" id="updated">Loading telemetry...</div>
+
+<div id="warning"></div>
+
+<h2>Historical Trends</h2>
+
+<div class="controls" id="historyWindows">
+    <button data-hours="1">1 Hour</button>
+    <button data-hours="3" class="active">3 Hours</button>
+    <button data-hours="6">6 Hours</button>
+    <button data-hours="12">12 Hours</button>
+    <button data-hours="24">24 Hours</button>
+    <button data-hours="72">3 Days</button>
+    <button data-hours="168">7 Days</button>
+    <button data-hours="720">30 Days</button>
+</div>
+
+<div class="charts">
+
+    <section class="card wide">
+        <h3>Indoor Temperatures (°F)</h3>
+        <p class="detail">
+            Solid: recorded temperature history.
+            Dashed: last known temperature carried forward.
+        </p>
+        <div class="chartbox">
+            <canvas id="roomChart"></canvas>
+        </div>
+    </section>
+
+    <section class="card wide">
+        <h3>Combined Thermal Activity</h3>
+        <p class="detail">
+            Solid red: freshness-qualified indoor average. Dashed red: estimated indoor average using reports up to 180 minutes old.<br>Orange shading: heating.
+            Blue shading: cooling.
+            Indoor and outdoor temperatures use separate axes.
+            Unshaded periods do not necessarily indicate confirmed idle. Purple dashed markers indicate recorded configuration changes.
+<br>
+<strong>Bottom strip — HVAC telemetry confidence:</strong>
+<span style="color:#16a34a">■ Recently reported</span> |
+<span style="color:#2563eb">■ Inferred</span> |
+<span style="color:#f59e0b">■ Uncertain</span> |
+<span style="color:#dc2626">■ Unknown</span> |
+<span style="color:#7f1d1d">■ Missing</span> |
+<span style="color:#9ca3af">■ Unassessed</span>
+
+        </p>
+        <div class="chartbox" style="height:380px">
+            <canvas id="thermalChart"></canvas>
+        </div>
+
+<h2>Current Conditions</h2>
+<div class="grid" id="current"></div>
+
+<h2>Indoor Temperature Distribution</h2>
+<div class="grid" id="rooms"></div>
+
+<h2>HVAC Status</h2>
+<div class="grid" id="hvac"></div>
+
+<h2>Heating Performance</h2>
+<div class="controls" id="windows">
+    <button data-window="today" class="active">Today</button>
+    <button data-window="24h">24 Hours</button>
+    <button data-window="3d">3 Days</button>
+    <button data-window="7d">7 Days</button>
+    <button data-window="30d">30 Days</button>
+</div>
+
+<div class="grid" id="runtime"></div>
+
+
+<h2>Thermal Performance Statistics</h2>
+
+<p class="detail" id="thermalPeriod">
+    Analysis period follows the Heating Performance selector above.
+</p>
+
+<div class="grid" id="thermalStats"></div>
+
+<h3 style="margin-top:22px">Individual Heating Cycles</h3>
+
+<div class="card tablewrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Started</th>
+                <th>Ended</th>
+                <th>Duration</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="heatingCycles"></tbody>
+    </table>
+</div>
+
+<p class="detail">
+    Cycle durations are derived from recorded HVAC transitions.
+    Consecutive heating records are merged.
+    Incomplete cycles are excluded from duration statistics.
+    Reporting interruptions may affect runtime estimates.
+</p>
+
+
+
+<h2>HVAC Telemetry Confidence</h2>
+
+<p class="detail" id="continuityPeriod"></p>
+
+<div class="grid" id="continuityStats"></div>
+
+<div class="card">
+    <h3>Telemetry Confidence Distribution</h3>
+
+    <div id="continuityBar"
+         style="display:flex;height:28px;border-radius:6px;
+                overflow:hidden;background:#e5e7eb">
+    </div>
+
+    <div id="continuityLegend"
+         style="display:flex;flex-wrap:wrap;gap:18px;
+                margin-top:14px">
+    </div>
+</div>
+
+<p class="detail">
+    Confidence is based on Home Assistant accessibility,
+    reported thermostat connectivity and entity report age.
+    It does not independently confirm physical furnace operation.
+    Existing HVAC runtime estimates are not adjusted by these classifications.
+</p>
+
+<h2>Whole-House Thermal Response</h2>
+
+<p class="detail" id="responsePeriod"></p>
+
+<div class="grid" id="thermalResponse"></div>
+
+<h2>Room-Specific Thermal Performance</h2>
+
+<div class="card tablewrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Room</th>
+                <th>Min °F</th>
+                <th>Max °F</th>
+                <th>Avg °F</th>
+                <th>Variability</th>
+                <th>Heating °F/h</th>
+                <th>Passive °F/h</th>
+                <th>Heating Samples</th>
+                <th>Passive Samples</th>
+                <th>Coverage</th>
+            </tr>
+        </thead>
+        <tbody id="roomPerformance"></tbody>
+    </table>
+</div>
+
+<p class="detail">
+    Negative passive rates indicate cooling.
+    Positive rates indicate warming while HVAC is idle.
+    Rates are preliminary regression estimates.
+    Low sensor coverage and delayed reports reduce confidence.
+    These measurements do not represent furnace energy efficiency.
+</p>
+
+
+<h2>Room Temperature Balance</h2>
+
+<p class="detail">
+    Temperature deviations relative to the active
+    thermostat temperature reference.
+    Balance target: ±2°F.
+</p>
+
+<p class="detail" id="balancePeriod"></p>
+
+<div class="card tablewrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Room</th>
+                <th>Avg Delta</th>
+                <th>Median Delta</th>
+                <th>Min Delta</th>
+                <th>Max Delta</th>
+                <th>Mean Abs. Delta</th>
+                <th>RMS Delta</th>
+                <th>Above +2°F</th>
+                <th>Below -2°F</th>
+                <th>Within ±2°F</th>
+                <th>Matched Hours</th>
+                <th>Coverage</th>
+            </tr>
+        </thead>
+        <tbody id="roomBalance"></tbody>
+    </table>
+</div>
+
+<h2>Configuration and Maintenance History</h2>
+
+<div class="card tablewrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Date / Time</th>
+                <th>Category</th>
+                <th>Event</th>
+                <th>Previous</th>
+                <th>New</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody id="configurationEvents"></tbody>
+    </table>
+</div>
+
+
+<h2>Configuration Change Impact Analysis</h2>
+
+<div class="card">
+
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+
+        <label>
+            Configuration event<br>
+            <select id="impactEvent"
+                    style="padding:8px;margin-top:5px;max-width:100%">
+            </select>
+        </label>
+
+        <label>
+            Comparison mode<br>
+            <select id="impactMode"
+                    style="padding:8px;margin-top:5px">
+                <option value="all_available">
+                    All Available
+                </option>
+                <option value="equal_duration">
+                    Equal Duration
+                </option>
+                <option value="matched_overnight">
+                    Matched Overnight
+                </option>
+            </select>
+        </label>
+
+    </div>
+
+
+    <div style="margin-top:16px">
+        <label>
+            Comparison source<br>
+            <select id="impactSnapshot"
+                    style="padding:8px;margin-top:5px;max-width:100%">
+                <option value="live">Live comparison</option>
+            </select>
+        </label>
+    </div>
+
+    <p id="impactDescription" class="detail"></p>
+
+</div>
+
+<div class="grid" id="impactSummary"></div>
+
+<h3>Thermal Performance Comparison</h3>
+
+<div class="card tablewrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Performance Metric</th>
+                <th>Before</th>
+                <th>After</th>
+                <th>Change</th>
+                <th>Change %</th>
+            </tr>
+        </thead>
+        <tbody id="impactMetrics"></tbody>
+    </table>
+</div>
+
+<h3>Room Temperature Comparison</h3>
+
+<div class="card tablewrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Room</th>
+                <th>Before Avg</th>
+                <th>After Avg</th>
+                <th>Temperature Change</th>
+                <th>Before Coverage</th>
+                <th>After Coverage</th>
+                <th>Before Balance</th>
+                <th>After Balance</th>
+            </tr>
+        </thead>
+        <tbody id="impactRooms"></tbody>
+    </table>
+</div>
+
+<p class="detail">
+    Comparisons exclude 60 minutes on either side
+    of each configuration event.
+    Baseline maturity describes matched observation duration,
+    not statistical confidence.
+    Overnight comparisons use the nearest complete
+    10 PM to 6 AM period on each side.
+    Room balance may use different thermostat references.
+    Changes in runtime do not directly establish energy savings.
+    Results remain observational and weather-dependent.
+</p>
+
+
+<h2>Thermal Dynamics and Residual Heating</h2>
+
+<p class="detail" id="dynamicsPeriod"></p>
+
+<div class="grid" id="dynamicsSummary"></div>
+
+<h3>Room-Specific Thermal Dynamics</h3>
+
+<div class="card tablewrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Room</th>
+                <th>Response Delay</th>
+                <th>Heating Gain</th>
+                <th>Residual Overshoot</th>
+                <th>Time to Peak</th>
+                <th>30-min Change</th>
+                <th>Response Samples</th>
+                <th>Overshoot Samples</th>
+                <th>No Response</th>
+            </tr>
+        </thead>
+        <tbody id="roomDynamics"></tbody>
+    </table>
+</div>
+
+<h3>Individual Heating Cycle Dynamics</h3>
+
+<div class="card tablewrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Cycle Start</th>
+                <th>Heating Duration</th>
+                <th>Response Delay</th>
+                <th>Temperature Gain</th>
+                <th>Overshoot</th>
+                <th>Time to Peak</th>
+                <th>Sensor Count</th>
+            </tr>
+        </thead>
+        <tbody id="cycleDynamics"></tbody>
+    </table>
+</div>
+
+<p class="detail">
+    Response delay is the first observed increase of
+    0.5°F after heating begins.
+    Residual overshoot is additional warming during
+    the first 30 minutes after shutdown.
+    Measurements use freshness-qualified sensor reports.
+    Response timing is approximate because physical
+    sensor reports arrive asynchronously.
+</p>
+
+<h2>Additional Historical Trends</h2>
+
+    </section>
+
+    <section class="card wide">
+        <h3>Indoor Average vs. Outdoor Temperature</h3>
+        <div class="chartbox">
+            <canvas id="comparisonChart"></canvas>
+        </div>
+    </section>
+
+    <section class="card">
+        <h3>Thermostat Actual vs. Setpoint</h3>
+        <div class="chartbox">
+            <canvas id="thermostatChart"></canvas>
+        </div>
+    </section>
+
+    <section class="card">
+        <h3>HVAC Operating Activity</h3>
+        <div class="chartbox">
+            <canvas id="activityChart"></canvas>
+        </div>
+    </section>
+
+    <section class="card">
+        <h3>Indoor and Outdoor Humidity</h3>
+        <div class="chartbox">
+            <canvas id="humidityChart"></canvas>
+        </div>
+    </section>
+
+    <section class="card">
+        <h3>Outdoor Solar Radiation</h3>
+        <div class="chartbox">
+            <canvas id="solarChart"></canvas>
+        </div>
+    </section>
+
+    <section class="card">
+        <h3>Outdoor Wind Speed and Gusts</h3>
+        <div class="chartbox">
+            <canvas id="windChart"></canvas>
+        </div>
+    </section>
+
+    <section class="card">
+        <h3>Daily Heating Runtime</h3>
+        <div class="chartbox">
+            <canvas id="dailyChart"></canvas>
+        </div>
+    </section>
+
+    <section class="card">
+        <h3>Daily Heating Duty Cycle</h3>
+        <div class="chartbox">
+            <canvas id="dutyChart"></canvas>
+        </div>
+    </section>
+
+    <section class="card">
+        <h3>Heating Duty Cycle vs. Outdoor Temperature</h3>
+        <div class="chartbox">
+            <canvas id="demandChart"></canvas>
+        </div>
+    </section>
+
+</div>
+
+<h2>Daily Heating Summary</h2>
+<div class="card tablewrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Heating Hours</th>
+                <th>Duty Cycle</th>
+                <th>Monitored Hours</th>
+                <th>Coverage</th>
+                <th>Outdoor Average</th>
+            </tr>
+        </thead>
+        <tbody id="dailyTable"></tbody>
+    </table>
+</div>
+
+<h2>System Maintenance</h2>
+<div class="grid" id="maintenance"></div>
+
+<h2>Sensor Health</h2>
+<div class="card tablewrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Sensor</th>
+                <th>Status</th>
+                <th>Last Recorded Change</th>
+            </tr>
+        </thead>
+        <tbody id="sensorTable"></tbody>
+    </table>
+</div>
+
+<h2>Thermal Performance Research</h2>
+
+<div class="card">
+    <p>
+        Long-term measurements are being accumulated for
+        residential thermal-performance analysis.
+    </p>
+    <p class="detail">
+        Planned metrics include passive cooling rates,
+        heating recovery rates, heating cycle duration,
+        solar heating contribution, wind-related heat loss,
+        and heating-demand prediction.
+    </p>
+    <p class="detail">
+        These metrics will be enabled after sufficient
+        historical data and measurement-quality validation
+        are available.
+    </p>
+</div>
+
+<footer id="methodology"></footer>
+
+</main>
+
+<script>
+"use strict";
+
+let data;
+let selectedWindow = "today";
+let selectedHours = 3;
+
+const charts = {};
+
+const colors = [
+    "#2563eb", "#dc2626", "#059669",
+    "#9333ea", "#ea580c", "#0891b2",
+    "#64748b", "#111827"
+];
+
+const $ = id => document.getElementById(id);
+
+function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;",
+        '"':"&quot;", "'":"&#39;"
+    })[c]);
+}
+
+function fmt(value, digits=1, suffix="") {
+    return Number.isFinite(value)
+        ? value.toFixed(digits) + suffix
+        : "Unavailable";
+}
+
+function text(value) {
+    if (value === null || value === undefined)
+        return "Unavailable";
+
+    return String(value).replace(/_/g, " ");
+}
+
+function stamp(epoch) {
+    if (!Number.isFinite(epoch)) return "Unavailable";
+
+    return new Date(epoch * 1000).toLocaleString(
+        "en-US", {
+            timeZone: "America/Denver",
+            month: "short",
+            day: "numeric",
+            hour: "numeric",
+            minute: "2-digit"
+        }
+    );
+}
+
+function card(label, value, detail="") {
+    return `<div class="card">
+        <div class="label">${esc(label)}</div>
+        <div class="value">${esc(value)}</div>
+        <div class="detail">${esc(detail)}</div>
+    </div>`;
+}
+
+function renderCurrent() {
+    const c = data.current;
+
+    $("current").innerHTML = [
+        card("Indoor Average",
+             fmt(c.indoor_average_f, 1, "°F"),
+             c.valid_room_count + " of " +
+             c.total_room_count + " sensors included" +
+             (c.excluded_rooms?.length
+                 ? " | Excluded: " + c.excluded_rooms.join(", ")
+                 : "")),
+        card("Outdoor Temperature",
+             fmt(c.outdoor_temperature_f, 1, "°F"),
+             c.outdoor_fresh ? "Tempest" : "Stale or unavailable"),
+        card("Indoor / Outdoor Delta",
+             fmt(c.indoor_outdoor_delta_f, 1, "°F")),
+        card("Room Temperature Spread",
+             fmt(c.room_spread_f, 1, "°F")),
+        card("Indoor Humidity",
+             fmt(c.humidity, 0, "%")),
+        card("Outdoor Humidity",
+             fmt(c.outdoor?.humidity, 0, "%")),
+        card("Outdoor Wind",
+             fmt(c.outdoor?.wind_speed, 1, " mph")),
+        card("Solar Radiation",
+             fmt(c.outdoor?.solar_radiation, 0, " W/m²"))
+    ].join("");
+
+    $("rooms").innerHTML = Object.entries(c.rooms)
+        .map(([name, value]) => {
+            const r = c.room_reports?.[name] || {};
+            const status = r.freshness || "unknown";
+
+            const color = {
+                fresh: "#16834b",
+                delayed: "#d97706",
+                stale: "#dc2626",
+                disconnected: "#dc2626",
+                unknown: "#64748b"
+            }[status] || "#64748b";
+
+            return `<div class="card"
+                style="border-top:3px solid ${color}">
+                <div class="label">${esc(name)}</div>
+                <div class="value">${fmt(value,1,"°F")}</div>
+                <div class="detail" style="color:${color};font-weight:600">
+                    ${esc(status.toUpperCase())}
+                    · ${fmt(r.age_minutes,0," min")}
+                </div>
+                <div class="detail">
+                    Changed: ${esc(stamp(r.last_changed))}
+                </div>
+                <div class="detail">
+                    Reported: ${esc(stamp(r.last_reported))}
+                </div>
+            </div>`;
+        }).join("");
+
+    $("hvac").innerHTML = [
+        card("HVAC Action", text(c.hvac_action)),
+        card("Operating Stage", text(c.hvac_stage)),
+        card("Operating Mode", text(c.hvac_mode)),
+        card("Thermostat Setpoint",
+             fmt(c.setpoint_f, 1, "°F")),
+        card("Thermostat Actual",
+             fmt(c.thermostat_temperature_f, 1, "°F")),
+        card("Fan Mode", text(c.fan_mode)),
+        card("Target Humidity",
+             fmt(c.target_humidity, 0, "%")),
+        card("Preset Mode", text(c.preset))
+    ].join("");
+
+    $("maintenance").innerHTML = [
+        card("Filter Runtime",
+             fmt(c.filter_runtime_hours, 1, " h")),
+        card("Filter Replacement",
+             c.filter_replacement_needed === "on"
+             ? "Needed"
+             : c.filter_replacement_needed === "off"
+             ? "Not needed"
+             : "Unavailable"),
+        card("Collector",
+             data.collection.healthy ? "Online" : "Check",
+             "Last run: " + stamp(data.collection.last_run)),
+        card("Records in Export",
+             String(data.collection.archived_records),
+             "History: " + stamp(data.collection.history_start))
+    ].join("");
+
+    $("sensorTable").innerHTML =
+        Object.entries(data.maintenance)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([name, item]) => `
+            <tr>
+                <td>${esc(name.replace(/^(sensor|binary_sensor)\./, "")
+                              .replace(/_/g, " "))}</td>
+                <td>${esc(text(item.state))}
+                    ${name.includes("battery_level") ? "%" : ""}
+                </td>
+                <td>${esc(stamp(item.timestamp))}</td>
+            </tr>
+        `).join("");
+}
+
+
+function renderThermalStats() {
+
+    const r = data.thermal_statistics?.[selectedWindow];
+
+    if (!r) {
+        $("thermalStats").textContent =
+            "Thermal statistics unavailable.";
+        $("heatingCycles").innerHTML = "";
+        return;
+    }
+
+    const h = r.heating;
+    const idle = r.idle;
+
+    const periods = {
+        today: "Today",
+        "24h": "Last 24 hours",
+        "3d": "Last 3 days",
+        "7d": "Last 7 days",
+        "30d": "Last 30 days"
+    };
+
+    $("thermalPeriod").textContent =
+        periods[selectedWindow] +
+        " | Duration statistics use completed cycles only.";
+
+    $("thermalStats").innerHTML = [
+
+        card("Completed Heating Cycles",
+             String(h.count)),
+
+        card("Heating Starts",
+             String(r.heating_starts)),
+
+        card("Average Heating Cycle",
+             fmt(h.average_minutes, 1, " min")),
+
+        card("Median Heating Cycle",
+             fmt(h.median_minutes, 1, " min")),
+
+        card("Shortest Heating Cycle",
+             fmt(h.minimum_minutes, 1, " min")),
+
+        card("Longest Heating Cycle",
+             fmt(h.maximum_minutes, 1, " min")),
+
+        card("Average Idle Interval",
+             fmt(idle.average_minutes, 1, " min"),
+             idle.count + " completed intervals"),
+
+        card("Heating Starts per Hour",
+             fmt(r.heating_cycles_per_hour, 2)),
+
+        card("Heating Duty Cycle",
+             fmt(r.heating_duty_percent, 1, "%")),
+
+        card("Total Heating Runtime",
+             fmt(r.heating_runtime_minutes / 60, 2, " h")),
+
+        card("Incomplete Heating Cycles",
+             String(r.partial_heating_cycles)),
+
+        card("Heating Currently Active",
+             r.active_heating ? "Yes" : "No"),
+
+        card("Monitored Time",
+             fmt(r.monitored_hours, 2, " h")),
+
+        card("Estimated Data Coverage",
+             fmt(r.coverage_percent, 1, "%"))
+
+    ].join("");
+
+    const cycles = r.cycles
+        .filter(c => c.action === "heating")
+        .slice()
+        .reverse();
+
+    $("heatingCycles").innerHTML = cycles.length
+        ? cycles.map(c => `
+            <tr>
+                <td>${esc(stamp(c.start))}</td>
+                <td>${c.end_confirmed
+                    ? esc(stamp(c.end))
+                    : "Unconfirmed"}</td>
+                <td>${fmt(c.observed_minutes, 2, " min")}</td>
+                <td class="${c.complete ? "good" : "warn"}">
+                    ${c.complete ? "Complete" : "Partial"}
+                </td>
+            </tr>
+        `).join("")
+        : '<tr><td colspan="4">No heating cycles recorded.</td></tr>';
+}
+
+
+function renderThermalResponse() {
+
+    const r = data.thermal_response?.[selectedWindow];
+
+    if (!r) {
+        $("thermalResponse").textContent =
+            "Thermal response statistics unavailable.";
+        $("roomPerformance").innerHTML = "";
+        return;
+    }
+
+    const periods = {
+        today: "Today",
+        "24h": "Last 24 hours",
+        "3d": "Last 3 days",
+        "7d": "Last 7 days",
+        "30d": "Last 30 days"
+    };
+
+    $("responsePeriod").textContent =
+        periods[selectedWindow] +
+        " | Preliminary estimates from matched sensor reports.";
+
+    const heating = r.active_heating_rate;
+    const passive = r.passive_temperature_rate;
+    const night = r.nighttime_passive_rate;
+
+    $("thermalResponse").innerHTML = [
+
+        card("Active Heating Rate",
+             fmt(heating.average_f_per_hour, 2, " °F/h"),
+             heating.samples + " qualifying intervals"),
+
+        card("Passive Temperature Rate",
+             fmt(passive.average_f_per_hour, 2, " °F/h"),
+             passive.samples + " qualifying intervals"),
+
+        card("Nighttime Passive Rate",
+             fmt(night.average_f_per_hour, 2, " °F/h"),
+             night.samples + " qualifying intervals"),
+
+        card("Median Heating Rate",
+             fmt(heating.median_f_per_hour, 2, " °F/h")),
+
+        card("Median Passive Rate",
+             fmt(passive.median_f_per_hour, 2, " °F/h")),
+
+        card("Average Indoor/Outdoor Delta",
+             fmt(r.average_indoor_outdoor_delta_f, 2, "°F")),
+
+        card("Indoor/Outdoor Degree Hours",
+             fmt(r.indoor_outdoor_degree_hours, 1, " °F·h")),
+
+        card("Normalized Heating Demand",
+             fmt(r.heating_minutes_per_degree_hour, 3),
+             "Heating minutes per °F·hour"),
+
+        card("Temperature Samples",
+             String(r.temperature_samples),
+             "Five-minute analysis intervals"),
+
+        card("Matched Weather Hours",
+             fmt(r.matched_weather_hours, 2, " h")),
+
+        card("Matched Data Coverage",
+             fmt(r.matched_coverage_percent, 1, "%"))
+
+    ].join("");
+
+    $("roomPerformance").innerHTML =
+        Object.entries(r.rooms).map(([name, v]) => {
+
+            const coverage = v.coverage_percent;
+
+            const status =
+                coverage >= 90 ? "good" : "warn";
+
+            const heatingRate =
+                coverage < 50
+                ? "Low coverage"
+                : fmt(v.heating_rate.average_f_per_hour, 2);
+
+            const passiveRate =
+                coverage < 50
+                ? "Low coverage"
+                : fmt(v.passive_temperature_rate.average_f_per_hour, 2);
+
+            return `
+                <tr>
+                    <td><strong>${esc(name)}</strong></td>
+                    <td>${fmt(v.minimum_f, 2)}</td>
+                    <td>${fmt(v.maximum_f, 2)}</td>
+                    <td>${fmt(v.average_f, 2)}</td>
+                    <td>${fmt(v.variability_f, 2, "°F")}</td>
+                    <td>${esc(heatingRate)}</td>
+                    <td>${esc(passiveRate)}</td>
+                    <td>${v.heating_rate.samples}</td>
+                    <td>${v.passive_temperature_rate.samples}</td>
+                    <td class="${status}">
+                        ${fmt(coverage, 1, "%")}
+                    </td>
+                </tr>
+            `;
+        }).join("");
+}
+
+
+function renderContinuity() {
+
+    const r = data.hvac_continuity?.[selectedWindow];
+
+    if (!r) {
+        $("continuityStats").textContent =
+            "HVAC continuity statistics unavailable.";
+        return;
+    }
+
+    const categories = [
+        ["recently_reported", "Recently Reported", "#16a34a"],
+        ["inferred", "Inferred", "#2563eb"],
+        ["uncertain", "Uncertain", "#f59e0b"],
+        ["unknown", "Unknown", "#dc2626"],
+        ["missing", "Missing Polls", "#7f1d1d"],
+        ["unassessed", "Unassessed", "#9ca3af"]
+    ];
+
+    const current = categories.find(
+        c => c[0] === r.current_confidence
+    );
+
+    const periods = {
+        today: "Today",
+        "24h": "Last 24 hours",
+        "3d": "Last 3 days",
+        "7d": "Last 7 days",
+        "30d": "Last 30 days"
+    };
+
+    $("continuityPeriod").textContent =
+        periods[selectedWindow] +
+        " | Monitoring began: " +
+        (r.monitoring_started
+            ? stamp(r.monitoring_started)
+            : "Unavailable");
+
+    $("continuityStats").innerHTML = [
+
+        card("Current Confidence",
+             current ? current[1] : "Unknown"),
+
+        card("Supported Telemetry",
+             fmt(r.supported_percent, 1, "%"),
+             "Percentage of assessed time"),
+
+        card("Assessment Coverage",
+             fmt(r.assessment_coverage_percent, 1, "%"),
+             "Percentage of selected period"),
+
+        card("API Success Rate",
+             fmt(r.api_success_percent, 1, "%"),
+             r.successful_polls + " of " +
+             r.poll_count + " polls"),
+
+        card("Recently Reported",
+             fmt(r.hours.recently_reported, 3, " h")),
+
+        card("Inferred Telemetry",
+             fmt(r.hours.inferred, 3, " h")),
+
+        card("Uncertain Telemetry",
+             fmt(r.hours.uncertain, 3, " h")),
+
+        card("Unknown Telemetry",
+             fmt(r.hours.unknown, 3, " h")),
+
+        card("Missing Polling Time",
+             fmt(r.hours.missing, 3, " h")),
+
+        card("Unassessed History",
+             fmt(r.hours.unassessed, 2, " h")),
+
+        card("Climate Report Age",
+             fmt(r.current_climate_age_minutes, 1, " min")),
+
+        card("Latest Thermostat Report Age",
+             fmt(r.current_communication_age_minutes, 1, " min")),
+
+        card("Last API Poll Age",
+             fmt(r.current_poll_age_minutes, 1, " min")),
+
+        card("Longest Missing Poll Interval",
+             fmt(r.longest_missing_poll_minutes, 1, " min")),
+
+        card("Longest Unsupported Interval",
+             fmt(r.longest_unsupported_minutes, 1, " min"))
+
+    ].join("");
+
+    $("continuityBar").innerHTML =
+        categories.map(([key, label, color]) => `
+            <div
+                title="${label}: ${fmt(r.percent[key], 2, "%")}"
+                style="width:${r.percent[key] || 0}%;
+                       background:${color}">
+            </div>
+        `).join("");
+
+    $("continuityLegend").innerHTML =
+        categories.map(([key, label, color]) => `
+            <span style="font-size:13px">
+                <span style="display:inline-block;
+                             width:12px;height:12px;
+                             border-radius:3px;
+                             background:${color}">
+                </span>
+                ${label}: ${fmt(r.percent[key], 2, "%")}
+            </span>
+        `).join("");
+}
+
+
+function renderRoomBalance() {
+
+    const r = data.room_balance?.[selectedWindow];
+
+    const periods = {
+        today: "Today",
+        "24h": "Last 24 hours",
+        "3d": "Last 3 days",
+        "7d": "Last 7 days",
+        "30d": "Last 30 days"
+    };
+
+    $("balancePeriod").textContent =
+        periods[selectedWindow] +
+        " | Reference may change with thermostat sensor selection.";
+
+    if (!r) {
+        $("roomBalance").innerHTML =
+            '<tr><td colspan="12">Data unavailable</td></tr>';
+        return;
+    }
+
+    const signed = v =>
+        Number.isFinite(v)
+        ? (v > 0 ? "+" : "") + v.toFixed(2) + "°F"
+        : "N/A";
+
+    const rows = Object.entries(r).sort(
+        (a, b) =>
+            (b[1].average_deviation_f ?? -Infinity) -
+            (a[1].average_deviation_f ?? -Infinity)
+    );
+
+    $("roomBalance").innerHTML = rows.map(([name, v]) => {
+
+        const balance = v.within_threshold_percent;
+
+        const color =
+            balance == null ? "#6b7280" :
+            balance >= 90 ? "#16a34a" :
+            balance >= 50 ? "#d97706" :
+            "#dc2626";
+
+        return `
+            <tr>
+                <td><strong>${esc(name)}</strong></td>
+                <td>${signed(v.average_deviation_f)}</td>
+                <td>${signed(v.median_deviation_f)}</td>
+                <td>${signed(v.minimum_deviation_f)}</td>
+                <td>${signed(v.maximum_deviation_f)}</td>
+                <td>${fmt(v.mean_absolute_deviation_f, 2, "°F")}</td>
+                <td>${fmt(v.rms_deviation_f, 2, "°F")}</td>
+                <td>${fmt(v.above_threshold_percent, 1, "%")}</td>
+                <td>${fmt(v.below_threshold_percent, 1, "%")}</td>
+                <td style="color:${color};font-weight:600">
+                    ${fmt(balance, 1, "%")}
+                </td>
+                <td>${fmt(v.matched_hours, 2)}</td>
+                <td>${fmt(v.matched_coverage_percent, 1, "%")}</td>
+            </tr>
+        `;
+    }).join("");
+}
+
+
+function renderConfigurationEvents() {
+
+    const events = (data.configuration_events || [])
+        .slice().reverse();
+
+    $("configurationEvents").innerHTML = events.length
+        ? events.map(e => `
+            <tr>
+                <td>${esc(stamp(e.timestamp))}</td>
+                <td>${esc(e.category || "")}</td>
+                <td><strong>${esc(e.title || "")}</strong></td>
+                <td>${esc(e.previous_value || "")}</td>
+                <td>${esc(e.new_value || "")}</td>
+                <td>${esc(e.notes || "")}</td>
+            </tr>
+        `).join("")
+        : '<tr><td colspan="6">No events recorded.</td></tr>';
+}
+
+
+function renderConfigurationImpact() {
+
+    const events = data.configuration_impact || [];
+
+    const selector = $("impactEvent");
+    const modeSelector = $("impactMode");
+
+    const previous = selector.value;
+
+    selector.innerHTML = events.map(e => `
+        <option value="${e.event.id}">
+            ${esc(stamp(e.event.timestamp))}
+            | ${esc(e.event.title)}
+        </option>
+    `).join("");
+
+    if (!events.length) {
+
+        $("impactDescription").textContent =
+            "No configuration events available.";
+
+        $("impactSummary").innerHTML = "";
+        $("impactMetrics").innerHTML = "";
+        $("impactRooms").innerHTML = "";
+
+        return;
+    }
+
+    if (events.some(e => String(e.event.id) === previous)) {
+        selector.value = previous;
+    } else {
+        selector.value = String(
+            events[events.length - 1].event.id
+        );
+    }
+
+    const selected = events.find(
+        e => String(e.event.id) === selector.value
+    );
+
+    const mode = modeSelector.value;
+
+    const snapshotSelector = $("impactSnapshot");
+
+    const previousSnapshot = snapshotSelector.value;
+
+    const snapshots = (data.configuration_snapshots || [])
+        .filter(v =>
+            String(v.event_id) === selector.value &&
+            v.comparison_mode === mode
+        )
+        .sort((a,b) => a.captured_at - b.captured_at);
+
+    const milestoneLabel = name =>
+        name === "first_complete_overnight"
+        ? "First complete overnight"
+        : name.replace("_matched_hours", " matched hours");
+
+    snapshotSelector.innerHTML =
+        '<option value="live">Live comparison</option>' +
+        snapshots.map((v, i) => `
+            <option value="archive-${i}">
+                ${esc(milestoneLabel(v.milestone))}
+                | ${esc(stamp(v.captured_at))}
+            </option>
+        `).join("");
+
+    if ([...snapshotSelector.options].some(
+        option => option.value === previousSnapshot
+    )) {
+        snapshotSelector.value = previousSnapshot;
+    }
+
+    const archiveIndex = snapshotSelector.value.startsWith("archive-")
+        ? Number(snapshotSelector.value.substring(8))
+        : -1;
+
+    const archived = snapshots[archiveIndex];
+
+    const r = archived
+        ? archived.snapshot.result
+        : selected.modes[mode];
+
+    snapshotSelector.onchange = renderConfigurationImpact;
+
+    const before = r.before;
+    const after = r.after;
+    const comparison = r.comparison;
+
+    const ready = comparison.status === "Available";
+
+    const signed = (v, digits = 2, suffix = "") =>
+        Number.isFinite(v)
+        ? (v > 0 ? "+" : "") +
+          v.toFixed(digits) + suffix
+        : "—";
+
+    const modes = {
+        all_available:
+            "All available observations",
+        equal_duration:
+            "Equal-duration observation windows",
+        matched_overnight:
+            "Nearest complete overnight periods"
+    };
+
+    $("impactDescription").textContent =
+        selected.event.previous_value +
+        " → " +
+        selected.event.new_value +
+        " | " + modes[mode] +
+        " | " +
+        (archived
+            ? "Permanent archived comparison"
+            : selected.waiting_for_settling_period
+                ? "Waiting for transition period to end"
+                : comparison.status);
+
+    const windowLabel = v =>
+        v
+        ? stamp(v.start) + " – " + stamp(v.end)
+        : "Awaiting observations";
+
+    $("impactSummary").innerHTML = [
+
+        card("Baseline Maturity",
+             comparison.confidence,
+             "Matched observation duration"),
+
+        card("Comparison Source",
+             archived ? "Permanent Snapshot" : "Live",
+             archived
+                 ? milestoneLabel(archived.milestone)
+                 : "Automatically recalculated"),
+
+        card("Comparison Captured",
+             archived
+                 ? stamp(archived.captured_at)
+                 : "Current export"),
+
+        card("Archived Comparisons",
+             String(snapshots.length),
+             "For this event and comparison mode"),
+
+
+        card("Baseline Storage",
+             r.baseline_frozen
+                 ? "Permanent"
+                 : "Dynamic",
+             r.baseline_frozen
+                 ? "Protected historical snapshot"
+                 : "Calculated from available history"),
+
+        card("Baseline Methodology",
+             r.baseline_methodology_version
+                 || "six-sensor-v1",
+             "Independent remote room sensors"),
+
+        card("Baseline Captured",
+             r.baseline_captured_at
+                 ? stamp(r.baseline_captured_at)
+                 : "Not frozen",
+             r.baseline_frozen
+                 ? "Original capture preserved"
+                 : "Dynamic comparison"),
+
+
+        card("Before Observation Period",
+             fmt(before?.observation_hours, 2, " h"),
+             windowLabel(before)),
+
+        card("After Observation Period",
+             fmt(after?.observation_hours, 2, " h"),
+             windowLabel(after)),
+
+        card("Before Matched Weather",
+             fmt(before?.matched_weather_hours, 2, " h")),
+
+        card("After Matched Weather",
+             fmt(after?.matched_weather_hours, 2, " h")),
+
+        card("Transition Exclusion",
+             selected.settling_minutes + " min",
+             "On each side of event")
+
+    ].join("");
+
+    const fields = [
+
+        ["average_indoor_f",
+         "Average Indoor Temperature", 2, "°F"],
+
+        ["average_outdoor_f",
+         "Average Outdoor Temperature", 2, "°F"],
+
+        ["average_indoor_outdoor_delta_f",
+         "Indoor / Outdoor Delta", 2, "°F"],
+
+        ["heating_runtime_minutes",
+         "Observed Heating Runtime", 1, " min"],
+
+        ["heating_minutes_per_day",
+         "Heating Runtime per 24h", 1, " min"],
+
+        ["heating_duty_percent",
+         "Heating Duty Cycle", 2, "%"],
+
+        ["heating_starts_per_day",
+         "Heating Starts per 24h", 2, ""],
+
+        ["average_cycle_minutes",
+         "Average Heating Cycle", 2, " min"],
+
+        ["median_cycle_minutes",
+         "Median Heating Cycle", 2, " min"],
+
+        ["average_idle_minutes",
+         "Average Idle Interval", 2, " min"],
+
+        ["active_heating_rate",
+         "Active Heating Rate", 2, "°F/h"],
+
+        ["passive_temperature_rate",
+         "Passive Temperature Rate", 2, "°F/h"],
+
+        ["nighttime_passive_rate",
+         "Nighttime Passive Rate", 2, "°F/h"],
+
+        ["normalized_heating_demand",
+         "Normalized Heating Demand", 3, " min/°F·h"],
+
+        ["spread_of_room_averages_f",
+         "Spread of Room Averages", 2, "°F"],
+
+        ["matched_coverage_percent",
+         "Matched Data Coverage", 1, "%"],
+
+        ["hvac_coverage_percent",
+         "Estimated HVAC Coverage", 1, "%"]
+    ];
+
+    $("impactMetrics").innerHTML =
+        fields.map(([key, label, digits, unit]) => {
+
+            const m = comparison.metrics?.[key];
+
+            const changeUnit = unit === "%"
+                ? " pp"
+                : unit;
+
+            return `
+                <tr>
+                    <td><strong>${esc(label)}</strong></td>
+                    <td>${fmt(before?.[key], digits, unit)}</td>
+                    <td>${fmt(after?.[key], digits, unit)}</td>
+                    <td>${ready
+                        ? signed(m?.absolute_change,
+                                 digits, changeUnit)
+                        : "—"}</td>
+                    <td>${ready
+                        ? signed(m?.percent_change, 1, "%")
+                        : "—"}</td>
+                </tr>
+            `;
+        }).join("");
+
+    const roomNames = [...new Set([
+        ...Object.keys(before?.rooms || {}),
+        ...Object.keys(after?.rooms || {})
+    ])].filter(name => name !== "Hallway");
+
+    $("impactRooms").innerHTML = roomNames.length
+        ? roomNames.map(name => {
+
+            const a = before?.rooms?.[name];
+            const b = after?.rooms?.[name];
+            const m = comparison.rooms?.[name];
+
+            return `
+                <tr>
+                    <td><strong>${esc(name)}</strong></td>
+                    <td>${fmt(a?.average_f, 2, "°F")}</td>
+                    <td>${fmt(b?.average_f, 2, "°F")}</td>
+                    <td>${ready
+                        ? signed(m?.temperature_change_f, 2, "°F")
+                        : "—"}</td>
+                    <td>${fmt(a?.coverage_percent, 1, "%")}</td>
+                    <td>${fmt(b?.coverage_percent, 1, "%")}</td>
+                    <td>${fmt(
+                        before?.room_balance?.[name]
+                            ?.within_threshold_percent,
+                        1, "%"
+                    )}</td>
+                    <td>${fmt(
+                        after?.room_balance?.[name]
+                            ?.within_threshold_percent,
+                        1, "%"
+                    )}</td>
+                </tr>
+            `;
+        }).join("")
+        : '<tr><td colspan="8">Awaiting observations</td></tr>';
+
+    selector.onchange = renderConfigurationImpact;
+    modeSelector.onchange = renderConfigurationImpact;
+}
+
+
+function renderThermalDynamics() {
+
+    const r = data.thermal_dynamics?.[selectedWindow];
+
+    if (!r) {
+        $("dynamicsSummary").textContent =
+            "Thermal dynamics unavailable.";
+        $("roomDynamics").innerHTML = "";
+        $("cycleDynamics").innerHTML = "";
+        return;
+    }
+
+    const periods = {
+        today: "Today",
+        "24h": "Last 24 hours",
+        "3d": "Last 3 days",
+        "7d": "Last 7 days",
+        "30d": "Last 30 days"
+    };
+
+    $("dynamicsPeriod").textContent =
+        periods[selectedWindow] +
+        " | Independent remote sensor analysis";
+
+    const h = r.whole_house;
+
+    const avg = (v, unit) =>
+        fmt(v?.average, 2, unit);
+
+    const sampleLabel = v =>
+        (v?.samples || 0) + " qualifying cycles";
+
+    $("dynamicsSummary").innerHTML = [
+
+        card("Average Thermal Response Delay",
+             avg(h.response_delay_minutes, " min"),
+             sampleLabel(h.response_delay_minutes)),
+
+        card("Median Thermal Response Delay",
+             fmt(h.response_delay_minutes.median, 2, " min")),
+
+        card("Average Heating Temperature Gain",
+             avg(h.temperature_gain_f, "°F"),
+             sampleLabel(h.temperature_gain_f)),
+
+        card("Average Residual Overshoot",
+             avg(h.overshoot_f, "°F"),
+             sampleLabel(h.overshoot_f)),
+
+        card("Maximum Residual Overshoot",
+             fmt(h.overshoot_f.maximum, 2, "°F")),
+
+        card("Average Time to Thermal Peak",
+             avg(h.time_to_peak_minutes, " min"),
+             sampleLabel(h.time_to_peak_minutes)),
+
+        card("Temperature Change After 30 Minutes",
+             avg(h.post_heating_change_f, "°F"),
+             sampleLabel(h.post_heating_change_f)),
+
+        card("Eligible Heating Cycles",
+             String(r.qualifying_heating_cycles)),
+
+        card("Evaluable Response Cycles",
+             String(h.response_opportunities)),
+
+        card("No Detectable 0.5°F Response",
+             String(h.no_response_detected))
+
+    ].join("");
+
+    $("roomDynamics").innerHTML =
+        Object.entries(r.rooms).map(([name, v]) => `
+            <tr>
+                <td><strong>${esc(name)}</strong></td>
+                <td>${avg(v.response_delay_minutes, " min")}</td>
+                <td>${avg(v.temperature_gain_f, "°F")}</td>
+                <td>${avg(v.overshoot_f, "°F")}</td>
+                <td>${avg(v.time_to_peak_minutes, " min")}</td>
+                <td>${avg(v.post_heating_change_f, "°F")}</td>
+                <td>${v.response_delay_minutes.samples}</td>
+                <td>${v.overshoot_f.samples}</td>
+                <td>${v.no_response_detected}</td>
+            </tr>
+        `).join("");
+
+    $("cycleDynamics").innerHTML = r.cycles.length
+        ? r.cycles.slice().reverse().map(c => `
+            <tr>
+                <td>${esc(stamp(c.start))}</td>
+                <td>${fmt(c.heating_minutes, 2, " min")}</td>
+                <td>${fmt(c.response_delay_minutes, 2, " min")}</td>
+                <td>${fmt(c.temperature_gain_f, 2, "°F")}</td>
+                <td>${fmt(c.overshoot_f, 2, "°F")}</td>
+                <td>${fmt(c.time_to_peak_minutes, 2, " min")}</td>
+                <td>${c.included_rooms.length}/6</td>
+            </tr>
+        `).join("")
+        : '<tr><td colspan="7">No qualifying cycles</td></tr>';
+}
+
+function renderRuntime() {
+    renderThermalStats();
+    renderThermalResponse();
+    renderThermalDynamics();
+    renderContinuity();
+    renderRoomBalance();
+    renderConfigurationEvents();
+    renderConfigurationImpact();
+    const r = data.runtime[selectedWindow];
+
+    $("runtime").innerHTML = [
+        card("Heating Runtime",
+             fmt(r.heating_minutes / 60, 2, " h"),
+             fmt(r.heating_minutes, 1, " minutes")),
+        card("Heating Duty Cycle",
+             fmt(r.heating_duty_percent, 1, "%")),
+        card("Cooling Runtime",
+             fmt(r.cooling_minutes / 60, 2, " h")),
+        card("Idle Time",
+             fmt(r.idle_minutes / 60, 2, " h")),
+        card("Monitored Time",
+             fmt(r.monitored_hours, 2, " h")),
+        card("Unmonitored Time",
+             fmt(r.unmonitored_hours, 2, " h")),
+        card("Data Coverage",
+             fmt(r.coverage_percent, 1, "%"))
+    ].join("");
+}
+
+function series(label, points, color, extra={}) {
+    return {
+        label,
+        data: points,
+        borderColor: color,
+        backgroundColor: color,
+        borderWidth: 2,
+        pointRadius: points.length < 10 ? 3 : 0,
+        pointHoverRadius: 5,
+        spanGaps: false,
+        tension: 0,
+        ...extra
+    };
+}
+
+function point(timestamp, value) {
+    return {x: timestamp * 1000, y: value};
+}
+
+function clip(rows, cutoff) {
+    const previous = rows.filter(r => r[0] < cutoff).pop();
+    const result = rows.filter(r => r[0] >= cutoff);
+
+    if (previous)
+        result.unshift([cutoff, previous[1]]);
+
+    return result;
+}
+
+function makeChart(id, datasets, options={}) {
+
+    const end = Date.parse(data.generated_at);
+    const start = end - selectedHours * 3600000;
+
+    options.scales = options.scales || {};
+    options.scales.x = {
+        type: "linear",
+        ticks: {
+            maxTicksLimit: 7,
+            callback: v => stamp(v / 1000)
+        },
+        ...options.scales.x,
+        min: start,
+        max: end
+    };
+
+    if (charts[id]) charts[id].destroy();
+
+    charts[id] = new Chart($(id), {
+        type: "line",
+        data: {datasets},
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            parsing: false,
+            interaction: {
+                mode: "nearest",
+                intersect: false
+            },
+            plugins: {
+                legend: {
+                    position: "bottom",
+                    labels: {
+                        boxWidth: 12,
+                        filter: item =>
+                            !item.text.endsWith(" (last known)"),
+                        font: {size: 11}
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: items =>
+                            items.length
+                            ? stamp(items[0].parsed.x / 1000)
+                            : "",
+
+                        afterLabel: context => {
+
+                            const r = context.raw;
+
+                            if (!r || !Number.isInteger(r.validRooms))
+                                return [];
+
+                            const lines = [
+                                "Sensors: " + r.validRooms +
+                                " of " + r.totalRooms
+                            ];
+
+                            if (r.excludedRooms?.length) {
+                                lines.push(
+                                    "Excluded: " +
+                                    r.excludedRooms.join(", ")
+                                );
+                            }
+
+                            return lines;
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    type: "linear",
+                    ticks: {
+                        maxTicksLimit: 7,
+                        callback: value => stamp(value / 1000)
+                    }
+                },
+                y: {}
+            },
+            ...options
+        }
+    });
+}
+
+
+const thermalBands = {
+    id: "thermalBands",
+
+    beforeDatasetsDraw(chart) {
+        if (chart.canvas.id !== "thermalChart") return;
+
+        const {ctx, chartArea, scales} = chart;
+        const x = scales.x;
+
+        if (!chartArea || !x) return;
+
+        ctx.save();
+
+        ctx.beginPath();
+        ctx.rect(
+            chartArea.left,
+            chartArea.top,
+            chartArea.right - chartArea.left,
+            chartArea.bottom - chartArea.top
+        );
+        ctx.clip();
+
+        for (const interval of data.history.hvac_intervals) {
+
+            if (!["heating", "cooling"].includes(interval.action))
+                continue;
+
+            const left = Math.max(
+                chartArea.left,
+                x.getPixelForValue(interval.start * 1000)
+            );
+
+            const right = Math.min(
+                chartArea.right,
+                x.getPixelForValue(interval.end * 1000)
+            );
+
+            if (right <= left) continue;
+
+            ctx.fillStyle = interval.action === "heating"
+                ? "rgba(249,115,22,0.20)"
+                : "rgba(37,99,235,0.15)";
+
+            ctx.fillRect(
+                left,
+                chartArea.top,
+                right - left,
+                chartArea.bottom - chartArea.top
+            );
+        }
+
+        ctx.restore();
+    }
+};
+
+Chart.register(thermalBands);
+
+const configurationMarkers = {
+
+    id: "configurationMarkers",
+
+    afterDatasetsDraw(chart) {
+
+        if (chart.canvas.id !== "thermalChart") return;
+
+        const {ctx, chartArea, scales} = chart;
+        const x = scales.x;
+
+        if (!chartArea || !x) return;
+
+        const events = data.configuration_events || [];
+
+        ctx.save();
+
+        ctx.beginPath();
+        ctx.rect(
+            chartArea.left,
+            chartArea.top,
+            chartArea.right - chartArea.left,
+            chartArea.bottom - chartArea.top
+        );
+        ctx.clip();
+
+        for (const event of events) {
+
+            const position = x.getPixelForValue(
+                event.timestamp * 1000
+            );
+
+            if (
+                position < chartArea.left ||
+                position > chartArea.right
+            ) continue;
+
+            ctx.strokeStyle = "#9333ea";
+            ctx.lineWidth = 2;
+            ctx.setLineDash([6, 4]);
+
+            ctx.beginPath();
+            ctx.moveTo(position, chartArea.top);
+            ctx.lineTo(position, chartArea.bottom);
+            ctx.stroke();
+
+            ctx.setLineDash([]);
+
+            const label = event.title || "Configuration change";
+
+            ctx.font = "bold 11px sans-serif";
+
+            const width = ctx.measureText(label).width + 12;
+
+            const labelX = Math.max(
+                chartArea.left,
+                Math.min(
+                    position + 6,
+                    chartArea.right - width
+                )
+            );
+
+            const labelY = chartArea.top + 6;
+
+            ctx.fillStyle = "rgba(243,232,255,0.95)";
+            ctx.fillRect(labelX, labelY, width, 21);
+
+            ctx.fillStyle = "#7e22ce";
+            ctx.fillText(label, labelX + 6, labelY + 14);
+        }
+
+        ctx.restore();
+    }
+};
+
+Chart.register(configurationMarkers);
+
+const telemetryConfidenceOverlay = {
+
+    id: "telemetryConfidenceOverlay",
+
+    afterDatasetsDraw(chart) {
+
+        if (chart.canvas.id !== "thermalChart") return;
+
+        const {ctx, chartArea, scales} = chart;
+        const x = scales.x;
+
+        if (!chartArea || !x) return;
+
+        const segments =
+            data.hvac_continuity?.["30d"]?.segments || [];
+
+        const colors = {
+            recently_reported: "#16a34a",
+            inferred: "#2563eb",
+            uncertain: "#f59e0b",
+            unknown: "#dc2626",
+            missing: "#7f1d1d",
+            unassessed: "#9ca3af"
+        };
+
+        ctx.save();
+
+        const height = 8;
+
+        for (const segment of segments) {
+
+            const left = Math.max(
+                chartArea.left,
+                x.getPixelForValue(segment.start * 1000)
+            );
+
+            const right = Math.min(
+                chartArea.right,
+                x.getPixelForValue(segment.end * 1000)
+            );
+
+            if (right <= left) continue;
+
+            ctx.fillStyle =
+                colors[segment.category] || "#9ca3af";
+
+            ctx.fillRect(
+                left,
+                chartArea.bottom - height,
+                right - left,
+                height
+            );
+        }
+
+        ctx.restore();
+    }
+};
+
+Chart.register(telemetryConfidenceOverlay);
+
+
+
+
+function renderHistory() {
+    const h = data.history;
+    const end = Date.parse(data.generated_at) / 1000;
+    const cutoff = end - selectedHours * 3600;
+
+    const timeAxis = {
+        type: "linear",
+        min: cutoff * 1000,
+        max: end * 1000,
+        ticks: {
+            maxTicksLimit: 7,
+            callback: v => stamp(v / 1000)
+        }
+    };
+
+
+    const roomSets = [];
+
+    Object.entries(h.rooms).forEach(([name, values], i) => {
+
+        const color = colors[i];
+        const points = clip(values, cutoff)
+            .map(r => point(r[0], r[1]));
+
+        const report = data.current.room_reports?.[name] || {};
+
+        roomSets.push(
+            series(name, points, color, {
+                stepped: "after"
+            })
+        );
+
+        const last = points[points.length - 1];
+
+        if (
+            last &&
+            Number.isFinite(last.y) &&
+            report.connected === 1 &&
+            ["fresh", "delayed"].includes(report.freshness) &&
+            last.x < end * 1000
+        ) {
+            roomSets.push(
+                series(name + " (last known)", [
+                    last,
+                    point(end, last.y)
+                ], color, {
+                    stepped: "after",
+                    borderDash: [6, 5],
+                    pointRadius: 0,
+                    borderWidth: 1.5
+                })
+            );
+        }
+    });
+
+    makeChart("roomChart", roomSets, {
+        scales: {
+            x: {
+                type: "linear",
+                min: cutoff * 1000,
+                max: end * 1000,
+                ticks: {
+                    maxTicksLimit: 7,
+                    callback: v => stamp(v / 1000)
+                }
+            },
+            y: {}
+        }
+    });
+
+    const outdoor = h.outdoor.filter(
+        r => r.timestamp >= cutoff
+    );
+
+    const averageIndoor = (data.indoor_average_history || [])
+        .filter(r => r.timestamp >= cutoff && r.timestamp <= end)
+        .map(r => ({
+            x: r.timestamp * 1000,
+            y: r.temperature_f,
+            validRooms: r.valid_room_count,
+            totalRooms: r.total_room_count,
+            includedRooms: r.included_rooms,
+            excludedRooms: r.excluded_rooms
+        }));
+
+
+    const strictByTime = new Map(
+        (data.indoor_average_history || []).map(
+            r => [r.timestamp, r.temperature_f]
+        )
+    );
+
+    const estimatedIndoor =
+        (data.indoor_average_estimated || [])
+        .filter(r =>
+            r.timestamp >= cutoff &&
+            r.timestamp <= end
+        )
+        .map(r => ({
+            x: r.timestamp * 1000,
+
+            y: Number.isFinite(
+                strictByTime.get(r.timestamp)
+            )
+                ? null
+                : r.temperature_f,
+
+            validRooms: r.valid_room_count,
+            totalRooms: r.total_room_count,
+            includedRooms: r.included_rooms,
+            excludedRooms: r.excluded_rooms
+        }));
+
+    makeChart("comparisonChart", [
+        series("Freshness-Adjusted Indoor Average", averageIndoor,
+               "#dc2626", {
+                   stepped: "after",
+                   spanGaps: false
+               }),
+
+        series("Estimated Indoor Average (180 min)",
+               estimatedIndoor,
+               "#dc2626", {
+                   stepped: "after",
+                   spanGaps: false,
+                   borderDash: [5, 4],
+                   borderWidth: 2,
+                   pointRadius: 1
+               }),
+
+        series("Outdoor Temperature",
+               outdoor.map(r => point(r.timestamp, r.temperature)),
+               "#2563eb")
+    ]);
+
+    function thermostatSeries(key) {
+        return clip(
+            h.thermostat.map(r => [r.timestamp, r[key]]),
+            cutoff
+        ).map(r => point(r[0], r[1]));
+    }
+
+    function setpointContinuation() {
+
+        const records = h.thermostat.filter(
+            r => r.timestamp <= end
+        );
+
+        if (!records.length) return [];
+
+        const last = records[records.length - 1];
+
+        if (!Number.isFinite(last.setpoint)) return [];
+        if (last.timestamp >= end) return [];
+
+        return [
+            point(
+                Math.max(cutoff, last.timestamp),
+                last.setpoint
+            ),
+            point(end, last.setpoint)
+        ];
+    }
+
+
+
+    makeChart("thermalChart", [
+
+        series(
+            "Freshness-Adjusted Indoor Average",
+            averageIndoor,
+            "#dc2626",
+            {
+                stepped: "after",
+                spanGaps: false,
+                yAxisID: "y"
+            }
+        ),
+
+        series(
+            "Estimated Indoor Average (180 min)",
+            estimatedIndoor,
+            "#dc2626",
+            {
+                stepped: "after",
+                spanGaps: false,
+                borderDash: [5, 4],
+                borderWidth: 2,
+                pointRadius: 1,
+                yAxisID: "y"
+            }
+        ),
+
+
+        series(
+            "Outdoor Temperature",
+            outdoor.map(r =>
+                point(r.timestamp, r.temperature)
+            ),
+            "#2563eb",
+            {
+                yAxisID: "yOutdoor"
+            }
+        ),
+
+        series(
+            "Thermostat Setpoint",
+            thermostatSeries("setpoint"),
+            "#059669",
+            {
+                stepped: "after",
+                borderDash: [6, 4],
+                yAxisID: "y"
+            }
+        ),
+
+        series(
+            "Last Known Setpoint (Unconfirmed)",
+            setpointContinuation(),
+            "#059669",
+            {
+                stepped: "after",
+                borderDash: [2, 4],
+                borderWidth: 2,
+                pointRadius: 0,
+                yAxisID: "y"
+            }
+        )
+
+    ], {
+        scales: {
+            x: timeAxis,
+            y: {
+                type: "linear",
+                position: "left",
+                title: {
+                    display: true,
+                    text: "Indoor Temperature (°F)"
+                },
+                ticks: {
+                    color: "#dc2626"
+                }
+            },
+            yOutdoor: {
+                type: "linear",
+                position: "right",
+                title: {
+                    display: true,
+                    text: "Outdoor Temperature (°F)"
+                },
+                ticks: {
+                    color: "#2563eb"
+                },
+                grid: {
+                    drawOnChartArea: false
+                }
+            }
+        }
+    });
+
+    makeChart("thermostatChart", [
+        series("Actual Temperature",
+               thermostatSeries("temperature"),
+               "#2563eb", {stepped:"after"}),
+        series("Setpoint",
+               thermostatSeries("setpoint"),
+               "#dc2626",
+               {stepped:"after", borderDash:[5,4]}),
+
+        series("Last Known Setpoint (Unconfirmed)",
+               setpointContinuation(),
+               "#dc2626",
+               {
+                   stepped:"after",
+                   borderDash:[2,4],
+                   borderWidth:2,
+                   pointRadius:0
+               })
+    ]);
+
+    const actionValues = {
+        off: 0,
+        idle: 1,
+        fan: 2,
+        cooling: 3,
+        heating: 4
+    };
+
+    const actions = {
+        0: "Off",
+        1: "Idle",
+        2: "Fan",
+        3: "Cooling",
+        4: "Heating"
+    };
+
+    const activityPoints = [];
+
+    for (const interval of h.hvac_intervals) {
+        const start = Math.max(cutoff, interval.start);
+        const stop = Math.min(end, interval.end);
+
+        if (stop <= start) continue;
+
+        const y = actionValues[interval.action] ?? null;
+
+        activityPoints.push(point(start, y));
+        activityPoints.push(point(stop, y));
+    }
+
+    makeChart("activityChart", [
+        series("HVAC Action", activityPoints,
+               "#ea580c", {stepped:"after"})
+    ], {
+        scales: {
+            x: {
+                type: "linear",
+                ticks: {
+                    maxTicksLimit: 6,
+                    callback: v => stamp(v / 1000)
+                }
+            },
+            y: {
+                min: 0,
+                max: 4,
+                ticks: {
+                    stepSize: 1,
+                    callback: v => actions[v]
+                }
+            }
+        }
+    });
+
+    makeChart("humidityChart", [
+        series("Indoor Humidity",
+               thermostatSeries("humidity"),
+               "#059669", {stepped:"after"}),
+        series("Outdoor Humidity",
+               outdoor.map(r => point(r.timestamp, r.humidity)),
+               "#2563eb")
+    ]);
+
+    makeChart("solarChart", [
+        series("Solar Radiation (W/m²)",
+               outdoor.map(r =>
+                   point(r.timestamp, r.solar_radiation)),
+               "#ea580c")
+    ]);
+
+    makeChart("windChart", [
+        series("Wind Speed (mph)",
+               outdoor.map(r => point(r.timestamp, r.wind_speed)),
+               "#2563eb"),
+        series("Wind Gust (mph)",
+               outdoor.map(r => point(r.timestamp, r.wind_gust)),
+               "#9333ea")
+    ]);
+}
+
+function dailyChart(id, values, label, color) {
+    if (charts[id]) charts[id].destroy();
+
+    charts[id] = new Chart($(id), {
+        type: "bar",
+        data: {
+            labels: data.daily.map(r => r.date),
+            datasets: [{
+                label,
+                data: values,
+                backgroundColor: color
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            scales: {
+                y: {beginAtZero: true}
+            }
+        }
+    });
+}
+
+function renderDaily() {
+    dailyChart(
+        "dailyChart",
+        data.daily.map(r => r.heating_minutes / 60),
+        "Heating Hours",
+        "#ea580c"
+    );
+
+    dailyChart(
+        "dutyChart",
+        data.daily.map(r => r.heating_duty_percent),
+        "Heating Duty Cycle (%)",
+        "#2563eb"
+    );
+
+    const complete = data.daily.filter(r =>
+        r.coverage_percent >= 95 &&
+        r.monitored_hours >= 23 &&
+        r.outdoor_samples >= 100 &&
+        Number.isFinite(r.outdoor_avg_f) &&
+        Number.isFinite(r.heating_duty_percent)
+    );
+
+    if (charts.demandChart)
+        charts.demandChart.destroy();
+
+    charts.demandChart = new Chart($("demandChart"), {
+        type: "scatter",
+        data: {
+            datasets: [{
+                label: "Daily Heating Duty (%)",
+                backgroundColor: "#ea580c",
+                data: complete.map(r => ({
+                    x: r.outdoor_avg_f,
+                    y: r.heating_duty_percent
+                }))
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: "Outdoor Average (°F)"
+                    }
+                },
+                y: {
+                    min: 0,
+                    max: 100,
+                    title: {
+                        display: true,
+                        text: "Heating Duty Cycle (%)"
+                    }
+                }
+            },
+            plugins: {
+                subtitle: {
+                    display: true,
+                    text: complete.length
+                        ? complete.length + " qualifying days"
+                        : "Awaiting complete monitored days"
+                }
+            }
+        }
+    });
+
+    $("dailyTable").innerHTML = [...data.daily]
+        .reverse()
+        .map(r => `
+            <tr>
+                <td>${esc(r.date)}</td>
+                <td>${fmt(r.heating_minutes / 60, 2)}</td>
+                <td>${fmt(r.heating_duty_percent, 1, "%")}</td>
+                <td>${fmt(r.monitored_hours, 2)}</td>
+                <td>${fmt(r.coverage_percent, 1, "%")}</td>
+                <td>${fmt(r.outdoor_avg_f, 1, "°F")}</td>
+            </tr>
+        `).join("");
+}
+
+document.querySelectorAll("#windows button").forEach(button => {
+    button.onclick = () => {
+        selectedWindow = button.dataset.window;
+
+        document.querySelectorAll("#windows button")
+            .forEach(b => b.classList.toggle("active", b === button));
+
+        if (data) renderRuntime();
+    };
+});
+
+document.querySelectorAll("#historyWindows button").forEach(button => {
+    button.onclick = () => {
+        selectedHours = Number(button.dataset.hours);
+
+        document.querySelectorAll("#historyWindows button")
+            .forEach(b => b.classList.toggle("active", b === button));
+
+        if (data) renderHistory();
+    };
+});
+
+async function load() {
+    try {
+        const response = await fetch(
+            "home_climate.json?t=" + Date.now(),
+            {cache:"no-store"}
+        );
+
+        if (!response.ok)
+            throw new Error("Unable to load Home Climate data");
+
+        data = await response.json();
+
+        $("updated").textContent =
+            "Updated: " +
+            stamp(Date.parse(data.generated_at) / 1000) +
+            " Mountain Time | Home Assistant + Tempest";
+
+        const warnings = [];
+
+        if (!data.collection.healthy)
+            warnings.push("Collector data may be stale.");
+
+        if (Date.now() - Date.parse(data.generated_at) > 1200000)
+            warnings.push("Published data is more than 20 minutes old.");
+
+        if (data.runtime.today.coverage_percent < 95)
+            warnings.push(
+                "Today's HVAC history is incomplete. " +
+                "Duty cycle represents monitored time only."
+            );
+
+        $("warning").innerHTML = warnings.length
+            ? `<div class="notice">${esc(warnings.join(" "))}</div>`
+            : "";
+
+        renderCurrent();
+        renderRuntime();
+        renderHistory();
+        renderDaily();
+
+        $("methodology").innerHTML =
+            "<strong>Measurement methodology</strong><br>" +
+            esc(data.methodology.runtime) + "<br>" +
+            esc(data.methodology.coverage) + "<br>" +
+            esc(data.methodology.outdoor_average) + "<br>" +
+            data.methodology.limitations.map(esc).join("<br>");
+
+    } catch (error) {
+        $("warning").innerHTML =
+            `<div class="notice">${esc(error.message)}</div>`;
+    }
+}
+
+load();
+setInterval(load, 300000);
+</script>
+
+</body>
+</html>

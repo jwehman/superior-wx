@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superior Weather | Forecast Verification</title>
+
+<style>
+:root {
+    color-scheme:light;
+    --bg: #e9eaec;
+    --panel: #ffffff;
+    --border: #d3d5d9;
+    --text: #111111;
+    --muted: #5f646b;
+    --blue: #1d6fd6;
+    --orange: #ff4f00;
+    --green: #16803c;
+    --red: #c62828;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    font-size: 15px;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 16px 16px 40px;
+}
+
+h1 { font-size: 26px; margin: 0; }
+h2 { font-size: 18px; margin: 0 0 16px; }
+
+a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 16px 0 24px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    overflow: auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.card .value {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.muted { color: var(--muted); }
+.warm { color: var(--orange); }
+.cold { color: var(--blue); }
+.good { color: var(--green); }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th, td {
+    padding: 11px 12px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+th:first-child, td:first-child { text-align: left; }
+
+select, button {
+    padding: 8px 12px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+button {
+    cursor: pointer;
+    min-height: 44px;
+    background: var(--panel);
+}
+
+select {
+    min-height: 44px;
+    background: var(--panel);
+}
+
+nav {
+    align-items: center;
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+}
+
+footer {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    main { padding: 12px; }
+    .panel { padding: 14px; }
+    h1 { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<h1>Weather Forecast Verification</h1>
+<p class="muted">
+    National Weather Service forecasts vs. Superior backyard observations
+</p>
+
+<nav>
+    <a href="index.html?v=71">Superior Weather</a>
+    <a href="kbjc.html?v=71">KBJC Airport</a>
+    <a href="forecast.html?v=71"><strong>Forecast Accuracy</strong></a>
+    <a href="backyard.html?v=71">My Backyard</a>
+    <a href="home_climate.html?v=71">Home Climate</a>
+    <button onclick="loadData()">Refresh</button>
+</nav>
+
+<p id="status" class="muted">Loading forecast data...</p>
+
+<div class="cards" id="cards"></div>
+
+<section class="panel">
+    <h2>Official NWS Temperature Outlook</h2>
+    <div id="outlook"></div>
+    <p class="muted">
+        Official NWS daily highs and morning lows. Accuracy statistics below use complete calendar-day hourly forecasts independently.
+    </p>
+</section>
+
+<section class="panel">
+    <h2>Forecast Accuracy by Lead Time</h2>
+
+    <div class="controls">
+        <select id="location" onchange="renderAccuracy()">
+            <option value="Superior">NWS Superior</option>
+            <option value="Boulder">NWS Boulder</option>
+        </select>
+
+        <select id="window" onchange="renderAccuracy()">
+            <option value="all">All time</option>
+            <option value="30">Last 30 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="365">Last 365 days</option>
+        </select>
+    </div>
+
+    <h2>Mean Absolute Error (°F)</h2>
+    <div class="legend">
+        <span class="warm">● High temperature</span>
+        <span class="cold">● Low temperature</span>
+    </div>
+
+    <div id="chart"></div>
+    <div id="accuracy"></div>
+
+    <p class="muted">
+        MAE = mean absolute error.
+        RMSE = root mean square error.
+        Positive bias means the forecast was too warm;
+        negative bias means it was too cold.
+    </p>
+</section>
+
+<section class="panel">
+    <h2>Most Recent Verified Forecasts</h2>
+    <div id="verified"></div>
+</section>
+
+<section class="panel">
+    <h2>Actual Backyard Temperature History</h2>
+    <div id="observations"></div>
+</section>
+
+
+<section class="panel">
+    <h2>Precipitation &amp; Snowfall Outlook</h2>
+    <div id="precipOutlook">Loading...</div>
+    <p class="muted">
+        PoP is the maximum forecast-period precipitation probability,
+        not the probability for the entire calendar day.
+        Accumulation is expressed in inches.
+        An asterisk indicates incomplete forecast coverage.
+    </p>
+</section>
+
+<section class="panel">
+    <h2>Wind Outlook</h2>
+    <div id="windOutlook">Loading...</div>
+    <p class="muted">
+        All wind speeds and gusts are in MPH.
+    </p>
+</section>
+
+<section class="panel">
+    <h2>Atmospheric Outlook</h2>
+    <div id="atmosphereOutlook">Loading...</div>
+</section>
+
+<section class="panel">
+    <h2>Expanded Weather Forecast Accuracy</h2>
+
+    <div class="controls">
+        <select id="weatherLocation"
+                onchange="renderWeatherAccuracy()">
+            <option value="Superior">NWS Superior</option>
+            <option value="Boulder">NWS Boulder</option>
+        </select>
+
+        <select id="weatherMetric"
+                onchange="renderWeatherAccuracy()">
+            <option value="precipitation">Precipitation</option>
+            <option value="wind_gust_max">Maximum wind gust</option>
+            <option value="wind_speed_avg">Average wind speed</option>
+            <option value="wind_speed_max">Maximum wind speed</option>
+            <option value="humidity_avg">Average humidity</option>
+            <option value="humidity_min">Minimum humidity</option>
+            <option value="humidity_max">Maximum humidity</option>
+            <option value="dewpoint_avg">Average dew point</option>
+            <option value="dewpoint_min">Minimum dew point</option>
+            <option value="dewpoint_max">Maximum dew point</option>
+        </select>
+
+        <select id="weatherWindow"
+                onchange="renderWeatherAccuracy()">
+            <option value="all">All time</option>
+            <option value="30">Last 30 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="365">Last 365 days</option>
+        </select>
+    </div>
+
+    <div id="weatherAccuracyChart"></div>
+    <div id="weatherAccuracy"></div>
+    <p id="weatherAccuracyNote" class="muted"></p>
+</section>
+
+<section class="panel">
+    <h2>Precipitation Event Verification</h2>
+    <div id="precipEvents"></div>
+    <p class="muted">
+        Measurable precipitation threshold: 0.01 inches.
+        Primary statistics exclude potential frozen-precipitation days.
+    </p>
+</section>
+
+<section class="panel">
+    <h2>Recent Verified Weather Forecasts</h2>
+    <div id="weatherVerified"></div>
+</section>
+
+<section class="panel">
+    <h2>Actual Backyard Weather History</h2>
+    <div id="weatherObserved"></div>
+</section>
+
+<footer>
+    Forecast source: NOAA National Weather Service,
+    Denver/Boulder forecast office.<br>
+    Observation source: Tempest via Weather Underground
+    station KCOSUPER57.<br>
+    All temperatures in Fahrenheit.
+    All calendar dates use America/Denver.<br>
+    Forecast highs and lows are hourly-derived estimates.
+    Boulder comparisons include geographical differences
+    between Boulder and the observation station.
+</footer>
+
+</main>
+
+<script>
+
+let DATA = null;
+
+let WEATHER = null;
+
+
+const WEATHER_METRICS = {
+    precipitation: ["Precipitation", "in", 3],
+    wind_gust_max: ["Maximum wind gust", "mph", 1],
+    wind_speed_avg: ["Average wind speed", "mph", 1],
+    wind_speed_max: ["Maximum wind speed", "mph", 1],
+    humidity_avg: ["Average humidity", "%", 1],
+    humidity_min: ["Minimum humidity", "%", 1],
+    humidity_max: ["Maximum humidity", "%", 1],
+    dewpoint_avg: ["Average dew point", "°F", 1],
+    dewpoint_min: ["Minimum dew point", "°F", 1],
+    dewpoint_max: ["Maximum dew point", "°F", 1]
+};
+
+function renderWeatherAccuracy() {
+    if (!WEATHER) return;
+
+    const location =
+        document.getElementById("weatherLocation").value;
+
+    const metric =
+        document.getElementById("weatherMetric").value;
+
+    const window =
+        document.getElementById("weatherWindow").value;
+
+    const [label, units, digits] = WEATHER_METRICS[metric];
+
+    const records = WEATHER.accuracy[location][window];
+
+    const rows = records.map(r => {
+        const m = r.metrics[metric];
+
+        return [
+            "D+" + r.lead_days,
+            m.samples,
+            fmt(m.mae, digits),
+            fmt(m.bias, digits),
+            fmt(m.rmse, digits)
+        ];
+    });
+
+    document.getElementById("weatherAccuracy").innerHTML =
+        table([
+            "Lead",
+            "Samples",
+            "MAE (" + units + ")",
+            "Bias (" + units + ")",
+            "RMSE (" + units + ")"
+        ], rows);
+
+    document.getElementById("weatherAccuracyNote").textContent =
+        label + ": positive bias indicates overprediction; " +
+        "negative bias indicates underprediction. " +
+        (metric === "precipitation"
+            ? "Primary statistics exclude freezing-risk days."
+            : "Both locations are compared against the Superior backyard station.");
+
+    renderWeatherErrorChart(records, metric, units);
+    renderPrecipEvents(records);
+    renderWeatherVerified();
+}
+
+function renderWeatherErrorChart(records, metric, units) {
+    const element =
+        document.getElementById("weatherAccuracyChart");
+
+    const values = records.flatMap(r => [
+        r.metrics[metric].mae,
+        r.metrics[metric].rmse
+    ]).filter(v => v != null);
+
+    if (!values.length) {
+        element.innerHTML =
+            '<p class="muted">Awaiting verified forecast samples.</p>';
+        return;
+    }
+
+    const W = 900, H = 280;
+    const L = 65, R = 25, T = 20, B = 40;
+
+    const maximum = Math.max(
+        metric === "precipitation" ? 0.01 : 1,
+        Math.max(...values) * 1.15
+    );
+
+    const x = day =>
+        L + (day - 1) * (W - L - R) / 6;
+
+    const y = value =>
+        H - B - value / maximum * (H - T - B);
+
+    let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+
+    for (let i = 0; i <= 5; i++) {
+        const v = maximum * i / 5;
+        const py = y(v);
+
+        svg += `
+            <line x1="${L}" y1="${py}"
+                x2="${W-R}" y2="${py}"
+                stroke="var(--border)"/>
+            <text x="${L-8}" y="${py+4}"
+                text-anchor="end"
+                fill="var(--muted)" font-size="12">
+                ${v.toFixed(metric === "precipitation" ? 3 : 1)}
+            </text>`;
+    }
+
+    for (let day = 1; day <= 7; day++) {
+        svg += `
+            <text x="${x(day)}" y="${H-12}"
+                text-anchor="middle"
+                fill="var(--muted)" font-size="12">
+                D+${day}
+            </text>`;
+    }
+
+    for (const [key, color] of [
+        ["mae", "var(--orange)"],
+        ["rmse", "var(--blue)"]
+    ]) {
+        let previous = null;
+
+        for (const r of records) {
+            const value = r.metrics[metric][key];
+
+            if (value == null) {
+                previous = null;
+                continue;
+            }
+
+            const px = x(r.lead_days);
+            const py = y(value);
+
+            if (previous) {
+                svg += `
+                    <line x1="${previous[0]}"
+                        y1="${previous[1]}"
+                        x2="${px}" y2="${py}"
+                        stroke="${color}" stroke-width="2.5"/>`;
+            }
+
+            svg += `
+                <circle cx="${px}" cy="${py}" r="5"
+                    fill="${color}">
+                    <title>D+${r.lead_days}: ${value} ${units}</title>
+                </circle>`;
+
+            previous = [px, py];
+        }
+    }
+
+    element.innerHTML =
+        '<div class="legend">' +
+        '<span class="warm">● MAE</span>' +
+        '<span class="cold">● RMSE</span>' +
+        '</div>' + svg + '</svg>';
+}
+
+function renderPrecipEvents(records) {
+    const rows = records.map(r => {
+        const m = r.metrics.precipitation;
+
+        return [
+            "D+" + r.lead_days,
+            m.samples,
+            m.hits,
+            m.misses,
+            m.false_alarms,
+            m.correct_dry,
+            fmt(m.event_mae, 3),
+            fmt(m.forecast_total, 3),
+            fmt(m.observed_total, 3),
+            fmt(m.cumulative_error, 3),
+            m.excluded_freezing_risk
+        ];
+    });
+
+    document.getElementById("precipEvents").innerHTML =
+        table([
+            "Lead", "Samples", "Hits", "Misses",
+            "False Alarms", "Correct Dry",
+            "Event MAE (in)",
+            "Forecast Total (in)",
+            "Actual Total (in)",
+            "Total Error (in)",
+            "Freezing Exclusions"
+        ], rows);
+}
+
+
+function renderWeatherVerified() {
+    if (!WEATHER) return;
+
+    const location =
+        document.getElementById("weatherLocation").value;
+
+    const metric =
+        document.getElementById("weatherMetric").value;
+
+    const [label, units, digits] = WEATHER_METRICS[metric];
+
+    const records = WEATHER.verified
+        .filter(r =>
+            r.location === location &&
+            r.metric === metric
+        )
+        .sort((a,b) =>
+            b.target_date.localeCompare(a.target_date) ||
+            a.lead_days - b.lead_days
+        )
+        .slice(0, 50);
+
+    const element =
+        document.getElementById("weatherVerified");
+
+    if (!records.length) {
+        element.innerHTML =
+            '<p class="muted">Awaiting completed forecast comparisons.</p>';
+        return;
+    }
+
+    const rows = records.map(r => [
+        weatherDate(r.target_date),
+        r.snapshot_date,
+        "D+" + r.lead_days,
+        fmt(r.forecast, digits),
+        fmt(r.actual, digits),
+        fmt(r.error, digits),
+        r.freezing_risk ? "Freezing risk" : "—"
+    ]);
+
+    element.innerHTML = table([
+        "Target Date",
+        "Forecast Date",
+        "Lead",
+        "Predicted (" + units + ")",
+        "Actual (" + units + ")",
+        "Error (" + units + ")",
+        "Condition"
+    ], rows);
+}
+
+function renderWeatherObserved() {
+    if (!WEATHER) return;
+
+    const dates = Object.keys(WEATHER.observations)
+        .sort()
+        .reverse()
+        .slice(0, 30);
+
+    const rows = dates.map(date => {
+        const obs = WEATHER.observations[date];
+
+        const v = (key, digits=0) =>
+            fmt(obs[key]?.value, digits);
+
+        return [
+            weatherDate(date),
+            v("tempHigh"),
+            v("tempLow"),
+            v("precipTotal", 2),
+            v("windspeedAvg", 1),
+            v("windspeedHigh", 1),
+            v("windgustHigh", 1),
+            v("humidityAvg"),
+            v("dewptAvg"),
+            v("pressureMax", 2),
+            v("pressureMin", 2),
+            v("solarRadiationHigh")
+        ];
+    });
+
+    document.getElementById("weatherObserved").innerHTML =
+        table([
+            "Date",
+            "High F",
+            "Low F",
+            "Precip in",
+            "Avg Wind mph",
+            "Max Wind mph",
+            "Gust mph",
+            "Avg RH %",
+            "Avg Dew Point F",
+            "Max Pressure inHg",
+            "Min Pressure inHg",
+            "Peak Solar W/m²"
+        ], rows);
+}
+
+async function loadWeather() {
+    try {
+        const response = await fetch(
+            "weather_events.json?t=" + Date.now(),
+            {cache: "no-store"}
+        );
+
+        if (!response.ok)
+            throw new Error("HTTP " + response.status);
+
+        WEATHER = await response.json();
+
+        renderWeatherOutlook();
+        renderWeatherAccuracy();
+        renderWeatherObserved();
+
+    } catch (err) {
+        document.getElementById("precipOutlook").textContent =
+            "Weather data unavailable: " + err.message;
+    }
+}
+
+function weatherDate(date) {
+    return new Date(date + "T12:00:00Z")
+        .toLocaleDateString("en-US", {
+            weekday: "short",
+            month: "short",
+            day: "numeric",
+            timeZone: "America/Denver"
+        });
+}
+
+function weatherValue(row, parameter, field="value", digits=1) {
+    const p = row?.parameters?.[parameter];
+
+    if (!p || p[field] == null)
+        return "—";
+
+    return Number(p[field]).toFixed(digits) +
+        (p.complete ? "" : "*");
+}
+
+function renderWeatherOutlook() {
+    const outlook = WEATHER.outlook;
+
+    const dates = [...new Set(
+        outlook.map(r => r.target_date)
+    )].sort();
+
+    const find = (location, date) =>
+        outlook.find(r =>
+            r.location === location &&
+            r.target_date === date
+        );
+
+    const precip = [];
+    const wind = [];
+    const atmosphere = [];
+
+    for (const date of dates) {
+        const s = find("Superior", date);
+        const b = find("Boulder", date);
+        const label = weatherDate(date);
+        const lead = "D+" + (s || b).lead_days;
+
+        precip.push([
+            label, lead,
+            weatherValue(s, "probabilityOfPrecipitation", "value", 0),
+            weatherValue(s, "quantitativePrecipitation", "value", 2),
+            weatherValue(s, "snowfallAmount", "value", 2),
+            weatherValue(s, "iceAccumulation", "value", 2),
+            weatherValue(b, "probabilityOfPrecipitation", "value", 0),
+            weatherValue(b, "quantitativePrecipitation", "value", 2),
+            weatherValue(b, "snowfallAmount", "value", 2),
+            weatherValue(b, "iceAccumulation", "value", 2)
+        ]);
+
+        wind.push([
+            label, lead,
+            weatherValue(s, "windSpeed", "average"),
+            weatherValue(s, "windSpeed", "maximum"),
+            weatherValue(s, "windGust", "value"),
+            weatherValue(b, "windSpeed", "average"),
+            weatherValue(b, "windSpeed", "maximum"),
+            weatherValue(b, "windGust", "value")
+        ]);
+
+        atmosphere.push([
+            label, lead,
+            weatherValue(s, "relativeHumidity", "average", 0),
+            weatherValue(s, "dewpoint", "average"),
+            weatherValue(s, "skyCover", "average", 0),
+            weatherValue(b, "relativeHumidity", "average", 0),
+            weatherValue(b, "dewpoint", "average"),
+            weatherValue(b, "skyCover", "average", 0)
+        ]);
+    }
+
+    document.getElementById("precipOutlook").innerHTML =
+        table([
+            "Date", "Lead",
+            "Superior PoP %", "Liquid in", "Snow in", "Ice in",
+            "Boulder PoP %", "Liquid in", "Snow in", "Ice in"
+        ], precip);
+
+    document.getElementById("windOutlook").innerHTML =
+        table([
+            "Date", "Lead",
+            "Superior Avg", "Max", "Gust",
+            "Boulder Avg", "Max", "Gust"
+        ], wind);
+
+    document.getElementById("atmosphereOutlook").innerHTML =
+        table([
+            "Date", "Lead",
+            "Superior RH %", "Dew Point F", "Cloud %",
+            "Boulder RH %", "Dew Point F", "Cloud %"
+        ], atmosphere);
+}
+
+
+
+function fmt(value, digits = 0) {
+    return value == null ? "—" : Number(value).toFixed(digits);
+}
+
+function signed(value) {
+    if (value == null) return "—";
+    return (value > 0 ? "+" : "") + Number(value).toFixed(1);
+}
+
+function temp(value) {
+    return value == null ? "—" : fmt(value) + "°";
+}
+
+function pct(value) {
+    return value == null ? "—" : fmt(value, 1) + "%";
+}
+
+function errorCell(value) {
+    if (value == null) return "—";
+    const cls = value > 0 ? "warm" : value < 0 ? "cold" : "good";
+    return `<span class="${cls}">${signed(value)}</span>`;
+}
+
+function table(headers, rows) {
+    return `<table>
+        <thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+        <tbody>
+        ${rows.map(r => `<tr>${r.map(v => `<td>${v}</td>`).join("")}</tr>`).join("")}
+        </tbody>
+    </table>`;
+}
+
+async function loadData() {
+    try {
+        const response = await fetch("forecast.json?t=" + Date.now());
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        DATA = await response.json();
+
+        document.getElementById("status").textContent =
+            "Last analysis: " +
+            new Date(DATA.generated_at).toLocaleString(
+                "en-US", {timeZone: "America/Denver"}
+            ) + " Mountain Time";
+
+        renderCards();
+        renderOutlook();
+        renderAccuracy();
+        renderVerified();
+        renderObservations();
+        await loadWeather();
+
+    } catch (err) {
+        document.getElementById("status").textContent =
+            "Forecast data unavailable: " + err.message;
+    }
+}
+
+function renderCards() {
+    const latest = DATA.observations.slice(-1)[0];
+
+    const cards = [
+        ["Observation days", DATA.counts.observations],
+        ["Archived forecast rows", DATA.counts.forecasts],
+        ["Verified forecast rows", DATA.counts.verified],
+        ["Last measured high", latest ? temp(latest.high) : "—"],
+        ["Last measured low", latest ? temp(latest.low) : "—"]
+    ];
+
+    document.getElementById("cards").innerHTML =
+        cards.map(c => `
+            <div class="card">
+                <div class="muted">${c[0]}</div>
+                <div class="value">${c[1]}</div>
+            </div>
+        `).join("");
+}
+
+
+function renderOutlook() {
+    const records = DATA.official_extrema || [];
+
+    const latest = records.map(r => r.snapshot_date).sort().pop();
+
+    const current = records.filter(r =>
+        r.snapshot_date === latest &&
+        r.lead_days >= 0 && r.lead_days <= 7
+    );
+
+    const dates = [...new Set(
+        current.map(r => r.target_date)
+    )].sort();
+
+    function getTemp(location, date, kind) {
+        const r = current.find(r =>
+            r.location === location &&
+            r.target_date === date &&
+            r.kind === kind
+        );
+        return temp(r?.temperature);
+    }
+
+    const rows = dates.map(date => {
+        const r = current.find(r => r.target_date === date);
+        return [
+            new Date(date + "T12:00:00Z").toLocaleDateString(
+                "en-US", {
+                    weekday: "short",
+                    month: "short",
+                    day: "numeric",
+                    timeZone: "America/Denver"
+                }
+            ),
+            "D+" + r.lead_days,
+            getTemp("Superior", date, "high"),
+            getTemp("Superior", date, "low"),
+            getTemp("Boulder", date, "high"),
+            getTemp("Boulder", date, "low")
+        ];
+    });
+
+    document.getElementById("outlook").innerHTML = table(
+        ["Date", "Lead", "Superior High", "Superior Morning Low",
+         "Boulder High", "Boulder Morning Low"],
+        rows
+    );
+}
+
+function renderAccuracy() {
+    if (!DATA) return;
+
+    const location = document.getElementById("location").value;
+    const window = document.getElementById("window").value;
+    const records = DATA.accuracy[location][window];
+
+    const rows = records.map(r => [
+        "Day " + r.lead_days,
+        r.high.samples,
+        fmt(r.high.mae, 2),
+        errorCell(r.high.bias),
+        fmt(r.high.rmse, 2),
+        pct(r.high.within_2f),
+        pct(r.high.within_5f),
+        r.low.samples,
+        fmt(r.low.mae, 2),
+        errorCell(r.low.bias),
+        fmt(r.low.rmse, 2),
+        pct(r.low.within_2f),
+        pct(r.low.within_5f)
+    ]);
+
+    document.getElementById("accuracy").innerHTML = table(
+        ["Lead",
+         "High N", "High MAE", "High Bias", "High RMSE",
+         "High ±2°F", "High ±5°F",
+         "Low N", "Low MAE", "Low Bias", "Low RMSE",
+         "Low ±2°F", "Low ±5°F"],
+        rows
+    );
+
+    renderChart(records);
+}
+
+function renderChart(records) {
+    const values = records.flatMap(r => [r.high.mae, r.low.mae])
+        .filter(v => v != null);
+
+    const element = document.getElementById("chart");
+
+    if (!values.length) {
+        element.innerHTML =
+            '<p class="muted">Awaiting verified forecast samples.</p>';
+        return;
+    }
+
+    const width = 900;
+    const height = 280;
+    const left = 55;
+    const right = 30;
+    const top = 20;
+    const bottom = 40;
+
+    const maximum = Math.max(5, Math.ceil(Math.max(...values) / 5) * 5);
+
+    const x = day =>
+        left + (day - 1) * (width - left - right) / 6;
+
+    const y = value =>
+        height - bottom -
+        value / maximum * (height - top - bottom);
+
+    let svg = `<svg viewBox="0 0 ${width} ${height}">`;
+
+    for (let i = 0; i <= 5; i++) {
+        const value = maximum * i / 5;
+        const py = y(value);
+
+        svg += `
+            <line x1="${left}" y1="${py}"
+                  x2="${width-right}" y2="${py}"
+                  stroke="var(--border)"/>
+            <text x="${left-10}" y="${py+4}"
+                  text-anchor="end" fill="var(--muted)"
+                  font-size="12">${value.toFixed(0)}°</text>`;
+    }
+
+    for (let day = 1; day <= 7; day++) {
+        svg += `<text x="${x(day)}" y="${height-12}"
+            text-anchor="middle" fill="var(--muted)"
+            font-size="12">Day ${day}</text>`;
+    }
+
+    for (const [key, color] of [
+        ["high", "var(--orange)"], ["low", "var(--blue)"]
+    ]) {
+        let previous = null;
+
+        for (const r of records) {
+            const value = r[key].mae;
+
+            if (value == null) {
+                previous = null;
+                continue;
+            }
+
+            const px = x(r.lead_days);
+            const py = y(value);
+
+            if (previous) {
+                svg += `<line x1="${previous[0]}" y1="${previous[1]}"
+                    x2="${px}" y2="${py}"
+                    stroke="${color}" stroke-width="2.5"/>`;
+            }
+
+            svg += `<circle cx="${px}" cy="${py}" r="5"
+                     fill="${color}">
+                     <title>Day ${r.lead_days}: ${value}°F</title>
+                     </circle>`;
+
+            previous = [px, py];
+        }
+    }
+
+    element.innerHTML = svg + "</svg>";
+}
+
+function renderVerified() {
+    const records = DATA.verified.slice().reverse().slice(0, 50);
+
+    if (!records.length) {
+        document.getElementById("verified").innerHTML =
+            '<p class="muted">No completed forecast comparisons yet.</p>';
+        return;
+    }
+
+    const rows = records.map(r => [
+        r.target_date,
+        r.location,
+        r.snapshot_date,
+        "D+" + r.lead_days,
+        temp(r.forecast_high),
+        temp(r.actual_high),
+        errorCell(r.high_error),
+        temp(r.forecast_low),
+        temp(r.actual_low),
+        errorCell(r.low_error)
+    ]);
+
+    document.getElementById("verified").innerHTML = table(
+        ["Target Date", "Location", "Forecast Date", "Lead",
+         "Predicted High", "Actual High", "High Error",
+         "Predicted Low", "Actual Low", "Low Error"],
+        rows
+    );
+}
+
+function renderObservations() {
+    const rows = DATA.observations.slice().reverse().slice(0, 30)
+        .map(r => [
+            r.date,
+            temp(r.high),
+            temp(r.low),
+            temp(r.average),
+            r.high == null || r.low == null
+                ? "—" : temp(r.high - r.low)
+        ]);
+
+    document.getElementById("observations").innerHTML = table(
+        ["Date", "Actual High", "Actual Low", "Average", "Daily Range"],
+        rows
+    );
+}
+
+loadData();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,4053 @@
+{
+  "generated_at": "2026-12-04T08:00:15.634268-07:00",
+  "station": "KCOSUPER57",
+  "timezone": "America/Denver",
+  "units": "F",
+  "observation_source": "Weather Underground",
+  "forecast_source": "National Weather Service",
+  "counts": {
+    "observations": 10,
+    "forecasts": 72,
+    "verified": 12
+  },
+  "observations": [
+    {
+      "date": "2026-11-24",
+      "station": "KCOSUPER57",
+      "high": 53.0,
+      "low": 24.0,
+      "average": 38.0,
+      "observation_time": "2026-11-24 23:55:00",
+      "qc_status": -1
+    },
+    {
+      "date": "2026-11-25",
+      "station": "KCOSUPER57",
+      "high": 48.0,
+      "low": 28.0,
+      "average": 36.0,
+      "observation_time": "2026-11-25 23:55:00",
+      "qc_status": -1
+    },
+    {
+      "date": "2026-11-26",
+      "station": "KCOSUPER57",
+      "high": 56.0,
+      "low": 30.0,
+      "average": 45.0,
+      "observation_time": "2026-11-26 23:55:00",
+      "qc_status": -1
+    },
+    {
+      "date": "2026-11-27",
+      "station": "KCOSUPER57",
+      "high": 59.0,
+      "low": 51.0,
+      "average": 56.0,
+      "observation_time": "2026-11-27 23:55:00",
+      "qc_status": -1
+    },
+    {
+      "date": "2026-11-28",
+      "station": "KCOSUPER57",
+      "high": 56.0,
+      "low": 30.0,
+      "average": 43.0,
+      "observation_time": "2026-11-28 23:55:00",
+      "qc_status": -1
+    },
+    {
+      "date": "2026-11-29",
+      "station": "KCOSUPER57",
+      "high": 47.0,
+      "low": 23.0,
+      "average": 35.0,
+      "observation_time": "2026-11-29 23:55:00",
+      "qc_status": -1
+    },
+    {
+      "date": "2026-11-30",
+      "station": "KCOSUPER57",
+      "high": 62.0,
+      "low": 32.0,
+      "average": 46.0,
+      "observation_time": "2026-11-30 23:55:00",
+      "qc_status": -1
+    },
+    {
+      "date": "2026-12-01",
+      "station": "KCOSUPER57",
+      "high": 55.0,
+      "low": 38.0,
+      "average": 45.0,
+      "observation_time": "2026-12-01 23:55:00",
+      "qc_status": -1
+    },
+    {
+      "date": "2026-12-02",
+      "station": "KCOSUPER57",
+      "high": 52.0,
+      "low": 37.0,
+      "average": 44.0,
+      "observation_time": "2026-12-02 23:55:00",
+      "qc_status": -1
+    },
+    {
+      "date": "2026-12-03",
+      "station": "KCOSUPER57",
+      "high": 44.0,
+      "low": 35.0,
+      "average": 39.0,
+      "observation_time": "2026-12-03 23:55:00",
+      "qc_status": -1
+    }
+  ],
+  "forecasts": [
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-11-30",
+      "lead_days": 0,
+      "high": null,
+      "low": null,
+      "hours_available": 9,
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T15:54:22.586300-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-01",
+      "lead_days": 1,
+      "high": 57.0,
+      "low": 35.0,
+      "hours_available": 24,
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T15:54:22.586300-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-02",
+      "lead_days": 2,
+      "high": 57.0,
+      "low": 34.0,
+      "hours_available": 24,
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T15:54:22.586300-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-03",
+      "lead_days": 3,
+      "high": 46.0,
+      "low": 33.0,
+      "hours_available": 24,
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T15:54:22.586300-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-04",
+      "lead_days": 4,
+      "high": 48.0,
+      "low": 31.0,
+      "hours_available": 24,
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T15:54:22.586300-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-05",
+      "lead_days": 5,
+      "high": 43.0,
+      "low": 31.0,
+      "hours_available": 24,
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T15:54:22.586300-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-06",
+      "lead_days": 6,
+      "high": 41.0,
+      "low": 31.0,
+      "hours_available": 24,
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T15:54:22.586300-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-07",
+      "lead_days": 7,
+      "high": null,
+      "low": null,
+      "hours_available": 3,
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T15:54:22.586300-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-11-30",
+      "lead_days": 0,
+      "high": null,
+      "low": null,
+      "hours_available": 9,
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T15:54:23.269358-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-01",
+      "lead_days": 1,
+      "high": 55.0,
+      "low": 35.0,
+      "hours_available": 24,
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T15:54:23.269358-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-02",
+      "lead_days": 2,
+      "high": 55.0,
+      "low": 34.0,
+      "hours_available": 24,
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T15:54:23.269358-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-03",
+      "lead_days": 3,
+      "high": 44.0,
+      "low": 34.0,
+      "hours_available": 24,
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T15:54:23.269358-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-04",
+      "lead_days": 4,
+      "high": 46.0,
+      "low": 31.0,
+      "hours_available": 24,
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T15:54:23.269358-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-05",
+      "lead_days": 5,
+      "high": 41.0,
+      "low": 31.0,
+      "hours_available": 24,
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T15:54:23.269358-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-06",
+      "lead_days": 6,
+      "high": 40.0,
+      "low": 31.0,
+      "hours_available": 24,
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T15:54:23.269358-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-07",
+      "lead_days": 7,
+      "high": null,
+      "low": null,
+      "hours_available": 3,
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T15:54:23.269358-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-01",
+      "lead_days": 0,
+      "high": null,
+      "low": null,
+      "hours_available": 16,
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:06.615182-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-02",
+      "lead_days": 1,
+      "high": 57.0,
+      "low": 35.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:06.615182-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-03",
+      "lead_days": 2,
+      "high": 45.0,
+      "low": 32.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:06.615182-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-04",
+      "lead_days": 3,
+      "high": 49.0,
+      "low": 31.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:06.615182-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-05",
+      "lead_days": 4,
+      "high": 39.0,
+      "low": 30.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:06.615182-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-06",
+      "lead_days": 5,
+      "high": 38.0,
+      "low": 26.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:06.615182-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-07",
+      "lead_days": 6,
+      "high": null,
+      "low": null,
+      "hours_available": 20,
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:06.615182-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-01",
+      "lead_days": 0,
+      "high": null,
+      "low": null,
+      "hours_available": 16,
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:15.198891-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-02",
+      "lead_days": 1,
+      "high": 55.0,
+      "low": 34.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:15.198891-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-03",
+      "lead_days": 2,
+      "high": 43.0,
+      "low": 32.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:15.198891-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-04",
+      "lead_days": 3,
+      "high": 46.0,
+      "low": 30.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:15.198891-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-05",
+      "lead_days": 4,
+      "high": 37.0,
+      "low": 31.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:15.198891-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-06",
+      "lead_days": 5,
+      "high": 36.0,
+      "low": 25.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:15.198891-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-07",
+      "lead_days": 6,
+      "high": null,
+      "low": null,
+      "hours_available": 20,
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:15.198891-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-02",
+      "lead_days": 0,
+      "high": null,
+      "low": null,
+      "hours_available": 16,
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:03.520656-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-03",
+      "lead_days": 1,
+      "high": 47.0,
+      "low": 32.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:03.520656-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-04",
+      "lead_days": 2,
+      "high": 49.0,
+      "low": 32.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:03.520656-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-05",
+      "lead_days": 3,
+      "high": 39.0,
+      "low": 28.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:03.520656-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-06",
+      "lead_days": 4,
+      "high": 35.0,
+      "low": 24.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:03.520656-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-07",
+      "lead_days": 5,
+      "high": 39.0,
+      "low": 19.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:03.520656-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-08",
+      "lead_days": 6,
+      "high": null,
+      "low": null,
+      "hours_available": 20,
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:03.520656-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-02",
+      "lead_days": 0,
+      "high": null,
+      "low": null,
+      "hours_available": 16,
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:16.133693-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-03",
+      "lead_days": 1,
+      "high": 44.0,
+      "low": 32.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:16.133693-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-04",
+      "lead_days": 2,
+      "high": 46.0,
+      "low": 31.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:16.133693-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-05",
+      "lead_days": 3,
+      "high": 37.0,
+      "low": 29.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:16.133693-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-06",
+      "lead_days": 4,
+      "high": 33.0,
+      "low": 24.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:16.133693-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-07",
+      "lead_days": 5,
+      "high": 35.0,
+      "low": 20.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:16.133693-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-08",
+      "lead_days": 6,
+      "high": null,
+      "low": null,
+      "hours_available": 20,
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:16.133693-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-03",
+      "lead_days": 0,
+      "high": null,
+      "low": null,
+      "hours_available": 16,
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:03.903931-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-04",
+      "lead_days": 1,
+      "high": 49.0,
+      "low": 31.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:03.903931-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-05",
+      "lead_days": 2,
+      "high": 38.0,
+      "low": 28.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:03.903931-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-06",
+      "lead_days": 3,
+      "high": 36.0,
+      "low": 23.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:03.903931-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-07",
+      "lead_days": 4,
+      "high": 38.0,
+      "low": 17.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:03.903931-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-08",
+      "lead_days": 5,
+      "high": 38.0,
+      "low": 18.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:03.903931-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-09",
+      "lead_days": 6,
+      "high": null,
+      "low": null,
+      "hours_available": 20,
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:03.903931-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-03",
+      "lead_days": 0,
+      "high": null,
+      "low": null,
+      "hours_available": 16,
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:08.656135-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-04",
+      "lead_days": 1,
+      "high": 46.0,
+      "low": 32.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:08.656135-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-05",
+      "lead_days": 2,
+      "high": 36.0,
+      "low": 29.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:08.656135-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-06",
+      "lead_days": 3,
+      "high": 34.0,
+      "low": 22.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:08.656135-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-07",
+      "lead_days": 4,
+      "high": 35.0,
+      "low": 18.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:08.656135-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-08",
+      "lead_days": 5,
+      "high": 35.0,
+      "low": 18.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:08.656135-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-09",
+      "lead_days": 6,
+      "high": null,
+      "low": null,
+      "hours_available": 20,
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:08.656135-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-04",
+      "lead_days": 0,
+      "high": null,
+      "low": null,
+      "hours_available": 16,
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:03.700354-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-05",
+      "lead_days": 1,
+      "high": 40.0,
+      "low": 29.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:03.700354-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-06",
+      "lead_days": 2,
+      "high": 37.0,
+      "low": 24.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:03.700354-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-07",
+      "lead_days": 3,
+      "high": 38.0,
+      "low": 18.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:03.700354-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-08",
+      "lead_days": 4,
+      "high": 35.0,
+      "low": 19.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:03.700354-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-09",
+      "lead_days": 5,
+      "high": 41.0,
+      "low": 21.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:03.700354-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-10",
+      "lead_days": 6,
+      "high": null,
+      "low": null,
+      "hours_available": 20,
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:03.700354-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-04",
+      "lead_days": 0,
+      "high": null,
+      "low": null,
+      "hours_available": 16,
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:11.898996-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-05",
+      "lead_days": 1,
+      "high": 39.0,
+      "low": 30.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:11.898996-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-06",
+      "lead_days": 2,
+      "high": 34.0,
+      "low": 24.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:11.898996-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-07",
+      "lead_days": 3,
+      "high": 34.0,
+      "low": 18.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:11.898996-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-08",
+      "lead_days": 4,
+      "high": 35.0,
+      "low": 17.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:11.898996-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-09",
+      "lead_days": 5,
+      "high": 42.0,
+      "low": 20.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:11.898996-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-10",
+      "lead_days": 6,
+      "high": null,
+      "low": null,
+      "hours_available": 20,
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:11.898996-07:00"
+    }
+  ],
+  "official_extrema": [
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-11-30",
+      "lead_days": 0,
+      "kind": "high",
+      "temperature": 59.0,
+      "valid_time": "2026-11-30T14:00:00+00:00/PT13H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:44.689290-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-11-30",
+      "lead_days": 0,
+      "kind": "low",
+      "temperature": 31.0,
+      "valid_time": "2026-11-30T12:00:00+00:00/PT4H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:44.689290-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-01",
+      "lead_days": 1,
+      "kind": "high",
+      "temperature": 57.0,
+      "valid_time": "2026-12-01T14:00:00+00:00/PT13H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:44.689290-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-01",
+      "lead_days": 1,
+      "kind": "low",
+      "temperature": 35.0,
+      "valid_time": "2026-12-01T02:00:00+00:00/PT14H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:44.689290-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-02",
+      "lead_days": 2,
+      "kind": "high",
+      "temperature": 58.0,
+      "valid_time": "2026-12-02T14:00:00+00:00/PT13H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:44.689290-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-02",
+      "lead_days": 2,
+      "kind": "low",
+      "temperature": 33.0,
+      "valid_time": "2026-12-02T02:00:00+00:00/PT14H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:44.689290-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-03",
+      "lead_days": 3,
+      "kind": "high",
+      "temperature": 48.0,
+      "valid_time": "2026-12-03T14:00:00+00:00/PT13H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:44.689290-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-03",
+      "lead_days": 3,
+      "kind": "low",
+      "temperature": 35.0,
+      "valid_time": "2026-12-03T02:00:00+00:00/PT14H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:44.689290-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-04",
+      "lead_days": 4,
+      "kind": "high",
+      "temperature": 51.0,
+      "valid_time": "2026-12-04T14:00:00+00:00/PT13H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:44.689290-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-04",
+      "lead_days": 4,
+      "kind": "low",
+      "temperature": 28.0,
+      "valid_time": "2026-12-04T02:00:00+00:00/PT14H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:44.689290-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-05",
+      "lead_days": 5,
+      "kind": "high",
+      "temperature": 47.0,
+      "valid_time": "2026-12-05T14:00:00+00:00/PT13H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:44.689290-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-05",
+      "lead_days": 5,
+      "kind": "low",
+      "temperature": 30.0,
+      "valid_time": "2026-12-05T02:00:00+00:00/PT14H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:44.689290-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-06",
+      "lead_days": 6,
+      "kind": "high",
+      "temperature": 44.0,
+      "valid_time": "2026-12-06T14:00:00+00:00/PT13H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:44.689290-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-06",
+      "lead_days": 6,
+      "kind": "low",
+      "temperature": 29.0,
+      "valid_time": "2026-12-06T02:00:00+00:00/PT14H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:44.689290-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-07",
+      "lead_days": 7,
+      "kind": "high",
+      "temperature": 45.0,
+      "valid_time": "2026-12-07T14:00:00+00:00/PT13H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:44.689290-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-07",
+      "lead_days": 7,
+      "kind": "low",
+      "temperature": 23.0,
+      "valid_time": "2026-12-07T02:00:00+00:00/PT14H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:44.689290-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-11-30",
+      "lead_days": 0,
+      "kind": "high",
+      "temperature": 58.0,
+      "valid_time": "2026-11-30T14:00:00+00:00/PT13H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:45.608525-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-11-30",
+      "lead_days": 0,
+      "kind": "low",
+      "temperature": 31.0,
+      "valid_time": "2026-11-30T12:00:00+00:00/PT4H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:45.608525-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-01",
+      "lead_days": 1,
+      "kind": "high",
+      "temperature": 55.0,
+      "valid_time": "2026-12-01T14:00:00+00:00/PT13H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:45.608525-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-01",
+      "lead_days": 1,
+      "kind": "low",
+      "temperature": 34.0,
+      "valid_time": "2026-12-01T02:00:00+00:00/PT14H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:45.608525-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-02",
+      "lead_days": 2,
+      "kind": "high",
+      "temperature": 55.0,
+      "valid_time": "2026-12-02T14:00:00+00:00/PT13H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:45.608525-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-02",
+      "lead_days": 2,
+      "kind": "low",
+      "temperature": 32.0,
+      "valid_time": "2026-12-02T02:00:00+00:00/PT14H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:45.608525-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-03",
+      "lead_days": 3,
+      "kind": "high",
+      "temperature": 46.0,
+      "valid_time": "2026-12-03T14:00:00+00:00/PT13H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:45.608525-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-03",
+      "lead_days": 3,
+      "kind": "low",
+      "temperature": 35.0,
+      "valid_time": "2026-12-03T02:00:00+00:00/PT14H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:45.608525-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-04",
+      "lead_days": 4,
+      "kind": "high",
+      "temperature": 49.0,
+      "valid_time": "2026-12-04T14:00:00+00:00/PT13H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:45.608525-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-04",
+      "lead_days": 4,
+      "kind": "low",
+      "temperature": 29.0,
+      "valid_time": "2026-12-04T02:00:00+00:00/PT14H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:45.608525-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-05",
+      "lead_days": 5,
+      "kind": "high",
+      "temperature": 44.0,
+      "valid_time": "2026-12-05T14:00:00+00:00/PT13H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:45.608525-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-05",
+      "lead_days": 5,
+      "kind": "low",
+      "temperature": 30.0,
+      "valid_time": "2026-12-05T02:00:00+00:00/PT14H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:45.608525-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-06",
+      "lead_days": 6,
+      "kind": "high",
+      "temperature": 42.0,
+      "valid_time": "2026-12-06T14:00:00+00:00/PT13H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:45.608525-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-06",
+      "lead_days": 6,
+      "kind": "low",
+      "temperature": 28.0,
+      "valid_time": "2026-12-06T02:00:00+00:00/PT14H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:45.608525-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-07",
+      "lead_days": 7,
+      "kind": "high",
+      "temperature": 42.0,
+      "valid_time": "2026-12-07T14:00:00+00:00/PT13H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:45.608525-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-07",
+      "lead_days": 7,
+      "kind": "low",
+      "temperature": 24.0,
+      "valid_time": "2026-12-07T02:00:00+00:00/PT14H",
+      "issued_at": "2026-11-30T18:46:24+00:00",
+      "retrieved_at": "2026-11-30T16:20:45.608525-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-01",
+      "lead_days": 0,
+      "kind": "high",
+      "temperature": 57.0,
+      "valid_time": "2026-12-01T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:09.898344-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-01",
+      "lead_days": 0,
+      "kind": "low",
+      "temperature": 35.0,
+      "valid_time": "2026-12-01T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:09.898344-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-02",
+      "lead_days": 1,
+      "kind": "high",
+      "temperature": 58.0,
+      "valid_time": "2026-12-02T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:09.898344-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-02",
+      "lead_days": 1,
+      "kind": "low",
+      "temperature": 34.0,
+      "valid_time": "2026-12-02T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:09.898344-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-03",
+      "lead_days": 2,
+      "kind": "high",
+      "temperature": 47.0,
+      "valid_time": "2026-12-03T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:09.898344-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-03",
+      "lead_days": 2,
+      "kind": "low",
+      "temperature": 32.0,
+      "valid_time": "2026-12-03T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:09.898344-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-04",
+      "lead_days": 3,
+      "kind": "high",
+      "temperature": 50.0,
+      "valid_time": "2026-12-04T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:09.898344-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-04",
+      "lead_days": 3,
+      "kind": "low",
+      "temperature": 30.0,
+      "valid_time": "2026-12-04T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:09.898344-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-05",
+      "lead_days": 4,
+      "kind": "high",
+      "temperature": 42.0,
+      "valid_time": "2026-12-05T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:09.898344-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-05",
+      "lead_days": 4,
+      "kind": "low",
+      "temperature": 30.0,
+      "valid_time": "2026-12-05T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:09.898344-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-06",
+      "lead_days": 5,
+      "kind": "high",
+      "temperature": 40.0,
+      "valid_time": "2026-12-06T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:09.898344-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-06",
+      "lead_days": 5,
+      "kind": "low",
+      "temperature": 27.0,
+      "valid_time": "2026-12-06T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:09.898344-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-07",
+      "lead_days": 6,
+      "kind": "high",
+      "temperature": 43.0,
+      "valid_time": "2026-12-07T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:09.898344-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-07",
+      "lead_days": 6,
+      "kind": "low",
+      "temperature": 20.0,
+      "valid_time": "2026-12-07T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:09.898344-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-08",
+      "lead_days": 7,
+      "kind": "high",
+      "temperature": 43.0,
+      "valid_time": "2026-12-08T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:09.898344-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-08",
+      "lead_days": 7,
+      "kind": "low",
+      "temperature": 20.0,
+      "valid_time": "2026-12-08T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:09.898344-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-01",
+      "lead_days": 0,
+      "kind": "high",
+      "temperature": 55.0,
+      "valid_time": "2026-12-01T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:18.310805-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-01",
+      "lead_days": 0,
+      "kind": "low",
+      "temperature": 34.0,
+      "valid_time": "2026-12-01T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:18.310805-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-02",
+      "lead_days": 1,
+      "kind": "high",
+      "temperature": 56.0,
+      "valid_time": "2026-12-02T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:18.310805-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-02",
+      "lead_days": 1,
+      "kind": "low",
+      "temperature": 33.0,
+      "valid_time": "2026-12-02T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:18.310805-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-03",
+      "lead_days": 2,
+      "kind": "high",
+      "temperature": 44.0,
+      "valid_time": "2026-12-03T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:18.310805-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-03",
+      "lead_days": 2,
+      "kind": "low",
+      "temperature": 32.0,
+      "valid_time": "2026-12-03T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:18.310805-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-04",
+      "lead_days": 3,
+      "kind": "high",
+      "temperature": 47.0,
+      "valid_time": "2026-12-04T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:18.310805-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-04",
+      "lead_days": 3,
+      "kind": "low",
+      "temperature": 29.0,
+      "valid_time": "2026-12-04T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:18.310805-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-05",
+      "lead_days": 4,
+      "kind": "high",
+      "temperature": 40.0,
+      "valid_time": "2026-12-05T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:18.310805-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-05",
+      "lead_days": 4,
+      "kind": "low",
+      "temperature": 30.0,
+      "valid_time": "2026-12-05T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:18.310805-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-06",
+      "lead_days": 5,
+      "kind": "high",
+      "temperature": 37.0,
+      "valid_time": "2026-12-06T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:18.310805-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-06",
+      "lead_days": 5,
+      "kind": "low",
+      "temperature": 27.0,
+      "valid_time": "2026-12-06T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:18.310805-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-07",
+      "lead_days": 6,
+      "kind": "high",
+      "temperature": 40.0,
+      "valid_time": "2026-12-07T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:18.310805-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-07",
+      "lead_days": 6,
+      "kind": "low",
+      "temperature": 20.0,
+      "valid_time": "2026-12-07T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:18.310805-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-08",
+      "lead_days": 7,
+      "kind": "high",
+      "temperature": 40.0,
+      "valid_time": "2026-12-08T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:18.310805-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-08",
+      "lead_days": 7,
+      "kind": "low",
+      "temperature": 20.0,
+      "valid_time": "2026-12-08T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-01T06:46:27+00:00",
+      "retrieved_at": "2026-12-01T08:00:18.310805-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-02",
+      "lead_days": 0,
+      "kind": "high",
+      "temperature": 57.0,
+      "valid_time": "2026-12-02T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:06.901742-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-02",
+      "lead_days": 0,
+      "kind": "low",
+      "temperature": 35.0,
+      "valid_time": "2026-12-02T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:06.901742-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-03",
+      "lead_days": 1,
+      "kind": "high",
+      "temperature": 49.0,
+      "valid_time": "2026-12-03T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:06.901742-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-03",
+      "lead_days": 1,
+      "kind": "low",
+      "temperature": 32.0,
+      "valid_time": "2026-12-03T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:06.901742-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-04",
+      "lead_days": 2,
+      "kind": "high",
+      "temperature": 51.0,
+      "valid_time": "2026-12-04T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:06.901742-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-04",
+      "lead_days": 2,
+      "kind": "low",
+      "temperature": 32.0,
+      "valid_time": "2026-12-04T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:06.901742-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-05",
+      "lead_days": 3,
+      "kind": "high",
+      "temperature": 41.0,
+      "valid_time": "2026-12-05T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:06.901742-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-05",
+      "lead_days": 3,
+      "kind": "low",
+      "temperature": 28.0,
+      "valid_time": "2026-12-05T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:06.901742-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-06",
+      "lead_days": 4,
+      "kind": "high",
+      "temperature": 38.0,
+      "valid_time": "2026-12-06T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:06.901742-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-06",
+      "lead_days": 4,
+      "kind": "low",
+      "temperature": 24.0,
+      "valid_time": "2026-12-06T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:06.901742-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-07",
+      "lead_days": 5,
+      "kind": "high",
+      "temperature": 41.0,
+      "valid_time": "2026-12-07T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:06.901742-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-07",
+      "lead_days": 5,
+      "kind": "low",
+      "temperature": 19.0,
+      "valid_time": "2026-12-07T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:06.901742-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-08",
+      "lead_days": 6,
+      "kind": "high",
+      "temperature": 41.0,
+      "valid_time": "2026-12-08T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:06.901742-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-08",
+      "lead_days": 6,
+      "kind": "low",
+      "temperature": 19.0,
+      "valid_time": "2026-12-08T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:06.901742-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-09",
+      "lead_days": 7,
+      "kind": "high",
+      "temperature": 46.0,
+      "valid_time": "2026-12-09T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:06.901742-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-09",
+      "lead_days": 7,
+      "kind": "low",
+      "temperature": 18.0,
+      "valid_time": "2026-12-09T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:06.901742-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-02",
+      "lead_days": 0,
+      "kind": "high",
+      "temperature": 55.0,
+      "valid_time": "2026-12-02T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:17.804614-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-02",
+      "lead_days": 0,
+      "kind": "low",
+      "temperature": 35.0,
+      "valid_time": "2026-12-02T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:17.804614-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-03",
+      "lead_days": 1,
+      "kind": "high",
+      "temperature": 46.0,
+      "valid_time": "2026-12-03T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:17.804614-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-03",
+      "lead_days": 1,
+      "kind": "low",
+      "temperature": 32.0,
+      "valid_time": "2026-12-03T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:17.804614-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-04",
+      "lead_days": 2,
+      "kind": "high",
+      "temperature": 48.0,
+      "valid_time": "2026-12-04T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:17.804614-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-04",
+      "lead_days": 2,
+      "kind": "low",
+      "temperature": 31.0,
+      "valid_time": "2026-12-04T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:17.804614-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-05",
+      "lead_days": 3,
+      "kind": "high",
+      "temperature": 39.0,
+      "valid_time": "2026-12-05T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:17.804614-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-05",
+      "lead_days": 3,
+      "kind": "low",
+      "temperature": 29.0,
+      "valid_time": "2026-12-05T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:17.804614-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-06",
+      "lead_days": 4,
+      "kind": "high",
+      "temperature": 35.0,
+      "valid_time": "2026-12-06T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:17.804614-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-06",
+      "lead_days": 4,
+      "kind": "low",
+      "temperature": 25.0,
+      "valid_time": "2026-12-06T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:17.804614-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-07",
+      "lead_days": 5,
+      "kind": "high",
+      "temperature": 37.0,
+      "valid_time": "2026-12-07T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:17.804614-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-07",
+      "lead_days": 5,
+      "kind": "low",
+      "temperature": 19.0,
+      "valid_time": "2026-12-07T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:17.804614-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-08",
+      "lead_days": 6,
+      "kind": "high",
+      "temperature": 37.0,
+      "valid_time": "2026-12-08T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:17.804614-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-08",
+      "lead_days": 6,
+      "kind": "low",
+      "temperature": 19.0,
+      "valid_time": "2026-12-08T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:17.804614-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-09",
+      "lead_days": 7,
+      "kind": "high",
+      "temperature": 43.0,
+      "valid_time": "2026-12-09T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:17.804614-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-09",
+      "lead_days": 7,
+      "kind": "low",
+      "temperature": 18.0,
+      "valid_time": "2026-12-09T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-02T06:46:32+00:00",
+      "retrieved_at": "2026-12-02T08:00:17.804614-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-03",
+      "lead_days": 0,
+      "kind": "high",
+      "temperature": 43.0,
+      "valid_time": "2026-12-03T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:05.829587-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-03",
+      "lead_days": 0,
+      "kind": "low",
+      "temperature": 34.0,
+      "valid_time": "2026-12-03T08:00:00+00:00/PT8H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:05.829587-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-04",
+      "lead_days": 1,
+      "kind": "high",
+      "temperature": 49.0,
+      "valid_time": "2026-12-04T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:05.829587-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-04",
+      "lead_days": 1,
+      "kind": "low",
+      "temperature": 30.0,
+      "valid_time": "2026-12-04T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:05.829587-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-05",
+      "lead_days": 2,
+      "kind": "high",
+      "temperature": 39.0,
+      "valid_time": "2026-12-05T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:05.829587-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-05",
+      "lead_days": 2,
+      "kind": "low",
+      "temperature": 27.0,
+      "valid_time": "2026-12-05T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:05.829587-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-06",
+      "lead_days": 3,
+      "kind": "high",
+      "temperature": 36.0,
+      "valid_time": "2026-12-06T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:05.829587-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-06",
+      "lead_days": 3,
+      "kind": "low",
+      "temperature": 23.0,
+      "valid_time": "2026-12-06T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:05.829587-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-07",
+      "lead_days": 4,
+      "kind": "high",
+      "temperature": 39.0,
+      "valid_time": "2026-12-07T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:05.829587-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-07",
+      "lead_days": 4,
+      "kind": "low",
+      "temperature": 16.0,
+      "valid_time": "2026-12-07T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:05.829587-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-08",
+      "lead_days": 5,
+      "kind": "high",
+      "temperature": 39.0,
+      "valid_time": "2026-12-08T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:05.829587-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-08",
+      "lead_days": 5,
+      "kind": "low",
+      "temperature": 16.0,
+      "valid_time": "2026-12-08T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:05.829587-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-09",
+      "lead_days": 6,
+      "kind": "high",
+      "temperature": 44.0,
+      "valid_time": "2026-12-09T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:05.829587-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-09",
+      "lead_days": 6,
+      "kind": "low",
+      "temperature": 16.0,
+      "valid_time": "2026-12-09T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:05.829587-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-10",
+      "lead_days": 7,
+      "kind": "high",
+      "temperature": 45.0,
+      "valid_time": "2026-12-10T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:05.829587-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-10",
+      "lead_days": 7,
+      "kind": "low",
+      "temperature": 21.0,
+      "valid_time": "2026-12-10T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:05.829587-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-03",
+      "lead_days": 0,
+      "kind": "high",
+      "temperature": 43.0,
+      "valid_time": "2026-12-03T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:11.303883-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-03",
+      "lead_days": 0,
+      "kind": "low",
+      "temperature": 32.0,
+      "valid_time": "2026-12-03T08:00:00+00:00/PT8H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:11.303883-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-04",
+      "lead_days": 1,
+      "kind": "high",
+      "temperature": 46.0,
+      "valid_time": "2026-12-04T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:11.303883-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-04",
+      "lead_days": 1,
+      "kind": "low",
+      "temperature": 30.0,
+      "valid_time": "2026-12-04T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:11.303883-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-05",
+      "lead_days": 2,
+      "kind": "high",
+      "temperature": 37.0,
+      "valid_time": "2026-12-05T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:11.303883-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-05",
+      "lead_days": 2,
+      "kind": "low",
+      "temperature": 28.0,
+      "valid_time": "2026-12-05T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:11.303883-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-06",
+      "lead_days": 3,
+      "kind": "high",
+      "temperature": 34.0,
+      "valid_time": "2026-12-06T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:11.303883-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-06",
+      "lead_days": 3,
+      "kind": "low",
+      "temperature": 24.0,
+      "valid_time": "2026-12-06T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:11.303883-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-07",
+      "lead_days": 4,
+      "kind": "high",
+      "temperature": 36.0,
+      "valid_time": "2026-12-07T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:11.303883-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-07",
+      "lead_days": 4,
+      "kind": "low",
+      "temperature": 16.0,
+      "valid_time": "2026-12-07T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:11.303883-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-08",
+      "lead_days": 5,
+      "kind": "high",
+      "temperature": 36.0,
+      "valid_time": "2026-12-08T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:11.303883-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-08",
+      "lead_days": 5,
+      "kind": "low",
+      "temperature": 15.0,
+      "valid_time": "2026-12-08T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:11.303883-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-09",
+      "lead_days": 6,
+      "kind": "high",
+      "temperature": 42.0,
+      "valid_time": "2026-12-09T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:11.303883-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-09",
+      "lead_days": 6,
+      "kind": "low",
+      "temperature": 15.0,
+      "valid_time": "2026-12-09T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:11.303883-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-10",
+      "lead_days": 7,
+      "kind": "high",
+      "temperature": 43.0,
+      "valid_time": "2026-12-10T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:11.303883-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-03",
+      "target_date": "2026-12-10",
+      "lead_days": 7,
+      "kind": "low",
+      "temperature": 20.0,
+      "valid_time": "2026-12-10T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-03T14:46:31+00:00",
+      "retrieved_at": "2026-12-03T08:00:11.303883-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-04",
+      "lead_days": 0,
+      "kind": "high",
+      "temperature": 49.0,
+      "valid_time": "2026-12-04T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:07.104580-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-04",
+      "lead_days": 0,
+      "kind": "low",
+      "temperature": 31.0,
+      "valid_time": "2026-12-04T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:07.104580-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-05",
+      "lead_days": 1,
+      "kind": "high",
+      "temperature": 42.0,
+      "valid_time": "2026-12-05T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:07.104580-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-05",
+      "lead_days": 1,
+      "kind": "low",
+      "temperature": 29.0,
+      "valid_time": "2026-12-05T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:07.104580-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-06",
+      "lead_days": 2,
+      "kind": "high",
+      "temperature": 38.0,
+      "valid_time": "2026-12-06T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:07.104580-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-06",
+      "lead_days": 2,
+      "kind": "low",
+      "temperature": 24.0,
+      "valid_time": "2026-12-06T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:07.104580-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-07",
+      "lead_days": 3,
+      "kind": "high",
+      "temperature": 39.0,
+      "valid_time": "2026-12-07T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:07.104580-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-07",
+      "lead_days": 3,
+      "kind": "low",
+      "temperature": 17.0,
+      "valid_time": "2026-12-07T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:07.104580-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-08",
+      "lead_days": 4,
+      "kind": "high",
+      "temperature": 36.0,
+      "valid_time": "2026-12-08T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:07.104580-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-08",
+      "lead_days": 4,
+      "kind": "low",
+      "temperature": 17.0,
+      "valid_time": "2026-12-08T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:07.104580-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-09",
+      "lead_days": 5,
+      "kind": "high",
+      "temperature": 42.0,
+      "valid_time": "2026-12-09T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:07.104580-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-09",
+      "lead_days": 5,
+      "kind": "low",
+      "temperature": 17.0,
+      "valid_time": "2026-12-09T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:07.104580-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-10",
+      "lead_days": 6,
+      "kind": "high",
+      "temperature": 44.0,
+      "valid_time": "2026-12-10T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:07.104580-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-10",
+      "lead_days": 6,
+      "kind": "low",
+      "temperature": 22.0,
+      "valid_time": "2026-12-10T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:07.104580-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-11",
+      "lead_days": 7,
+      "kind": "high",
+      "temperature": 47.0,
+      "valid_time": "2026-12-11T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:07.104580-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-11",
+      "lead_days": 7,
+      "kind": "low",
+      "temperature": 25.0,
+      "valid_time": "2026-12-11T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:07.104580-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-04",
+      "lead_days": 0,
+      "kind": "high",
+      "temperature": 48.0,
+      "valid_time": "2026-12-04T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:15.589831-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-04",
+      "lead_days": 0,
+      "kind": "low",
+      "temperature": 31.0,
+      "valid_time": "2026-12-04T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:15.589831-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-05",
+      "lead_days": 1,
+      "kind": "high",
+      "temperature": 40.0,
+      "valid_time": "2026-12-05T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:15.589831-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-05",
+      "lead_days": 1,
+      "kind": "low",
+      "temperature": 30.0,
+      "valid_time": "2026-12-05T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:15.589831-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-06",
+      "lead_days": 2,
+      "kind": "high",
+      "temperature": 35.0,
+      "valid_time": "2026-12-06T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:15.589831-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-06",
+      "lead_days": 2,
+      "kind": "low",
+      "temperature": 26.0,
+      "valid_time": "2026-12-06T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:15.589831-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-07",
+      "lead_days": 3,
+      "kind": "high",
+      "temperature": 35.0,
+      "valid_time": "2026-12-07T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:15.589831-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-07",
+      "lead_days": 3,
+      "kind": "low",
+      "temperature": 17.0,
+      "valid_time": "2026-12-07T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:15.589831-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-08",
+      "lead_days": 4,
+      "kind": "high",
+      "temperature": 36.0,
+      "valid_time": "2026-12-08T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:15.589831-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-08",
+      "lead_days": 4,
+      "kind": "low",
+      "temperature": 16.0,
+      "valid_time": "2026-12-08T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:15.589831-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-09",
+      "lead_days": 5,
+      "kind": "high",
+      "temperature": 43.0,
+      "valid_time": "2026-12-09T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:15.589831-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-09",
+      "lead_days": 5,
+      "kind": "low",
+      "temperature": 17.0,
+      "valid_time": "2026-12-09T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:15.589831-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-10",
+      "lead_days": 6,
+      "kind": "high",
+      "temperature": 45.0,
+      "valid_time": "2026-12-10T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:15.589831-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-10",
+      "lead_days": 6,
+      "kind": "low",
+      "temperature": 22.0,
+      "valid_time": "2026-12-10T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:15.589831-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-11",
+      "lead_days": 7,
+      "kind": "high",
+      "temperature": 49.0,
+      "valid_time": "2026-12-11T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:15.589831-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-11",
+      "lead_days": 7,
+      "kind": "low",
+      "temperature": 24.0,
+      "valid_time": "2026-12-11T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-04T06:46:02+00:00",
+      "retrieved_at": "2026-12-04T08:00:15.589831-07:00"
+    }
+  ],
+  "verified": [
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-01",
+      "lead_days": 1,
+      "forecast_high": 57.0,
+      "forecast_low": 35.0,
+      "actual_high": 55.0,
+      "actual_low": 38.0,
+      "high_error": 2.0,
+      "low_error": -3.0
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-01",
+      "lead_days": 1,
+      "forecast_high": 55.0,
+      "forecast_low": 35.0,
+      "actual_high": 55.0,
+      "actual_low": 38.0,
+      "high_error": 0.0,
+      "low_error": -3.0
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-02",
+      "lead_days": 1,
+      "forecast_high": 57.0,
+      "forecast_low": 35.0,
+      "actual_high": 52.0,
+      "actual_low": 37.0,
+      "high_error": 5.0,
+      "low_error": -2.0
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-02",
+      "lead_days": 2,
+      "forecast_high": 57.0,
+      "forecast_low": 34.0,
+      "actual_high": 52.0,
+      "actual_low": 37.0,
+      "high_error": 5.0,
+      "low_error": -3.0
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-02",
+      "lead_days": 1,
+      "forecast_high": 55.0,
+      "forecast_low": 34.0,
+      "actual_high": 52.0,
+      "actual_low": 37.0,
+      "high_error": 3.0,
+      "low_error": -3.0
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-02",
+      "lead_days": 2,
+      "forecast_high": 55.0,
+      "forecast_low": 34.0,
+      "actual_high": 52.0,
+      "actual_low": 37.0,
+      "high_error": 3.0,
+      "low_error": -3.0
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-03",
+      "lead_days": 1,
+      "forecast_high": 47.0,
+      "forecast_low": 32.0,
+      "actual_high": 44.0,
+      "actual_low": 35.0,
+      "high_error": 3.0,
+      "low_error": -3.0
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-03",
+      "lead_days": 2,
+      "forecast_high": 45.0,
+      "forecast_low": 32.0,
+      "actual_high": 44.0,
+      "actual_low": 35.0,
+      "high_error": 1.0,
+      "low_error": -3.0
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-03",
+      "lead_days": 3,
+      "forecast_high": 46.0,
+      "forecast_low": 33.0,
+      "actual_high": 44.0,
+      "actual_low": 35.0,
+      "high_error": 2.0,
+      "low_error": -2.0
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-02",
+      "target_date": "2026-12-03",
+      "lead_days": 1,
+      "forecast_high": 44.0,
+      "forecast_low": 32.0,
+      "actual_high": 44.0,
+      "actual_low": 35.0,
+      "high_error": 0.0,
+      "low_error": -3.0
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-01",
+      "target_date": "2026-12-03",
+      "lead_days": 2,
+      "forecast_high": 43.0,
+      "forecast_low": 32.0,
+      "actual_high": 44.0,
+      "actual_low": 35.0,
+      "high_error": -1.0,
+      "low_error": -3.0
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-11-30",
+      "target_date": "2026-12-03",
+      "lead_days": 3,
+      "forecast_high": 44.0,
+      "forecast_low": 34.0,
+      "actual_high": 44.0,
+      "actual_low": 35.0,
+      "high_error": 0.0,
+      "low_error": -1.0
+    }
+  ],
+  "accuracy": {
+    "Boulder": {
+      "30": [
+        {
+          "lead_days": 1,
+          "high": {
+            "samples": 3,
+            "mae": 3.33,
+            "bias": 3.33,
+            "rmse": 3.56,
+            "within_2f": 33.3,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 3,
+            "mae": 2.67,
+            "bias": -2.67,
+            "rmse": 2.71,
+            "within_2f": 33.3,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 2,
+          "high": {
+            "samples": 2,
+            "mae": 3.0,
+            "bias": 3.0,
+            "rmse": 3.61,
+            "within_2f": 50.0,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 2,
+            "mae": 3.0,
+            "bias": -3.0,
+            "rmse": 3.0,
+            "within_2f": 0.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 3,
+          "high": {
+            "samples": 1,
+            "mae": 2.0,
+            "bias": 2.0,
+            "rmse": 2.0,
+            "within_2f": 100.0,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 1,
+            "mae": 2.0,
+            "bias": -2.0,
+            "rmse": 2.0,
+            "within_2f": 100.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 4,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 5,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 6,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 7,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        }
+      ],
+      "90": [
+        {
+          "lead_days": 1,
+          "high": {
+            "samples": 3,
+            "mae": 3.33,
+            "bias": 3.33,
+            "rmse": 3.56,
+            "within_2f": 33.3,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 3,
+            "mae": 2.67,
+            "bias": -2.67,
+            "rmse": 2.71,
+            "within_2f": 33.3,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 2,
+          "high": {
+            "samples": 2,
+            "mae": 3.0,
+            "bias": 3.0,
+            "rmse": 3.61,
+            "within_2f": 50.0,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 2,
+            "mae": 3.0,
+            "bias": -3.0,
+            "rmse": 3.0,
+            "within_2f": 0.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 3,
+          "high": {
+            "samples": 1,
+            "mae": 2.0,
+            "bias": 2.0,
+            "rmse": 2.0,
+            "within_2f": 100.0,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 1,
+            "mae": 2.0,
+            "bias": -2.0,
+            "rmse": 2.0,
+            "within_2f": 100.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 4,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 5,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 6,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 7,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        }
+      ],
+      "365": [
+        {
+          "lead_days": 1,
+          "high": {
+            "samples": 3,
+            "mae": 3.33,
+            "bias": 3.33,
+            "rmse": 3.56,
+            "within_2f": 33.3,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 3,
+            "mae": 2.67,
+            "bias": -2.67,
+            "rmse": 2.71,
+            "within_2f": 33.3,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 2,
+          "high": {
+            "samples": 2,
+            "mae": 3.0,
+            "bias": 3.0,
+            "rmse": 3.61,
+            "within_2f": 50.0,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 2,
+            "mae": 3.0,
+            "bias": -3.0,
+            "rmse": 3.0,
+            "within_2f": 0.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 3,
+          "high": {
+            "samples": 1,
+            "mae": 2.0,
+            "bias": 2.0,
+            "rmse": 2.0,
+            "within_2f": 100.0,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 1,
+            "mae": 2.0,
+            "bias": -2.0,
+            "rmse": 2.0,
+            "within_2f": 100.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 4,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 5,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 6,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 7,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        }
+      ],
+      "all": [
+        {
+          "lead_days": 1,
+          "high": {
+            "samples": 3,
+            "mae": 3.33,
+            "bias": 3.33,
+            "rmse": 3.56,
+            "within_2f": 33.3,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 3,
+            "mae": 2.67,
+            "bias": -2.67,
+            "rmse": 2.71,
+            "within_2f": 33.3,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 2,
+          "high": {
+            "samples": 2,
+            "mae": 3.0,
+            "bias": 3.0,
+            "rmse": 3.61,
+            "within_2f": 50.0,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 2,
+            "mae": 3.0,
+            "bias": -3.0,
+            "rmse": 3.0,
+            "within_2f": 0.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 3,
+          "high": {
+            "samples": 1,
+            "mae": 2.0,
+            "bias": 2.0,
+            "rmse": 2.0,
+            "within_2f": 100.0,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 1,
+            "mae": 2.0,
+            "bias": -2.0,
+            "rmse": 2.0,
+            "within_2f": 100.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 4,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 5,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 6,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 7,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        }
+      ]
+    },
+    "Superior": {
+      "30": [
+        {
+          "lead_days": 1,
+          "high": {
+            "samples": 3,
+            "mae": 1.0,
+            "bias": 1.0,
+            "rmse": 1.73,
+            "within_2f": 66.7,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 3,
+            "mae": 3.0,
+            "bias": -3.0,
+            "rmse": 3.0,
+            "within_2f": 0.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 2,
+          "high": {
+            "samples": 2,
+            "mae": 2.0,
+            "bias": 1.0,
+            "rmse": 2.24,
+            "within_2f": 50.0,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 2,
+            "mae": 3.0,
+            "bias": -3.0,
+            "rmse": 3.0,
+            "within_2f": 0.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 3,
+          "high": {
+            "samples": 1,
+            "mae": 0.0,
+            "bias": 0.0,
+            "rmse": 0.0,
+            "within_2f": 100.0,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 1,
+            "mae": 1.0,
+            "bias": -1.0,
+            "rmse": 1.0,
+            "within_2f": 100.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 4,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 5,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 6,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 7,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        }
+      ],
+      "90": [
+        {
+          "lead_days": 1,
+          "high": {
+            "samples": 3,
+            "mae": 1.0,
+            "bias": 1.0,
+            "rmse": 1.73,
+            "within_2f": 66.7,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 3,
+            "mae": 3.0,
+            "bias": -3.0,
+            "rmse": 3.0,
+            "within_2f": 0.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 2,
+          "high": {
+            "samples": 2,
+            "mae": 2.0,
+            "bias": 1.0,
+            "rmse": 2.24,
+            "within_2f": 50.0,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 2,
+            "mae": 3.0,
+            "bias": -3.0,
+            "rmse": 3.0,
+            "within_2f": 0.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 3,
+          "high": {
+            "samples": 1,
+            "mae": 0.0,
+            "bias": 0.0,
+            "rmse": 0.0,
+            "within_2f": 100.0,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 1,
+            "mae": 1.0,
+            "bias": -1.0,
+            "rmse": 1.0,
+            "within_2f": 100.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 4,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 5,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 6,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 7,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        }
+      ],
+      "365": [
+        {
+          "lead_days": 1,
+          "high": {
+            "samples": 3,
+            "mae": 1.0,
+            "bias": 1.0,
+            "rmse": 1.73,
+            "within_2f": 66.7,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 3,
+            "mae": 3.0,
+            "bias": -3.0,
+            "rmse": 3.0,
+            "within_2f": 0.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 2,
+          "high": {
+            "samples": 2,
+            "mae": 2.0,
+            "bias": 1.0,
+            "rmse": 2.24,
+            "within_2f": 50.0,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 2,
+            "mae": 3.0,
+            "bias": -3.0,
+            "rmse": 3.0,
+            "within_2f": 0.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 3,
+          "high": {
+            "samples": 1,
+            "mae": 0.0,
+            "bias": 0.0,
+            "rmse": 0.0,
+            "within_2f": 100.0,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 1,
+            "mae": 1.0,
+            "bias": -1.0,
+            "rmse": 1.0,
+            "within_2f": 100.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 4,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 5,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 6,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 7,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        }
+      ],
+      "all": [
+        {
+          "lead_days": 1,
+          "high": {
+            "samples": 3,
+            "mae": 1.0,
+            "bias": 1.0,
+            "rmse": 1.73,
+            "within_2f": 66.7,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 3,
+            "mae": 3.0,
+            "bias": -3.0,
+            "rmse": 3.0,
+            "within_2f": 0.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 2,
+          "high": {
+            "samples": 2,
+            "mae": 2.0,
+            "bias": 1.0,
+            "rmse": 2.24,
+            "within_2f": 50.0,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 2,
+            "mae": 3.0,
+            "bias": -3.0,
+            "rmse": 3.0,
+            "within_2f": 0.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 3,
+          "high": {
+            "samples": 1,
+            "mae": 0.0,
+            "bias": 0.0,
+            "rmse": 0.0,
+            "within_2f": 100.0,
+            "within_5f": 100.0
+          },
+          "low": {
+            "samples": 1,
+            "mae": 1.0,
+            "bias": -1.0,
+            "rmse": 1.0,
+            "within_2f": 100.0,
+            "within_5f": 100.0
+          }
+        },
+        {
+          "lead_days": 4,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 5,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 6,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        },
+        {
+          "lead_days": 7,
+          "high": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          },
+          "low": {
+            "samples": 0,
+            "mae": null,
+            "bias": null,
+            "rmse": null,
+            "within_2f": null,
+            "within_5f": null
+          }
+        }
+      ]
+    }
+  },
+  "outlook": {
+    "Boulder": [
+      {
+        "location": "Boulder",
+        "snapshot_date": "2026-12-04",
+        "target_date": "2026-12-04",
+        "lead_days": 0,
+        "high": null,
+        "low": null,
+        "hours_available": 16,
+        "issued_at": "2026-12-04T06:46:02+00:00",
+        "retrieved_at": "2026-12-04T08:00:03.700354-07:00"
+      },
+      {
+        "location": "Boulder",
+        "snapshot_date": "2026-12-04",
+        "target_date": "2026-12-05",
+        "lead_days": 1,
+        "high": 40.0,
+        "low": 29.0,
+        "hours_available": 24,
+        "issued_at": "2026-12-04T06:46:02+00:00",
+        "retrieved_at": "2026-12-04T08:00:03.700354-07:00"
+      },
+      {
+        "location": "Boulder",
+        "snapshot_date": "2026-12-04",
+        "target_date": "2026-12-06",
+        "lead_days": 2,
+        "high": 37.0,
+        "low": 24.0,
+        "hours_available": 24,
+        "issued_at": "2026-12-04T06:46:02+00:00",
+        "retrieved_at": "2026-12-04T08:00:03.700354-07:00"
+      },
+      {
+        "location": "Boulder",
+        "snapshot_date": "2026-12-04",
+        "target_date": "2026-12-07",
+        "lead_days": 3,
+        "high": 38.0,
+        "low": 18.0,
+        "hours_available": 24,
+        "issued_at": "2026-12-04T06:46:02+00:00",
+        "retrieved_at": "2026-12-04T08:00:03.700354-07:00"
+      },
+      {
+        "location": "Boulder",
+        "snapshot_date": "2026-12-04",
+        "target_date": "2026-12-08",
+        "lead_days": 4,
+        "high": 35.0,
+        "low": 19.0,
+        "hours_available": 24,
+        "issued_at": "2026-12-04T06:46:02+00:00",
+        "retrieved_at": "2026-12-04T08:00:03.700354-07:00"
+      },
+      {
+        "location": "Boulder",
+        "snapshot_date": "2026-12-04",
+        "target_date": "2026-12-09",
+        "lead_days": 5,
+        "high": 41.0,
+        "low": 21.0,
+        "hours_available": 24,
+        "issued_at": "2026-12-04T06:46:02+00:00",
+        "retrieved_at": "2026-12-04T08:00:03.700354-07:00"
+      },
+      {
+        "location": "Boulder",
+        "snapshot_date": "2026-12-04",
+        "target_date": "2026-12-10",
+        "lead_days": 6,
+        "high": null,
+        "low": null,
+        "hours_available": 20,
+        "issued_at": "2026-12-04T06:46:02+00:00",
+        "retrieved_at": "2026-12-04T08:00:03.700354-07:00"
+      }
+    ],
+    "Superior": [
+      {
+        "location": "Superior",
+        "snapshot_date": "2026-12-04",
+        "target_date": "2026-12-04",
+        "lead_days": 0,
+        "high": null,
+        "low": null,
+        "hours_available": 16,
+        "issued_at": "2026-12-04T06:46:02+00:00",
+        "retrieved_at": "2026-12-04T08:00:11.898996-07:00"
+      },
+      {
+        "location": "Superior",
+        "snapshot_date": "2026-12-04",
+        "target_date": "2026-12-05",
+        "lead_days": 1,
+        "high": 39.0,
+        "low": 30.0,
+        "hours_available": 24,
+        "issued_at": "2026-12-04T06:46:02+00:00",
+        "retrieved_at": "2026-12-04T08:00:11.898996-07:00"
+      },
+      {
+        "location": "Superior",
+        "snapshot_date": "2026-12-04",
+        "target_date": "2026-12-06",
+        "lead_days": 2,
+        "high": 34.0,
+        "low": 24.0,
+        "hours_available": 24,
+        "issued_at": "2026-12-04T06:46:02+00:00",
+        "retrieved_at": "2026-12-04T08:00:11.898996-07:00"
+      },
+      {
+        "location": "Superior",
+        "snapshot_date": "2026-12-04",
+        "target_date": "2026-12-07",
+        "lead_days": 3,
+        "high": 34.0,
+        "low": 18.0,
+        "hours_available": 24,
+        "issued_at": "2026-12-04T06:46:02+00:00",
+        "retrieved_at": "2026-12-04T08:00:11.898996-07:00"
+      },
+      {
+        "location": "Superior",
+        "snapshot_date": "2026-12-04",
+        "target_date": "2026-12-08",
+        "lead_days": 4,
+        "high": 35.0,
+        "low": 17.0,
+        "hours_available": 24,
+        "issued_at": "2026-12-04T06:46:02+00:00",
+        "retrieved_at": "2026-12-04T08:00:11.898996-07:00"
+      },
+      {
+        "location": "Superior",
+        "snapshot_date": "2026-12-04",
+        "target_date": "2026-12-09",
+        "lead_days": 5,
+        "high": 42.0,
+        "low": 20.0,
+        "hours_available": 24,
+        "issued_at": "2026-12-04T06:46:02+00:00",
+        "retrieved_at": "2026-12-04T08:00:11.898996-07:00"
+      },
+      {
+        "location": "Superior",
+        "snapshot_date": "2026-12-04",
+        "target_date": "2026-12-10",
+        "lead_days": 6,
+        "high": null,
+        "low": null,
+        "hours_available": 20,
+        "issued_at": "2026-12-04T06:46:02+00:00",
+        "retrieved_at": "2026-12-04T08:00:11.898996-07:00"
+      }
+    ]
+  }
+}
