@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Backyard Weather</title>
+<style>
+/* VOICE: precise, glanceable instrument readout
+   IDEA: a weather-station console panel
+   PICTURE: big current temp + wind dial, then stacked time series
+   COLOUR/TYPE: aluminium ground, black ink, orange pointer; system sans
+   LAYOUT: readout + dial on top, range buttons, one chart per variable */
+:root{color-scheme:light;--bg:#e9eaec;--card:#fff;--ink:#111;--mute:#5f646b;--line:#d3d5d9;--acc:#ff4f00;--blue:#1d6fd6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;justify-content:space-between}
+h1{font-size:30px;line-height:1.05;margin:0;font-weight:600}
+.sub{color:var(--mute);font-size:14px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.card{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--line)}
+.big{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.big .t{font-size:clamp(52px,12vw,84px);font-weight:500;line-height:.95;font-variant-numeric:tabular-nums}
+.big .d{color:var(--mute);padding-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;margin-top:16px}
+.k{font-size:13px;color:var(--mute)}.v{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dial{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial svg{width:100%;max-width:240px;aspect-ratio:1}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:28px 0 6px}
+.bar h2{font-size:20px;margin:0 auto 0 0;font-weight:600}
+.charts{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.fig{position:relative;height:clamp(220px,32vw,300px);touch-action:pan-y}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hint{color:var(--mute);font-size:13px;margin:0 0 10px}.tip{position:absolute;top:4px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.4;pointer-events:none;box-shadow:0 2px 8px #0002;white-space:nowrap;font-variant-numeric:tabular-nums}.tip[hidden]{display:none}
+.legend{font-size:13px;color:var(--mute);margin-bottom:6px}.legend b{font-weight:500}
+.err{background:#ff4f0022;border:1px solid var(--acc);padding:12px;border-radius:10px;margin-top:12px;overflow-wrap:anywhere}
+.note{color:var(--mute);font-size:13px;margin-top:20px}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1 id="name">Weather station</h1><div class="sub" id="stamp">Loading…</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="kbjc.html?v=71" style="align-self:center;color:var(--blue)">KBJC airport</a><a href="forecast.html?v=71" style="align-self:center;color:var(--blue)">Forecast Accuracy</a><a href="index.html?v=71" style="align-self:center;color:var(--blue)">Superior Weather</a><a href="home_climate.html?v=71" style="align-self:center;color:var(--blue)">Home Climate</a><button id="refresh" type="button">Refresh</button></div>
+  </header>
+  <div id="err"></div>
+  <div class="top">
+    <div class="card">
+      <div class="big"><div class="t" id="temp">--</div><div class="d" id="feels"></div></div>
+      <div class="grid" id="stats"></div>
+    </div>
+    <div class="card dial"><svg viewBox="-110 -110 220 220" id="dial" aria-label="Wind direction"></svg></div>
+  </div>
+  <div class="bar">
+    <h2>History</h2>
+    <button type="button" data-h="24">24 h</button>
+    <button type="button" data-h="72">3 d</button>
+    <button type="button" data-h="168">7 d</button>
+    
+  </div>
+  <p class="hint">Touch or hover a chart to read values.<br>
+    Dashed lines: historical hourly summaries.
+    Solid lines: current station samples.<br>
+    Historical gusts and solar radiation represent hourly peaks.
+    Historical pressure is estimated from hourly extrema.</p>
+  <div class="charts" id="charts"></div>
+  <p class="note" id="foot">Data: Backyard Tempest weather station via Weather Underground. Updated every 10 minutes.</p>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TZ='America/Denver';
+const hFmt=new Intl.DateTimeFormat([], {hour:'numeric',timeZone:TZ});
+const dayFmt=new Intl.DateTimeFormat([], {month:'short',day:'numeric',timeZone:TZ});
+const fullFmt=new Intl.DateTimeFormat([], {weekday:'short',hour:'numeric',minute:'2-digit',timeZone:TZ});
+const UNIT={Fahrenheit:'°F',Celsius:'°C','Miles/hour':'mph','Knots':'kt','m/s':'m/s',Degrees:'°','%':'%',Millibars:'mb',mb:'mb',INHG:'inHg',Inches:'in','W/m**2':'W/m²',Pascals:'Pa'};
+const LABEL={kbjc_altimeter:'Altimeter (KBJC airport)',air_temp:'Temperature',dew_point_temperature:'Dew point',relative_humidity:'Humidity',wind_speed:'Wind speed',wind_gust:'Wind gust',wind_direction:'Wind direction',
+  pressure:'Barometric pressure',sea_level_pressure:'Sea-level pressure',altimeter:'Altimeter',solar_radiation:'Solar radiation',precip_accum:'Precip accumulated',
+  precip_accum_one_hour:'Precip 1 h',precip_accum_since_local_midnight:'Precip today',peak_wind_speed:'Peak wind',peak_wind_direction:'Peak wind dir',heat_index:'Heat index',wind_chill:'Wind chill',
+  fuel_temp:'Fuel temp',fuel_moisture:'Fuel moisture',visibility:'Visibility'};
+let hours=24, data=null;
+const lab=v=>LABEL[v]||v.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
+const unit=(v)=>{const u=data.units[v]??data.units[v.replace(/_\d+$/,'')];return u==null?'':(UNIT[u]??u);};
+const last=v=>{const s=data.series[v];return s&&s.length?s[s.length-1]:null;};
+const fx=(x,d=0)=>x==null||isNaN(x)?'--':Number(x).toFixed(d);
+const card=d=>['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(d/22.5)%16];
+
+function renderNow(){
+  const st=data.station||{};
+  $('name').textContent=(st.NAME||'Weather station')+(st.STID?' · '+st.STID:'');
+  const t=last('air_temp');
+  const lastTs=Math.max(0,...Object.values(data.series).map(s=>s.length?s[s.length-1][0]:0));
+  $('stamp').textContent=lastTs?'Observed '+fullFmt.format(new Date(lastTs*1000))+' MT · '+Math.round((data.now-lastTs)/60)+' min ago':'No observations stored yet';
+  $('temp').textContent=t?fx(t[1])+'°':'--';
+  const extra=[];
+  const wc=last('wind_chill'),hi=last('heat_index');
+  if(wc&&t&&wc[1]<t[1]-1) extra.push('Wind chill '+fx(wc[1])+'°');
+  if(hi&&t&&hi[1]>t[1]+1) extra.push('Heat index '+fx(hi[1])+'°');
+  $('feels').textContent=extra.join(' · ');
+  const ws=last('wind_speed'),wg=last('wind_gust'),wd=last('wind_direction');
+  const items=[];
+    const today=data.today||{};
+
+    if(today.high!=null)
+        items.push(['Today’s high',fx(today.high)+'°F']);
+    if(today.low!=null)
+        items.push(['Today’s low',fx(today.low)+'°F']);
+    if(today.average!=null)
+        items.push(['Today’s average',fx(today.average,1)+'°F']);
+
+  const add=(v,d=0)=>{const l=last(v);if(l) items.push([lab(v),fx(l[1],d)+(unit(v)==='%'||unit(v)==='°'?'':' ')+unit(v)]);};
+  add('dew_point_temperature');add('relative_humidity');
+  if(ws) items.push(['Wind',(wd?Math.round(wd[1])+'° ':'')+fx(ws[1])+(wg?' G'+fx(wg[1]):'')+' '+unit('wind_speed')]);
+  ['altimeter','sea_level_pressure','pressure','kbjc_altimeter'].some(v=>{if(last(v)){add(v,unit(v)==='inHg'?2:0);return true;}});
+  add('solar_radiation');add('uv',1);add('precip_accum_since_local_midnight',2);
+  for(const room of data.indoor?.rooms || []){
+    const value = Number.isFinite(room.temperature_f) ? fx(room.temperature_f,1)+' °F' : 'Unavailable';
+    items.push(['Indoor · '+room.name,value]);
+  }
+  $('stats').innerHTML=items.map(([k,v])=>'<div><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div></div>').join('');
+  let s='';
+  for(let a=0;a<360;a+=10){const r=a%90?96:90,rad=(a-90)*Math.PI/180;s+='<line x1="'+(Math.cos(rad)*r).toFixed(1)+'" y1="'+(Math.sin(rad)*r).toFixed(1)+'" x2="'+(Math.cos(rad)*102).toFixed(1)+'" y2="'+(Math.sin(rad)*102).toFixed(1)+'" stroke="var(--mute)" stroke-width="'+(a%90?1:2)+'"/>';}
+  [['N',0],['E',90],['S',180],['W',270]].forEach(([l,a])=>{const rad=(a-90)*Math.PI/180;s+='<text x="'+(Math.cos(rad)*76).toFixed(1)+'" y="'+(Math.sin(rad)*76+5).toFixed(1)+'" text-anchor="middle" font-size="14" fill="var(--mute)">'+l+'</text>';});
+  const calm=!ws||ws[1]<1;
+  if(!calm&&wd) s+='<g transform="rotate('+wd[1]+')"><line x1="0" y1="-92" x2="0" y2="20" stroke="var(--acc)" stroke-width="5" stroke-linecap="round"/><path d="M0 34 L-11 14 L11 14 Z" fill="var(--acc)"/></g>';
+  s+='<circle r="28" fill="var(--card)" stroke="var(--line)"/><text y="3" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">'+esc(!ws?'--':calm?'CALM':fx(ws[1]))+'</text><text y="17" text-anchor="middle" font-size="9" fill="var(--mute)">'+esc(calm?'':unit('wind_speed')+(wd?' '+card(wd[1]):''))+'</text>';
+  $('dial').innerHTML=s;
+}
+
+const DEN=new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:TZ});
+const hourOf=t=>+DEN.format(new Date(t))%24;
+const dayLab=new Intl.DateTimeFormat([], {weekday:'short',month:'numeric',day:'numeric',timeZone:TZ});
+function niceStep(span,target){const raw=span/target,mag=10**Math.floor(Math.log10(raw)),n=raw/mag;return (n<1.5?1:n<3?2:n<7?5:10)*mag;}
+const decOf=s=>Math.max(0,-Math.floor(Math.log10(s)+1e-9));
+// keep the min and max point of each pixel column so spikes survive at long ranges
+function decimate(d,X,cols){
+  if(d.length<=cols*2) return d;
+  const out=[];let col=null,mn=null,mx=null;
+  const flush=()=>{if(mn){if(mn===mx) out.push(mn);else out.push(...(mn.x<mx.x?[mn,mx]:[mx,mn]));}};
+  for(const p of d){const c=Math.round(X(p.x));if(c!==col){flush();col=c;mn=mx=p;}else{if(p.y<mn.y) mn=p;if(p.y>mx.y) mx=p;}}
+  flush();return out;
+}
+function chart(fig,series,opts){
+  const svg=fig.querySelector('svg'),tip=fig.querySelector('.tip');
+  series.forEach(s=>{s.map=new Map(s.data.map(p=>[p.x,p.y]));});
+  const times=[...new Set(series.flatMap(s=>s.data.filter(p=>p.y!=null).map(p=>p.x)))].sort((a,b)=>a-b);
+  const draw=()=>{
+    const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H) return;
+    const L=50,R=14,T=14,B=28;
+    const x1=data.now*1000,x0=x1-hours*36e5;
+    const pts=series.flatMap(s=>s.data.filter(p=>p.y!=null&&p.x>=x0));
+    if(!pts.length){svg.innerHTML='<text x="'+W/2+'" y="'+H/2+'" text-anchor="middle" fill="var(--mute)" font-size="13">No data in this period</text>';return;}
+    let lo=Infinity,hi=-Infinity;for(const p of pts){if(p.y<lo) lo=p.y;if(p.y>hi) hi=p.y;}
+    let step,y0,y1;
+    if(opts.fixed){[y0,y1]=opts.fixed;step=opts.step;}
+    else{
+      if(opts.zero) lo=Math.min(0,lo);
+      if(hi-lo<opts.minSpan){const m=(hi+lo)/2;lo=m-opts.minSpan/2;hi=m+opts.minSpan/2;if(opts.zero&&lo<0){hi-=lo;lo=0;}}
+      step=niceStep(hi-lo,Math.max(4,Math.floor((H-T-B)/30)));
+      y0=Math.floor(lo/step)*step;y1=Math.ceil(hi/step)*step;if(y1===y0) y1+=step;
+      if((y1-hi)/(y1-y0)<.06) y1+=step;if(!opts.zero&&(lo-y0)/(y1-y0)<.06) y0-=step;
+    }
+    const X=x=>L+(x-x0)/(x1-x0)*(W-L-R),Y=y=>T+(1-(y-y0)/(y1-y0))*(H-T-B);
+    const dec=opts.dec!=null?opts.dec:decOf(step);
+    let g='';
+    for(let v=y0;v<=y1+step/1e6;v+=step){const y=Y(v).toFixed(1);g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(+y+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+esc(opts.ylab?opts.ylab(v):v.toFixed(dec))+'</text>';}
+    const pxPerH=(W-L-R)/hours,minor=pxPerH>=6?1:pxPerH>=1?6:24;
+    const labH=[1,2,3,6,12,24,48,72,168].find(k=>k*pxPerH>=62)||168;
+    for(let t=Math.ceil(x0/36e5)*36e5;t<=x1;t+=36e5){
+      const h=hourOf(t);if(h%minor) continue;
+      const mid=h===0;let major=labH<24?h%labH===0:mid&&Math.round((t-x0)/864e5)%(labH/24)===0;
+      const x=X(t).toFixed(1);
+      g+='<line x1="'+x+'" x2="'+x+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--line)"'+(mid?' stroke-width="1.6"':major?'':' opacity=".45"')+'/>';
+      if(major) g+='<text x="'+x+'" y="'+(H-9)+'" text-anchor="middle" font-size="11" fill="var(--mute)"'+(mid?' font-weight="600"':'')+'>'+esc(mid?dayLab.format(new Date(t)):hFmt.format(new Date(t)))+'</text>';
+    }
+    const cols=W-L-R,gap=Math.max(40*60e3,hours*36e5/cols*3);
+    series.forEach(s=>{
+      const all=s.data.filter(p=>p.y!=null&&p.x>=x0),d=decimate(all,X,cols);
+      let sg=gap;if(all.length>2){const df=all.slice(1).map((p,i)=>p.x-all[i].x).sort((a,b)=>a-b);sg=Math.max(gap,df[df.length>>1]*2.5);}
+      sg=Math.max(sg,90*60e3); // never break the line for gaps under 90 minutes (hourly reports)
+      if(!s.dots){
+        let prev=null;
+        d.forEach(p=>{
+            if(prev){
+                const historical=
+                    p.type==='hourly_summary' ||
+                    prev.type==='hourly_summary';
+                const maxGap=historical?4500000:1800000;
+
+                if(p.x-prev.x<=maxGap){
+                    g+='<line x1="'+X(prev.x)+'" y1="'+Y(prev.y)+
+                    '" x2="'+X(p.x)+'" y2="'+Y(p.y)+
+                    '" stroke="'+s.c+'" stroke-width="1.8"'+
+                    (historical?' stroke-dasharray="6 4"':'')+'/>';
+                }
+            }
+            prev=p;
+        });
+        d.forEach((p,i)=>{const a=i>0&&p.x-d[i-1].x<=sg,b=i<d.length-1&&d[i+1].x-p.x<=sg;if(!a&&!b) g+='<circle cx="'+X(p.x).toFixed(1)+'" cy="'+Y(p.y).toFixed(1)+'" r="2.2" fill="'+s.c+'"/>';});}
+      else d.forEach(p=>{g+='<circle cx="'+X(p.x).toFixed(1)+'" cy="'+Y(p.y).toFixed(1)+'" r="'+(d.length>cols/2?1.6:2.4)+'" fill="'+s.c+'"'+(s.op?' opacity="'+s.op+'"':'')+'/>';});
+      if(s.mark&&all.length){
+        let mx=all[0],mn=all[0];for(const p of all){if(p.y>mx.y) mx=p;if(p.y<mn.y) mn=p;}
+        [[mx,'High ',-9],[mn,'Low ',17]].forEach(([p,w,dy])=>{const x=X(p.x),py=Y(p.y);if(py+dy<T+10) dy=17;if(py+dy>H-B-4) dy=-9;const anchor=x>W-70?'end':x<L+40?'start':'middle';
+          g+='<text x="'+x.toFixed(1)+'" y="'+(py+dy).toFixed(1)+'" text-anchor="'+anchor+'" font-size="11" font-weight="600" fill="'+s.c+'" stroke="var(--card)" stroke-width="3" paint-order="stroke">'+esc(w+s.fmt(p.y))+'</text>';});
+      }
+    });
+    g+='<g class="cross"></g>';
+    svg.innerHTML=g;svg._s={X,Y,x0,x1,L,R,T,B,W,H};
+  };
+  const move=e=>{
+    const s=svg._s;if(!s||!times.length) return;
+    const r=svg.getBoundingClientRect(),px=e.clientX-r.left;
+    if(px<s.L||px>s.W-s.R){leave();return;}
+    const t=s.x0+(px-s.L)/(s.W-s.L-s.R)*(s.x1-s.x0);
+    let a=0,b=times.length-1;while(b-a>1){const m=(a+b)>>1;if(times[m]<t) a=m;else b=m;}
+    const best=Math.abs(times[a]-t)<Math.abs(times[b]-t)?times[a]:times[b];
+    if(best<s.x0) return;
+    const x=s.X(best);
+    let cg='<line x1="'+x+'" x2="'+x+'" y1="'+s.T+'" y2="'+(s.H-s.B)+'" stroke="var(--ink)" opacity=".5"/>';
+    const rows=[];
+    series.forEach(ser=>{const y=ser.map.get(best);if(y!=null){cg+='<circle cx="'+x+'" cy="'+s.Y(y)+'" r="4.5" fill="var(--card)" stroke="'+ser.c+'" stroke-width="2"/>';rows.push('<div><b style="color:'+ser.c+'">'+esc(ser.name)+'</b> '+esc(ser.fmt(y))+'</div>');}});
+    svg.querySelector('.cross').innerHTML=cg;
+    tip.innerHTML='<div class="k">'+esc(fullFmt.format(new Date(best)))+'</div>'+rows.join('');
+    tip.hidden=false;const tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(0,x-tw/2),s.W-tw)+'px';
+  };
+  const leave=()=>{tip.hidden=true;const c=svg.querySelector('.cross');if(c) c.innerHTML='';};
+  svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('pointerleave',leave);
+  svg._draw=draw;draw();
+}
+const ro=new ResizeObserver(es=>es.forEach(e=>{const s=e.target.querySelector('svg');s&&s._draw&&s._draw();}));
+
+function renderCharts(){
+  const S=data.series,x0=(data.now-hours*3600)*1000,used=new Set(),groups=[];
+  const pts=v=>(S[v]||[]).map(([t,y,type])=>({x:t*1000,y,type}));
+  const has=v=>pts(v).some(p=>p.x>=x0);
+  const fmtU=(v,d)=>y=>{const u=unit(v);return y.toFixed(d)+(u==='%'||u==='°'||u==='°F'?'':' ')+u;};
+  const add=(title,list,opts={})=>{const ser=list.filter(s=>has(s.v));if(!ser.length) return;ser.forEach(s=>used.add(s.v));
+    groups.push({ser:ser.map(s=>({...s,name:s.name||lab(s.v),data:pts(s.v),fmt:s.fmt||fmtU(s.v,s.d??(unit(s.v)==='inHg'?2:/precip/.test(s.v)?2:/pressure/.test(s.v)?1:0))})),opts});};
+  add('',[{v:'air_temp',c:'var(--acc)',mark:true,d:1},{v:'dew_point_temperature',c:'var(--blue)',d:1}],{minSpan:10});
+  add('',[{v:'pressure',c:'var(--blue)',mark:true,d:2}],{minSpan:.1,dec:2});
+  add('',[{v:'wind_speed',c:'var(--acc)',mark:true},{v:'wind_gust',c:'var(--ink)',dots:true,op:.7,mark:false}],{zero:true,minSpan:10});
+  add('',[{v:'wind_direction',c:'var(--acc)',dots:true,fmt:y=>Math.round(y)+'° '+card(y)}],{fixed:[0,360],step:45,ylab:v=>({0:'N',90:'E',180:'S',270:'W',360:'N'})[v]??String(v)});
+  add('',[{v:'relative_humidity',c:'var(--blue)',mark:true}],{zero:true,minSpan:20});
+  Object.keys(S).sort().forEach(v=>{
+    if(used.has(v)||/direction|cardinal/.test(v)) return;
+    if(/precip/.test(v)&&!pts(v).some(p=>p.x>=x0&&p.y>0)) return;  // skip precip charts on dry stretches
+    add('',[{v,c:'var(--blue)',mark:true}],{minSpan:/precip/.test(v)?.1:/solar/.test(v)?100:1,zero:/precip|solar/.test(v)});
+  });
+  ro.disconnect();
+  $('charts').innerHTML=groups.map((x,i)=>'<div class="card"><div class="legend">'+x.ser.map(s=>'<b style="color:'+s.c+'">'+esc(s.name)+'</b>'+(s.dots&&s.v!=='wind_direction'?' (dots)':'')).join(' · ')+' <span>'+esc(x.ser[0].v==='wind_direction'?'(direction it blows from)':unit(x.ser[0].v))+'</span></div><div class="fig" id="g'+i+'"><svg></svg><div class="tip" hidden></div></div></div>').join('');
+  groups.forEach((x,i)=>{const fig=$('g'+i);chart(fig,x.ser,x.opts);ro.observe(fig);});
+}
+
+
+let STATIC=true;
+
+async function getData(){
+    const response=await fetch(
+        'backyard.json?t='+Date.now(),
+        {cache:'no-store'}
+    );
+
+    if(!response.ok)
+        throw new Error('Unable to load backyard.json');
+
+    const j=await response.json();
+    const indoor = await fetch('backyard_indoor.json?t=' + Date.now())
+        .then(r => r.ok ? r.json() : null)
+        .catch(() => null);
+
+    const mapping={
+        air_temp:['temperature','Fahrenheit'],
+        dew_point_temperature:['dew_point','Fahrenheit'],
+        relative_humidity:['humidity','%'],
+        wind_speed:['wind_speed','Miles/hour'],
+        wind_gust:['wind_gust','Miles/hour'],
+        wind_direction:['wind_direction','Degrees'],
+        pressure:['pressure','INHG'],
+        solar_radiation:['solar_radiation','W/m**2'],
+        wind_chill:['wind_chill','Fahrenheit'],
+        heat_index:['heat_index','Fahrenheit'],
+        precip_accum_since_local_midnight:['precip_total','Inches'],
+        uv:['uv','']
+    };
+
+    const readings=j.history_7d || j.history_24h || [];
+    const series={};
+    const units={};
+
+    for(const [key,[field,u]] of Object.entries(mapping)){
+        units[key]=u;
+        series[key]=readings
+            .filter(r=>r[field]!=null)
+            .map(r=>[r.epoch,r[field],r.sample_type||'current'])
+            .sort((a,b)=>a[0]-b[0]);
+    }
+
+    return {
+        station:{
+            NAME:'My Backyard',
+            STID:j.station
+        },
+        now:Date.now()/1000,
+        hours:168,
+        series,
+        units,
+        indoor,
+        current:j.current,
+        today:j.today,
+        generated_at:j.generated_at
+    };
+}
+
+async function load(){
+  $('refresh').disabled=true;
+  document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.h===hours)));
+  try{
+    const d=await getData();
+    data=d;
+    
+    $('err').innerHTML=data.last_error?'<div class="err">Last backyard weather fetch failed: '+esc(data.last_error)+'</div>':'';
+    renderNow();renderCharts();
+    if(STATIC&&data.published) $('foot').textContent='Data: Synoptic Data PBC, Xcel Energy network. Copy published '+fullFmt.format(new Date(data.published*1000))+' MT; updates every 10 minutes.';
+  }catch(e){$('err').innerHTML='<div class="err">Couldn\u2019t load data: '+esc(e.message)+'</div>';}
+  finally{$('refresh').disabled=false;}
+}
+document.querySelectorAll('[data-h]').forEach(b=>b.addEventListener('click',()=>{hours=+b.dataset.h;load();}));
+$('refresh').addEventListener('click',load);
+load();
+setInterval(load,5*60*1000);
+}
+</script>
+</body>
+</html>
