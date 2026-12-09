@@ -1,0 +1,96 @@
+.wx-ai {
+    margin: 18px 0;
+    padding: 18px;
+    border-radius: 15px;
+    background: linear-gradient(135deg,#172554,#164e63);
+    color: #f8fafc;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+.wx-ai summary {
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.wx-ai-description {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin: 12px 0;
+}
+
+.wx-ai textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 85px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.25);
+    background: rgba(255,255,255,.10);
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    resize: vertical;
+}
+
+.wx-ai textarea::placeholder {
+    color: #cbd5e1;
+}
+
+.wx-ai-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 14px 0;
+}
+
+.wx-ai button {
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 8px;
+    padding: 9px 12px;
+    background: rgba(255,255,255,.12);
+    color: white;
+    font-size: 12px;
+}
+
+.wx-ai button:hover {
+    background: rgba(255,255,255,.22);
+}
+
+.wx-ai-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.wx-ai button.wx-ai-primary {
+    background: #059669;
+    border-color: #059669;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 20px;
+}
+
+.wx-ai-status {
+    font-size: 12px;
+    color: #a7f3d0;
+    margin-top: 10px;
+    min-height: 16px;
+}
+
+.wx-ai-footer {
+    color: #cbd5e1;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+@media(max-width:650px) {
+    .wx-ai-actions button {
+        flex: 1;
+    }
+}
