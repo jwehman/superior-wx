@@ -1,0 +1,95 @@
+
+.af-banner {
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    color:#9a3412;
+    border-radius:8px;
+    padding:12px;
+    font-size:13px;
+    line-height:1.7;
+    margin:12px 0;
+}
+
+.af-cards {
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+    margin:15px 0;
+}
+
+.af-card {
+    background:white;
+    border:1px solid #dbe3ed;
+    border-radius:9px;
+    padding:14px;
+    text-align:center;
+}
+
+.af-card h3 {
+    margin:0 0 10px;
+}
+
+.af-card strong {
+    display:block;
+    font-size:25px;
+    margin:8px 0;
+}
+
+.af-card small {
+    display:block;
+    font-size:12px;
+    color:#64748b;
+    margin:5px 0;
+}
+
+.af-label {
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:5px;
+    color:white;
+    font-size:12px;
+    font-weight:600;
+}
+
+.af-very-low {background:#15803d;}
+.af-low {background:#65a30d;}
+.af-moderate {background:#ca8a04;}
+.af-high {background:#ea580c;}
+.af-very-high {background:#b91c1c;}
+.af-partial {background:#64748b;}
+
+.af-hourly {
+    width:100%;
+    min-width:900px;
+    table-layout:fixed;
+    border-spacing:3px;
+}
+
+.af-hourly th {
+    font-size:11px;
+    color:#475569;
+    padding:4px;
+}
+
+.af-hourly th:first-child {
+    width:95px;
+}
+
+.af-hourly td {
+    height:34px;
+    text-align:center;
+    font-size:11px;
+    border-radius:4px;
+}
+
+.af-stale {
+    color:#b91c1c;
+    font-weight:700;
+}
+
+.af-chart {
+    width:100%;
+    min-width:650px;
+}
+

@@ -1,55 +1,149 @@
 "use strict";
 
-(function() {
+(function () {
 
     const root = document.getElementById("weatherAI");
 
     if (!root) return;
 
-    const climate =
-        root.dataset.dashboard === "climate";
-
-    const suggestions = climate ? [
-
-        "How efficiently did my house heat last night?",
-        "Compare furnace performance before and after December 4.",
-        "Which rooms lose heat fastest overnight?",
-        "Analyze thermal performance over the last three days.",
-        "Evaluate furnace cycling and heating duty cycle.",
-        "Assess sensor freshness and data quality."
-
-    ] : [
-
-        "What is my latest backyard weather?",
-        "Analyze my seven-day forecast.",
-        "Are there any significant rain or snow events coming?",
-        "Compare current observations with the NWS forecast.",
-        "Analyze temperature trends over the past seven days.",
-        "How accurate have recent NWS forecasts been?"
-
+    const weatherFiles = [
+        "data.json",
+        "backyard.json",
+        "operational_forecast.json",
+        "forecast.json",
+        "weather_events.json"
     ];
+
+    const configs = {
+
+        forecast: {
+            title: "Forecast Intelligence",
+            description:
+                "Analyze NWS forecast accuracy, historical revisions, " +
+                "weather events and forecast reliability.",
+            placeholder:
+                "Ask a question about forecast performance...",
+            files: weatherFiles,
+            instructions: [
+                "Compare historical forecast snapshots by target date and lead time.",
+                "Analyze forecast evolution from D+6 through D+0 where available.",
+                "Calculate absolute error, percentage error and systematic bias where appropriate.",
+                "Distinguish full-day verification from preliminary intraday comparisons.",
+                "Identify incomplete forecast coverage.",
+                "Distinguish backyard observations from Xcel station observations.",
+                "Do not confuse forecast retrieval time with issuance time.",
+                "For meteorological interpretation, consult current NWS Boulder discussions when relevant."
+            ],
+            suggestions: [
+                "How well did the D+6 through D+0 forecasts predict today's weather?",
+                "How accurately did the NWS predict today's maximum wind gusts?",
+                "How has Saturday's precipitation forecast evolved?",
+                "Which forecast lead time is most reliable?",
+                "Is the NWS systematically underestimating wind gusts?",
+                "Compare Boulder and Superior forecast accuracy.",
+                "Analyze forecast temperature bias over the last seven days.",
+                "Evaluate the accuracy of recent precipitation forecasts."
+            ]
+        },
+
+        superior: {
+            title: "Superior Weather Intelligence",
+            description:
+                "Analyze current Xcel station observations, local weather " +
+                "trends and approaching weather systems.",
+            placeholder:
+                "Ask a question about Superior weather...",
+            files: weatherFiles,
+            instructions: [
+                "Use Xcel station XL163 in data.json as the primary outdoor observation source.",
+                "Use backyard.json for sheltered backyard comparisons.",
+                "Analyze wind speed, gusts, direction, temperature and precipitation trends.",
+                "Calculate observed extrema directly from available measurements.",
+                "Report the local timestamps of significant weather observations.",
+                "Use operational_forecast.json for current NWS forecasts.",
+                "Compare archived forecasts when evaluating forecast evolution.",
+                "Consult current NWS Boulder Area Forecast Discussions when relevant.",
+                "Explain atmospheric mechanisms and distinguish established facts from meteorological inference."
+            ],
+            suggestions: [
+                "Explain the current weather conditions in Superior.",
+                "Why is it so windy today?",
+                "When will the winds begin to subside?",
+                "Are the current winds associated with an approaching cold front?",
+                "Analyze Saturday's cold weather and precipitation potential.",
+                "Compare Xcel station winds with my backyard station.",
+                "Analyze temperature and wind trends over the last 24 hours.",
+                "How accurately did the NWS predict today's weather?"
+            ]
+        },
+
+        weather: {
+            title: "Backyard Weather Analyst",
+            description:
+                "Analyze backyard observations, historical data and NWS forecasts.",
+            placeholder:
+                "Ask a question about your backyard weather...",
+            files: weatherFiles,
+            instructions: [
+                "Use backyard.json as the primary backyard observation source.",
+                "Distinguish sheltered backyard measurements from exposed Xcel station measurements."
+            ],
+            suggestions: [
+                "What is my latest backyard weather?",
+                "Analyze my seven-day forecast.",
+                "Are there any significant rain or snow events coming?",
+                "Compare current observations with the NWS forecast.",
+                "Analyze temperature trends over the past seven days.",
+                "How accurate have recent NWS forecasts been?"
+            ]
+        },
+
+        climate: {
+            title: "Home Climate Analyst",
+            description:
+                "Analyze indoor temperatures, furnace performance and thermal efficiency.",
+            placeholder:
+                "Ask a question about your home climate...",
+            files: [
+                "home_climate.json",
+                "backyard.json"
+            ],
+            instructions: [
+                "Respect historical sensor location changes.",
+                "Distinguish recorded measurements from carried-forward values.",
+                "Identify missing telemetry and stale sensors.",
+                "Distinguish measured furnace operation from inferred heating cycles."
+            ],
+            suggestions: [
+                "How efficiently did my house heat last night?",
+                "Compare furnace performance before and after December 4.",
+                "Which rooms lose heat fastest overnight?",
+                "Analyze thermal performance over the last three days.",
+                "Evaluate furnace cycling and heating duty cycle.",
+                "Assess sensor freshness and data quality."
+            ]
+        }
+    };
+
+    const config =
+        configs[root.dataset.dashboard] || configs.weather;
 
     root.className = "wx-ai";
 
     root.innerHTML = `
 
-        <summary>
-            ✦ AI ${climate ? "Home Climate" : "Weather"} Analyst
-        </summary>
+        <summary>✦ AI ${config.title}</summary>
 
         <div class="wx-ai-description">
-            Analyze live observations and historical data
-            using your ChatGPT account and GitHub connection.
+            ${config.description}
         </div>
 
         <textarea id="wxAIQuestion"
-            placeholder="Ask a question about your ${
-                climate ? "home climate" : "backyard weather"
-            }..."></textarea>
+            placeholder="${config.placeholder}"></textarea>
 
         <div class="wx-ai-suggestions">
 
-            ${suggestions.map((q,i) => `
+            ${config.suggestions.map((q, i) => `
                 <button type="button" data-question="${i}">
                     ${q}
                 </button>
@@ -69,13 +163,20 @@
                 Copy AI Question
             </button>
 
+            <button type="button" id="wxAIClear">
+                Clear
+            </button>
+
         </div>
 
-        <div class="wx-ai-status" id="wxAIStatus"></div>
+        <div class="wx-ai-status"
+             id="wxAIStatus"
+             role="status"></div>
 
         <div class="wx-ai-footer">
-            ChatGPT retrieves the latest available data from
-            GitHub. No API key or separate AI backend required.
+            Uses your ChatGPT account and GitHub connection.
+            Retrieves current repository data.
+            No separate API key required.
             Paste the prepared question into ChatGPT and send.
         </div>
     `;
@@ -92,36 +193,29 @@
 
         if (!q) return null;
 
-        const context = climate
-            ? [
-                "home_climate.json",
-                "backyard.json"
-              ]
-            : [
-                "backyard.json",
-                "operational_forecast.json",
-                "forecast.json",
-                "weather_events.json",
-                "data.json"
-              ];
-
         return [
 
             "Use the GitHub plugin to retrieve current data",
             "from my repository jwehman/superior-wx",
             "on branch main.",
             "",
-            "Relevant files:",
-            ...context.map(f => "- " + f),
+            "Dashboard: " + config.title,
             "",
-            "Retrieve the relevant files directly.",
-            "Do not rely on cached readings from earlier chats.",
-            "Use America/Denver local time.",
-            "Report data generation and observation timestamps.",
-            "Distinguish observations from forecasts.",
-            "Identify stale sensors and incomplete coverage.",
-            "Do not invent missing measurements.",
-            "Use read-only GitHub operations.",
+            "Relevant files:",
+            ...config.files.map(f => "- " + f),
+            "",
+            "General requirements:",
+            "- Retrieve the relevant files directly.",
+            "- Do not rely on cached readings from earlier chats.",
+            "- Use America/Denver local time.",
+            "- Report data generation and observation timestamps.",
+            "- Distinguish observations from forecasts.",
+            "- Identify stale sensors and incomplete coverage.",
+            "- Do not invent missing measurements.",
+            "- Use read-only GitHub operations.",
+            "",
+            "Analysis requirements:",
+            ...config.instructions.map(s => "- " + s),
             "",
             "My question:",
             q
@@ -151,12 +245,21 @@
 
         } catch (error) {
 
-            question.value = prompt;
-            question.focus();
-            question.select();
+            const fallback = document.createElement("textarea");
+
+            fallback.value = prompt;
+
+            root.appendChild(fallback);
+
+            fallback.focus();
+            fallback.select();
 
             status.textContent =
-                "Clipboard unavailable. Copy the selected text manually.";
+                "Clipboard unavailable. Copy the prepared text manually.";
+
+            fallback.addEventListener("blur", () => {
+                fallback.remove();
+            }, { once: true });
 
             return false;
         }
@@ -168,7 +271,7 @@
             button.addEventListener("click", () => {
 
                 question.value =
-                    suggestions[Number(button.dataset.question)];
+                    config.suggestions[Number(button.dataset.question)];
 
                 status.textContent = "";
 
@@ -179,6 +282,15 @@
     document.getElementById("wxAICopy")
         .addEventListener("click", copyPrompt);
 
+    document.getElementById("wxAIClear")
+        .addEventListener("click", () => {
+
+            question.value = "";
+            status.textContent = "";
+            question.focus();
+
+        });
+
     document.getElementById("wxAIOpen")
         .addEventListener("click", async () => {
 
@@ -186,8 +298,6 @@
 
             if (copied) {
 
-                // Same-tab navigation avoids mobile
-                // popup-blocker restrictions.
                 window.location.href = "https://chatgpt.com/";
 
             }

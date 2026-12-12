@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-12T07:10:02.677644-07:00",
+  "timezone": "America/Denver",
+  "visibility": "public",
+  "provider": "weather_underground",
+  "experimental": true,
+  "counts": {
+    "standard_dayparts": 20,
+    "pending_dayparts": 20,
+    "verified_records": 0
+  },
+  "methodology": {
+    "snapshot_hour": 8,
+    "minimum_lead_days": 1,
+    "daytime": "07:00\u201319:00 local (assumed)",
+    "nighttime": "19:00\u201307:00 local (assumed)",
+    "wind": "WU daypart wind versus sampled period mean",
+    "precipitation": "XL163 ten-minute interval accumulations",
+    "precipitation_timestamp": "Assumed interval-ending timestamp",
+    "precipitation_event_threshold_in": 0.01,
+    "probability": "Experimental Brier score",
+    "ranking": "Excluded from calendar-day provider rankings",
+    "limitations": "Provider period boundaries, wind statistic and precipitation timestamp semantics require confirmation."
+  },
+  "excluded": {},
+  "accuracy": [],
+  "verified": []
+}

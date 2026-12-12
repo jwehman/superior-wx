@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-09T08:00:19.011799-07:00",
+  "generated_at": "2026-12-11T08:00:16.700849-07:00",
   "station": "KCOSUPER57",
   "timezone": "America/Denver",
   "units": "F",
   "observation_source": "Weather Underground",
   "forecast_source": "National Weather Service",
   "counts": {
-    "observations": 15,
-    "forecasts": 142,
-    "verified": 62
+    "observations": 17,
+    "forecasts": 170,
+    "verified": 82
   },
   "observations": [
     {
@@ -144,6 +144,24 @@
       "low": 20.0,
       "average": 32.0,
       "observation_time": "2026-12-08 23:55:00",
+      "qc_status": -1
+    },
+    {
+      "date": "2026-12-09",
+      "station": "KCOSUPER57",
+      "high": 47.0,
+      "low": 35.0,
+      "average": 42.0,
+      "observation_time": "2026-12-09 23:55:00",
+      "qc_status": -1
+    },
+    {
+      "date": "2026-12-10",
+      "station": "KCOSUPER57",
+      "high": 56.0,
+      "low": 41.0,
+      "average": 48.0,
+      "observation_time": "2026-12-10 23:55:00",
       "qc_status": -1
     }
   ],
@@ -1709,6 +1727,314 @@
       "hours_available": 20,
       "issued_at": "2026-12-09T14:40:52+00:00",
       "retrieved_at": "2026-12-09T08:00:16.289883-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-10",
+      "lead_days": 0,
+      "high": null,
+      "low": null,
+      "hours_available": 16,
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:04.358768-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-11",
+      "lead_days": 1,
+      "high": 57.0,
+      "low": 31.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:04.358768-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-12",
+      "lead_days": 2,
+      "high": 32.0,
+      "low": 18.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:04.358768-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-13",
+      "lead_days": 3,
+      "high": 33.0,
+      "low": 13.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:04.358768-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-14",
+      "lead_days": 4,
+      "high": 38.0,
+      "low": 22.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:04.358768-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-15",
+      "lead_days": 5,
+      "high": 46.0,
+      "low": 26.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:04.358768-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-16",
+      "lead_days": 6,
+      "high": null,
+      "low": null,
+      "hours_available": 20,
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:04.358768-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-10",
+      "lead_days": 0,
+      "high": null,
+      "low": null,
+      "hours_available": 16,
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:14.593194-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-11",
+      "lead_days": 1,
+      "high": 57.0,
+      "low": 33.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:14.593194-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-12",
+      "lead_days": 2,
+      "high": 32.0,
+      "low": 18.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:14.593194-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-13",
+      "lead_days": 3,
+      "high": 34.0,
+      "low": 14.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:14.593194-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-14",
+      "lead_days": 4,
+      "high": 37.0,
+      "low": 23.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:14.593194-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-15",
+      "lead_days": 5,
+      "high": 44.0,
+      "low": 26.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:14.593194-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-16",
+      "lead_days": 6,
+      "high": null,
+      "low": null,
+      "hours_available": 20,
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:14.593194-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-11",
+      "lead_days": 0,
+      "high": null,
+      "low": null,
+      "hours_available": 16,
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:04.275996-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-12",
+      "lead_days": 1,
+      "high": 33.0,
+      "low": 19.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:04.275996-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-13",
+      "lead_days": 2,
+      "high": 34.0,
+      "low": 12.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:04.275996-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-14",
+      "lead_days": 3,
+      "high": 41.0,
+      "low": 22.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:04.275996-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-15",
+      "lead_days": 4,
+      "high": 49.0,
+      "low": 30.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:04.275996-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-16",
+      "lead_days": 5,
+      "high": 45.0,
+      "low": 28.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:04.275996-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-17",
+      "lead_days": 6,
+      "high": null,
+      "low": null,
+      "hours_available": 20,
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:04.275996-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-11",
+      "lead_days": 0,
+      "high": null,
+      "low": null,
+      "hours_available": 16,
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:12.068359-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-12",
+      "lead_days": 1,
+      "high": 33.0,
+      "low": 20.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:12.068359-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-13",
+      "lead_days": 2,
+      "high": 34.0,
+      "low": 14.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:12.068359-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-14",
+      "lead_days": 3,
+      "high": 41.0,
+      "low": 22.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:12.068359-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-15",
+      "lead_days": 4,
+      "high": 49.0,
+      "low": 30.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:12.068359-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-16",
+      "lead_days": 5,
+      "high": 44.0,
+      "low": 28.0,
+      "hours_available": 24,
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:12.068359-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-17",
+      "lead_days": 6,
+      "high": null,
+      "low": null,
+      "hours_available": 20,
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:12.068359-07:00"
     }
   ],
   "official_extrema": [
@@ -5231,6 +5557,710 @@
       "valid_time": "2026-12-16T02:00:00+00:00/PT14H",
       "issued_at": "2026-12-09T14:40:52+00:00",
       "retrieved_at": "2026-12-09T08:00:18.965834-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-10",
+      "lead_days": 0,
+      "kind": "high",
+      "temperature": 55.0,
+      "valid_time": "2026-12-10T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:09.332574-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-10",
+      "lead_days": 0,
+      "kind": "low",
+      "temperature": 33.0,
+      "valid_time": "2026-12-10T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:09.332574-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-11",
+      "lead_days": 1,
+      "kind": "high",
+      "temperature": 58.0,
+      "valid_time": "2026-12-11T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:09.332574-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-11",
+      "lead_days": 1,
+      "kind": "low",
+      "temperature": 34.0,
+      "valid_time": "2026-12-11T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:09.332574-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-12",
+      "lead_days": 2,
+      "kind": "high",
+      "temperature": 32.0,
+      "valid_time": "2026-12-12T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:09.332574-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-12",
+      "lead_days": 2,
+      "kind": "low",
+      "temperature": 22.0,
+      "valid_time": "2026-12-12T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:09.332574-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-13",
+      "lead_days": 3,
+      "kind": "high",
+      "temperature": 33.0,
+      "valid_time": "2026-12-13T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:09.332574-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-13",
+      "lead_days": 3,
+      "kind": "low",
+      "temperature": 13.0,
+      "valid_time": "2026-12-13T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:09.332574-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-14",
+      "lead_days": 4,
+      "kind": "high",
+      "temperature": 38.0,
+      "valid_time": "2026-12-14T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:09.332574-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-14",
+      "lead_days": 4,
+      "kind": "low",
+      "temperature": 22.0,
+      "valid_time": "2026-12-14T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:09.332574-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-15",
+      "lead_days": 5,
+      "kind": "high",
+      "temperature": 46.0,
+      "valid_time": "2026-12-15T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:09.332574-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-15",
+      "lead_days": 5,
+      "kind": "low",
+      "temperature": 25.0,
+      "valid_time": "2026-12-15T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:09.332574-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-16",
+      "lead_days": 6,
+      "kind": "high",
+      "temperature": 44.0,
+      "valid_time": "2026-12-16T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:09.332574-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-16",
+      "lead_days": 6,
+      "kind": "low",
+      "temperature": 27.0,
+      "valid_time": "2026-12-16T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:09.332574-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-17",
+      "lead_days": 7,
+      "kind": "high",
+      "temperature": 49.0,
+      "valid_time": "2026-12-17T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:09.332574-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-17",
+      "lead_days": 7,
+      "kind": "low",
+      "temperature": 24.0,
+      "valid_time": "2026-12-17T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:09.332574-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-10",
+      "lead_days": 0,
+      "kind": "high",
+      "temperature": 54.0,
+      "valid_time": "2026-12-10T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:17.726286-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-10",
+      "lead_days": 0,
+      "kind": "low",
+      "temperature": 32.0,
+      "valid_time": "2026-12-10T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:17.726286-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-11",
+      "lead_days": 1,
+      "kind": "high",
+      "temperature": 57.0,
+      "valid_time": "2026-12-11T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:17.726286-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-11",
+      "lead_days": 1,
+      "kind": "low",
+      "temperature": 34.0,
+      "valid_time": "2026-12-11T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:17.726286-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-12",
+      "lead_days": 2,
+      "kind": "high",
+      "temperature": 32.0,
+      "valid_time": "2026-12-12T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:17.726286-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-12",
+      "lead_days": 2,
+      "kind": "low",
+      "temperature": 23.0,
+      "valid_time": "2026-12-12T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:17.726286-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-13",
+      "lead_days": 3,
+      "kind": "high",
+      "temperature": 34.0,
+      "valid_time": "2026-12-13T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:17.726286-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-13",
+      "lead_days": 3,
+      "kind": "low",
+      "temperature": 14.0,
+      "valid_time": "2026-12-13T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:17.726286-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-14",
+      "lead_days": 4,
+      "kind": "high",
+      "temperature": 38.0,
+      "valid_time": "2026-12-14T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:17.726286-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-14",
+      "lead_days": 4,
+      "kind": "low",
+      "temperature": 22.0,
+      "valid_time": "2026-12-14T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:17.726286-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-15",
+      "lead_days": 5,
+      "kind": "high",
+      "temperature": 45.0,
+      "valid_time": "2026-12-15T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:17.726286-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-15",
+      "lead_days": 5,
+      "kind": "low",
+      "temperature": 25.0,
+      "valid_time": "2026-12-15T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:17.726286-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-16",
+      "lead_days": 6,
+      "kind": "high",
+      "temperature": 43.0,
+      "valid_time": "2026-12-16T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:17.726286-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-16",
+      "lead_days": 6,
+      "kind": "low",
+      "temperature": 27.0,
+      "valid_time": "2026-12-16T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:17.726286-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-17",
+      "lead_days": 7,
+      "kind": "high",
+      "temperature": 46.0,
+      "valid_time": "2026-12-17T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:17.726286-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-10",
+      "target_date": "2026-12-17",
+      "lead_days": 7,
+      "kind": "low",
+      "temperature": 24.0,
+      "valid_time": "2026-12-17T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-10T06:45:55+00:00",
+      "retrieved_at": "2026-12-10T08:00:17.726286-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-11",
+      "lead_days": 0,
+      "kind": "high",
+      "temperature": 59.0,
+      "valid_time": "2026-12-11T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:06.909118-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-11",
+      "lead_days": 0,
+      "kind": "low",
+      "temperature": 34.0,
+      "valid_time": "2026-12-11T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:06.909118-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-12",
+      "lead_days": 1,
+      "kind": "high",
+      "temperature": 34.0,
+      "valid_time": "2026-12-12T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:06.909118-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-12",
+      "lead_days": 1,
+      "kind": "low",
+      "temperature": 21.0,
+      "valid_time": "2026-12-12T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:06.909118-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-13",
+      "lead_days": 2,
+      "kind": "high",
+      "temperature": 35.0,
+      "valid_time": "2026-12-13T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:06.909118-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-13",
+      "lead_days": 2,
+      "kind": "low",
+      "temperature": 12.0,
+      "valid_time": "2026-12-13T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:06.909118-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-14",
+      "lead_days": 3,
+      "kind": "high",
+      "temperature": 43.0,
+      "valid_time": "2026-12-14T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:06.909118-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-14",
+      "lead_days": 3,
+      "kind": "low",
+      "temperature": 20.0,
+      "valid_time": "2026-12-14T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:06.909118-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-15",
+      "lead_days": 4,
+      "kind": "high",
+      "temperature": 50.0,
+      "valid_time": "2026-12-15T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:06.909118-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-15",
+      "lead_days": 4,
+      "kind": "low",
+      "temperature": 28.0,
+      "valid_time": "2026-12-15T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:06.909118-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-16",
+      "lead_days": 5,
+      "kind": "high",
+      "temperature": 47.0,
+      "valid_time": "2026-12-16T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:06.909118-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-16",
+      "lead_days": 5,
+      "kind": "low",
+      "temperature": 28.0,
+      "valid_time": "2026-12-16T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:06.909118-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-17",
+      "lead_days": 6,
+      "kind": "high",
+      "temperature": 51.0,
+      "valid_time": "2026-12-17T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:06.909118-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-17",
+      "lead_days": 6,
+      "kind": "low",
+      "temperature": 24.0,
+      "valid_time": "2026-12-17T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:06.909118-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-18",
+      "lead_days": 7,
+      "kind": "high",
+      "temperature": 50.0,
+      "valid_time": "2026-12-18T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:06.909118-07:00"
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-18",
+      "lead_days": 7,
+      "kind": "low",
+      "temperature": 26.0,
+      "valid_time": "2026-12-18T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:06.909118-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-11",
+      "lead_days": 0,
+      "kind": "high",
+      "temperature": 58.0,
+      "valid_time": "2026-12-11T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:16.644793-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-11",
+      "lead_days": 0,
+      "kind": "low",
+      "temperature": 34.0,
+      "valid_time": "2026-12-11T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:16.644793-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-12",
+      "lead_days": 1,
+      "kind": "high",
+      "temperature": 34.0,
+      "valid_time": "2026-12-12T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:16.644793-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-12",
+      "lead_days": 1,
+      "kind": "low",
+      "temperature": 23.0,
+      "valid_time": "2026-12-12T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:16.644793-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-13",
+      "lead_days": 2,
+      "kind": "high",
+      "temperature": 35.0,
+      "valid_time": "2026-12-13T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:16.644793-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-13",
+      "lead_days": 2,
+      "kind": "low",
+      "temperature": 14.0,
+      "valid_time": "2026-12-13T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:16.644793-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-14",
+      "lead_days": 3,
+      "kind": "high",
+      "temperature": 42.0,
+      "valid_time": "2026-12-14T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:16.644793-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-14",
+      "lead_days": 3,
+      "kind": "low",
+      "temperature": 21.0,
+      "valid_time": "2026-12-14T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:16.644793-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-15",
+      "lead_days": 4,
+      "kind": "high",
+      "temperature": 50.0,
+      "valid_time": "2026-12-15T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:16.644793-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-15",
+      "lead_days": 4,
+      "kind": "low",
+      "temperature": 27.0,
+      "valid_time": "2026-12-15T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:16.644793-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-16",
+      "lead_days": 5,
+      "kind": "high",
+      "temperature": 46.0,
+      "valid_time": "2026-12-16T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:16.644793-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-16",
+      "lead_days": 5,
+      "kind": "low",
+      "temperature": 28.0,
+      "valid_time": "2026-12-16T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:16.644793-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-17",
+      "lead_days": 6,
+      "kind": "high",
+      "temperature": 49.0,
+      "valid_time": "2026-12-17T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:16.644793-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-17",
+      "lead_days": 6,
+      "kind": "low",
+      "temperature": 24.0,
+      "valid_time": "2026-12-17T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:16.644793-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-18",
+      "lead_days": 7,
+      "kind": "high",
+      "temperature": 48.0,
+      "valid_time": "2026-12-18T14:00:00+00:00/PT13H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:16.644793-07:00"
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-11",
+      "target_date": "2026-12-18",
+      "lead_days": 7,
+      "kind": "low",
+      "temperature": 26.0,
+      "valid_time": "2026-12-18T02:00:00+00:00/PT14H",
+      "issued_at": "2026-12-11T06:45:55+00:00",
+      "retrieved_at": "2026-12-11T08:00:16.644793-07:00"
     }
   ],
   "verified": [
@@ -5977,6 +7007,246 @@
       "actual_low": 20.0,
       "high_error": -5.0,
       "low_error": -2.0
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-08",
+      "target_date": "2026-12-09",
+      "lead_days": 1,
+      "forecast_high": 43.0,
+      "forecast_low": 27.0,
+      "actual_high": 47.0,
+      "actual_low": 35.0,
+      "high_error": -4.0,
+      "low_error": -8.0
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-07",
+      "target_date": "2026-12-09",
+      "lead_days": 2,
+      "forecast_high": 43.0,
+      "forecast_low": 23.0,
+      "actual_high": 47.0,
+      "actual_low": 35.0,
+      "high_error": -4.0,
+      "low_error": -12.0
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-06",
+      "target_date": "2026-12-09",
+      "lead_days": 3,
+      "forecast_high": 43.0,
+      "forecast_low": 25.0,
+      "actual_high": 47.0,
+      "actual_low": 35.0,
+      "high_error": -4.0,
+      "low_error": -10.0
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-05",
+      "target_date": "2026-12-09",
+      "lead_days": 4,
+      "forecast_high": 46.0,
+      "forecast_low": 24.0,
+      "actual_high": 47.0,
+      "actual_low": 35.0,
+      "high_error": -1.0,
+      "low_error": -11.0
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-09",
+      "lead_days": 5,
+      "forecast_high": 41.0,
+      "forecast_low": 21.0,
+      "actual_high": 47.0,
+      "actual_low": 35.0,
+      "high_error": -6.0,
+      "low_error": -14.0
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-08",
+      "target_date": "2026-12-09",
+      "lead_days": 1,
+      "forecast_high": 44.0,
+      "forecast_low": 27.0,
+      "actual_high": 47.0,
+      "actual_low": 35.0,
+      "high_error": -3.0,
+      "low_error": -8.0
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-07",
+      "target_date": "2026-12-09",
+      "lead_days": 2,
+      "forecast_high": 44.0,
+      "forecast_low": 23.0,
+      "actual_high": 47.0,
+      "actual_low": 35.0,
+      "high_error": -3.0,
+      "low_error": -12.0
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-06",
+      "target_date": "2026-12-09",
+      "lead_days": 3,
+      "forecast_high": 42.0,
+      "forecast_low": 25.0,
+      "actual_high": 47.0,
+      "actual_low": 35.0,
+      "high_error": -5.0,
+      "low_error": -10.0
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-05",
+      "target_date": "2026-12-09",
+      "lead_days": 4,
+      "forecast_high": 44.0,
+      "forecast_low": 23.0,
+      "actual_high": 47.0,
+      "actual_low": 35.0,
+      "high_error": -3.0,
+      "low_error": -12.0
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-04",
+      "target_date": "2026-12-09",
+      "lead_days": 5,
+      "forecast_high": 42.0,
+      "forecast_low": 20.0,
+      "actual_high": 47.0,
+      "actual_low": 35.0,
+      "high_error": -5.0,
+      "low_error": -15.0
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-09",
+      "target_date": "2026-12-10",
+      "lead_days": 1,
+      "forecast_high": 50.0,
+      "forecast_low": 31.0,
+      "actual_high": 56.0,
+      "actual_low": 41.0,
+      "high_error": -6.0,
+      "low_error": -10.0
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-08",
+      "target_date": "2026-12-10",
+      "lead_days": 2,
+      "forecast_high": 51.0,
+      "forecast_low": 29.0,
+      "actual_high": 56.0,
+      "actual_low": 41.0,
+      "high_error": -5.0,
+      "low_error": -12.0
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-07",
+      "target_date": "2026-12-10",
+      "lead_days": 3,
+      "forecast_high": 49.0,
+      "forecast_low": 29.0,
+      "actual_high": 56.0,
+      "actual_low": 41.0,
+      "high_error": -7.0,
+      "low_error": -12.0
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-06",
+      "target_date": "2026-12-10",
+      "lead_days": 4,
+      "forecast_high": 49.0,
+      "forecast_low": 26.0,
+      "actual_high": 56.0,
+      "actual_low": 41.0,
+      "high_error": -7.0,
+      "low_error": -15.0
+    },
+    {
+      "location": "Boulder",
+      "snapshot_date": "2026-12-05",
+      "target_date": "2026-12-10",
+      "lead_days": 5,
+      "forecast_high": 50.0,
+      "forecast_low": 28.0,
+      "actual_high": 56.0,
+      "actual_low": 41.0,
+      "high_error": -6.0,
+      "low_error": -13.0
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-09",
+      "target_date": "2026-12-10",
+      "lead_days": 1,
+      "forecast_high": 50.0,
+      "forecast_low": 31.0,
+      "actual_high": 56.0,
+      "actual_low": 41.0,
+      "high_error": -6.0,
+      "low_error": -10.0
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-08",
+      "target_date": "2026-12-10",
+      "lead_days": 2,
+      "forecast_high": 50.0,
+      "forecast_low": 29.0,
+      "actual_high": 56.0,
+      "actual_low": 41.0,
+      "high_error": -6.0,
+      "low_error": -12.0
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-07",
+      "target_date": "2026-12-10",
+      "lead_days": 3,
+      "forecast_high": 50.0,
+      "forecast_low": 28.0,
+      "actual_high": 56.0,
+      "actual_low": 41.0,
+      "high_error": -6.0,
+      "low_error": -13.0
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-06",
+      "target_date": "2026-12-10",
+      "lead_days": 4,
+      "forecast_high": 47.0,
+      "forecast_low": 25.0,
+      "actual_high": 56.0,
+      "actual_low": 41.0,
+      "high_error": -9.0,
+      "low_error": -16.0
+    },
+    {
+      "location": "Superior",
+      "snapshot_date": "2026-12-05",
+      "target_date": "2026-12-10",
+      "lead_days": 5,
+      "forecast_high": 49.0,
+      "forecast_low": 28.0,
+      "actual_high": 56.0,
+      "actual_low": 41.0,
+      "high_error": -7.0,
+      "low_error": -13.0
     }
   ],
   "accuracy": {
@@ -5985,96 +7255,96 @@
         {
           "lead_days": 1,
           "high": {
-            "samples": 8,
-            "mae": 2.75,
-            "bias": 1.5,
-            "rmse": 3.0,
-            "within_2f": 50.0,
-            "within_5f": 100.0
+            "samples": 10,
+            "mae": 3.2,
+            "bias": 0.2,
+            "rmse": 3.52,
+            "within_2f": 40.0,
+            "within_5f": 90.0
           },
           "low": {
-            "samples": 8,
-            "mae": 2.5,
-            "bias": -1.75,
-            "rmse": 2.74,
-            "within_2f": 37.5,
-            "within_5f": 100.0
+            "samples": 10,
+            "mae": 3.8,
+            "bias": -3.2,
+            "rmse": 4.73,
+            "within_2f": 30.0,
+            "within_5f": 80.0
           }
         },
         {
           "lead_days": 2,
           "high": {
-            "samples": 7,
-            "mae": 2.71,
-            "bias": 1.0,
-            "rmse": 3.18,
-            "within_2f": 42.9,
+            "samples": 9,
+            "mae": 3.11,
+            "bias": -0.22,
+            "rmse": 3.53,
+            "within_2f": 33.3,
             "within_5f": 100.0
           },
           "low": {
-            "samples": 7,
-            "mae": 2.57,
-            "bias": -1.14,
-            "rmse": 2.73,
-            "within_2f": 42.9,
-            "within_5f": 100.0
+            "samples": 9,
+            "mae": 4.67,
+            "bias": -3.56,
+            "rmse": 6.15,
+            "within_2f": 33.3,
+            "within_5f": 77.8
           }
         },
         {
           "lead_days": 3,
           "high": {
-            "samples": 6,
-            "mae": 3.0,
-            "bias": 0.33,
-            "rmse": 3.83,
-            "within_2f": 50.0,
-            "within_5f": 83.3
+            "samples": 8,
+            "mae": 3.62,
+            "bias": -1.12,
+            "rmse": 4.37,
+            "within_2f": 37.5,
+            "within_5f": 75.0
           },
           "low": {
-            "samples": 6,
-            "mae": 1.83,
-            "bias": -0.83,
-            "rmse": 2.12,
-            "within_2f": 66.7,
-            "within_5f": 100.0
+            "samples": 8,
+            "mae": 4.12,
+            "bias": -3.38,
+            "rmse": 5.82,
+            "within_2f": 50.0,
+            "within_5f": 75.0
           }
         },
         {
           "lead_days": 4,
           "high": {
-            "samples": 5,
-            "mae": 3.6,
-            "bias": -1.6,
-            "rmse": 4.43,
-            "within_2f": 60.0,
-            "within_5f": 80.0
+            "samples": 7,
+            "mae": 3.71,
+            "bias": -2.29,
+            "rmse": 4.6,
+            "within_2f": 57.1,
+            "within_5f": 71.4
           },
           "low": {
-            "samples": 5,
-            "mae": 1.8,
-            "bias": -0.2,
-            "rmse": 2.32,
-            "within_2f": 60.0,
-            "within_5f": 100.0
+            "samples": 7,
+            "mae": 5.0,
+            "bias": -3.86,
+            "rmse": 7.3,
+            "within_2f": 42.9,
+            "within_5f": 71.4
           }
         },
         {
           "lead_days": 5,
           "high": {
-            "samples": 4,
-            "mae": 4.75,
-            "bias": 0.25,
-            "rmse": 5.07,
-            "within_2f": 25.0,
-            "within_5f": 75.0
+            "samples": 6,
+            "mae": 5.17,
+            "bias": -1.83,
+            "rmse": 5.4,
+            "within_2f": 16.7,
+            "within_5f": 50.0
           },
           "low": {
-            "samples": 4,
-            "mae": 2.25,
-            "bias": 0.75,
-            "rmse": 3.2,
-            "within_2f": 75.0,
-            "within_5f": 75.0
+            "samples": 6,
+            "mae": 6.0,
+            "bias": -4.0,
+            "rmse": 8.23,
+            "within_2f": 50.0,
+            "within_5f": 50.0
           }
         },
         {
@@ -6120,96 +7390,96 @@
         {
           "lead_days": 1,
           "high": {
-            "samples": 8,
-            "mae": 2.75,
-            "bias": 1.5,
-            "rmse": 3.0,
-            "within_2f": 50.0,
-            "within_5f": 100.0
+            "samples": 10,
+            "mae": 3.2,
+            "bias": 0.2,
+            "rmse": 3.52,
+            "within_2f": 40.0,
+            "within_5f": 90.0
           },
           "low": {
-            "samples": 8,
-            "mae": 2.5,
-            "bias": -1.75,
-            "rmse": 2.74,
-            "within_2f": 37.5,
-            "within_5f": 100.0
+            "samples": 10,
+            "mae": 3.8,
+            "bias": -3.2,
+            "rmse": 4.73,
+            "within_2f": 30.0,
+            "within_5f": 80.0
           }
         },
         {
           "lead_days": 2,
           "high": {
-            "samples": 7,
-            "mae": 2.71,
-            "bias": 1.0,
-            "rmse": 3.18,
-            "within_2f": 42.9,
+            "samples": 9,
+            "mae": 3.11,
+            "bias": -0.22,
+            "rmse": 3.53,
+            "within_2f": 33.3,
             "within_5f": 100.0
           },
           "low": {
-            "samples": 7,
-            "mae": 2.57,
-            "bias": -1.14,
-            "rmse": 2.73,
-            "within_2f": 42.9,
-            "within_5f": 100.0
+            "samples": 9,
+            "mae": 4.67,
+            "bias": -3.56,
+            "rmse": 6.15,
+            "within_2f": 33.3,
+            "within_5f": 77.8
           }
         },
         {
           "lead_days": 3,
           "high": {
-            "samples": 6,
-            "mae": 3.0,
-            "bias": 0.33,
-            "rmse": 3.83,
-            "within_2f": 50.0,
-            "within_5f": 83.3
+            "samples": 8,
+            "mae": 3.62,
+            "bias": -1.12,
+            "rmse": 4.37,
+            "within_2f": 37.5,
+            "within_5f": 75.0
           },
           "low": {
-            "samples": 6,
-            "mae": 1.83,
-            "bias": -0.83,
-            "rmse": 2.12,
-            "within_2f": 66.7,
-            "within_5f": 100.0
+            "samples": 8,
+            "mae": 4.12,
+            "bias": -3.38,
+            "rmse": 5.82,
+            "within_2f": 50.0,
+            "within_5f": 75.0
           }
         },
         {
           "lead_days": 4,
           "high": {
-            "samples": 5,
-            "mae": 3.6,
-            "bias": -1.6,
-            "rmse": 4.43,
-            "within_2f": 60.0,
-            "within_5f": 80.0
+            "samples": 7,
+            "mae": 3.71,
+            "bias": -2.29,
+            "rmse": 4.6,
+            "within_2f": 57.1,
+            "within_5f": 71.4
           },
           "low": {
-            "samples": 5,
-            "mae": 1.8,
-            "bias": -0.2,
-            "rmse": 2.32,
-            "within_2f": 60.0,
-            "within_5f": 100.0
+            "samples": 7,
+            "mae": 5.0,
+            "bias": -3.86,
+            "rmse": 7.3,
+            "within_2f": 42.9,
+            "within_5f": 71.4
           }
         },
         {
           "lead_days": 5,
           "high": {
-            "samples": 4,
-            "mae": 4.75,
-            "bias": 0.25,
-            "rmse": 5.07,
-            "within_2f": 25.0,
-            "within_5f": 75.0
+            "samples": 6,
+            "mae": 5.17,
+            "bias": -1.83,
+            "rmse": 5.4,
+            "within_2f": 16.7,
+            "within_5f": 50.0
           },
           "low": {
-            "samples": 4,
-            "mae": 2.25,
-            "bias": 0.75,
-            "rmse": 3.2,
-            "within_2f": 75.0,
-            "within_5f": 75.0
+            "samples": 6,
+            "mae": 6.0,
+            "bias": -4.0,
+            "rmse": 8.23,
+            "within_2f": 50.0,
+            "within_5f": 50.0
           }
         },
         {
@@ -6255,96 +7525,96 @@
         {
           "lead_days": 1,
           "high": {
-            "samples": 8,
-            "mae": 2.75,
-            "bias": 1.5,
-            "rmse": 3.0,
-            "within_2f": 50.0,
-            "within_5f": 100.0
+            "samples": 10,
+            "mae": 3.2,
+            "bias": 0.2,
+            "rmse": 3.52,
+            "within_2f": 40.0,
+            "within_5f": 90.0
           },
           "low": {
-            "samples": 8,
-            "mae": 2.5,
-            "bias": -1.75,
-            "rmse": 2.74,
-            "within_2f": 37.5,
-            "within_5f": 100.0
+            "samples": 10,
+            "mae": 3.8,
+            "bias": -3.2,
+            "rmse": 4.73,
+            "within_2f": 30.0,
+            "within_5f": 80.0
           }
         },
         {
           "lead_days": 2,
           "high": {
-            "samples": 7,
-            "mae": 2.71,
-            "bias": 1.0,
-            "rmse": 3.18,
-            "within_2f": 42.9,
+            "samples": 9,
+            "mae": 3.11,
+            "bias": -0.22,
+            "rmse": 3.53,
+            "within_2f": 33.3,
             "within_5f": 100.0
           },
           "low": {
-            "samples": 7,
-            "mae": 2.57,
-            "bias": -1.14,
-            "rmse": 2.73,
-            "within_2f": 42.9,
-            "within_5f": 100.0
+            "samples": 9,
+            "mae": 4.67,
+            "bias": -3.56,
+            "rmse": 6.15,
+            "within_2f": 33.3,
+            "within_5f": 77.8
           }
         },
         {
           "lead_days": 3,
           "high": {
-            "samples": 6,
-            "mae": 3.0,
-            "bias": 0.33,
-            "rmse": 3.83,
-            "within_2f": 50.0,
-            "within_5f": 83.3
+            "samples": 8,
+            "mae": 3.62,
+            "bias": -1.12,
+            "rmse": 4.37,
+            "within_2f": 37.5,
+            "within_5f": 75.0
           },
           "low": {
-            "samples": 6,
-            "mae": 1.83,
-            "bias": -0.83,
-            "rmse": 2.12,
-            "within_2f": 66.7,
-            "within_5f": 100.0
+            "samples": 8,
+            "mae": 4.12,
+            "bias": -3.38,
+            "rmse": 5.82,
+            "within_2f": 50.0,
+            "within_5f": 75.0
           }
         },
         {
           "lead_days": 4,
           "high": {
-            "samples": 5,
-            "mae": 3.6,
-            "bias": -1.6,
-            "rmse": 4.43,
-            "within_2f": 60.0,
-            "within_5f": 80.0
+            "samples": 7,
+            "mae": 3.71,
+            "bias": -2.29,
+            "rmse": 4.6,
+            "within_2f": 57.1,
+            "within_5f": 71.4
           },
           "low": {
-            "samples": 5,
-            "mae": 1.8,
-            "bias": -0.2,
-            "rmse": 2.32,
-            "within_2f": 60.0,
-            "within_5f": 100.0
+            "samples": 7,
+            "mae": 5.0,
+            "bias": -3.86,
+            "rmse": 7.3,
+            "within_2f": 42.9,
+            "within_5f": 71.4
           }
         },
         {
           "lead_days": 5,
           "high": {
-            "samples": 4,
-            "mae": 4.75,
-            "bias": 0.25,
-            "rmse": 5.07,
-            "within_2f": 25.0,
-            "within_5f": 75.0
+            "samples": 6,
+            "mae": 5.17,
+            "bias": -1.83,
+            "rmse": 5.4,
+            "within_2f": 16.7,
+            "within_5f": 50.0
           },
           "low": {
-            "samples": 4,
-            "mae": 2.25,
-            "bias": 0.75,
-            "rmse": 3.2,
-            "within_2f": 75.0,
-            "within_5f": 75.0
+            "samples": 6,
+            "mae": 6.0,
+            "bias": -4.0,
+            "rmse": 8.23,
+            "within_2f": 50.0,
+            "within_5f": 50.0
           }
         },
         {
@@ -6390,96 +7660,96 @@
         {
           "lead_days": 1,
           "high": {
-            "samples": 8,
-            "mae": 2.75,
-            "bias": 1.5,
-            "rmse": 3.0,
-            "within_2f": 50.0,
-            "within_5f": 100.0
+            "samples": 10,
+            "mae": 3.2,
+            "bias": 0.2,
+            "rmse": 3.52,
+            "within_2f": 40.0,
+            "within_5f": 90.0
           },
           "low": {
-            "samples": 8,
-            "mae": 2.5,
-            "bias": -1.75,
-            "rmse": 2.74,
-            "within_2f": 37.5,
-            "within_5f": 100.0
+            "samples": 10,
+            "mae": 3.8,
+            "bias": -3.2,
+            "rmse": 4.73,
+            "within_2f": 30.0,
+            "within_5f": 80.0
           }
         },
         {
           "lead_days": 2,
           "high": {
-            "samples": 7,
-            "mae": 2.71,
-            "bias": 1.0,
-            "rmse": 3.18,
-            "within_2f": 42.9,
+            "samples": 9,
+            "mae": 3.11,
+            "bias": -0.22,
+            "rmse": 3.53,
+            "within_2f": 33.3,
             "within_5f": 100.0
           },
           "low": {
-            "samples": 7,
-            "mae": 2.57,
-            "bias": -1.14,
-            "rmse": 2.73,
-            "within_2f": 42.9,
-            "within_5f": 100.0
+            "samples": 9,
+            "mae": 4.67,
+            "bias": -3.56,
+            "rmse": 6.15,
+            "within_2f": 33.3,
+            "within_5f": 77.8
           }
         },
         {
           "lead_days": 3,
           "high": {
-            "samples": 6,
-            "mae": 3.0,
-            "bias": 0.33,
-            "rmse": 3.83,
-            "within_2f": 50.0,
-            "within_5f": 83.3
+            "samples": 8,
+            "mae": 3.62,
+            "bias": -1.12,
+            "rmse": 4.37,
+            "within_2f": 37.5,
+            "within_5f": 75.0
           },
           "low": {
-            "samples": 6,
-            "mae": 1.83,
-            "bias": -0.83,
-            "rmse": 2.12,
-            "within_2f": 66.7,
-            "within_5f": 100.0
+            "samples": 8,
+            "mae": 4.12,
+            "bias": -3.38,
+            "rmse": 5.82,
+            "within_2f": 50.0,
+            "within_5f": 75.0
           }
         },
         {
           "lead_days": 4,
           "high": {
-            "samples": 5,
-            "mae": 3.6,
-            "bias": -1.6,
-            "rmse": 4.43,
-            "within_2f": 60.0,
-            "within_5f": 80.0
+            "samples": 7,
+            "mae": 3.71,
+            "bias": -2.29,
+            "rmse": 4.6,
+            "within_2f": 57.1,
+            "within_5f": 71.4
           },
           "low": {
-            "samples": 5,
-            "mae": 1.8,
-            "bias": -0.2,
-            "rmse": 2.32,
-            "within_2f": 60.0,
-            "within_5f": 100.0
+            "samples": 7,
+            "mae": 5.0,
+            "bias": -3.86,
+            "rmse": 7.3,
+            "within_2f": 42.9,
+            "within_5f": 71.4
           }
         },
         {
           "lead_days": 5,
           "high": {
-            "samples": 4,
-            "mae": 4.75,
-            "bias": 0.25,
-            "rmse": 5.07,
-            "within_2f": 25.0,
-            "within_5f": 75.0
+            "samples": 6,
+            "mae": 5.17,
+            "bias": -1.83,
+            "rmse": 5.4,
+            "within_2f": 16.7,
+            "within_5f": 50.0
           },
           "low": {
-            "samples": 4,
-            "mae": 2.25,
-            "bias": 0.75,
-            "rmse": 3.2,
-            "within_2f": 75.0,
-            "within_5f": 75.0
+            "samples": 6,
+            "mae": 6.0,
+            "bias": -4.0,
+            "rmse": 8.23,
+            "within_2f": 50.0,
+            "within_5f": 50.0
           }
         },
         {
@@ -6527,96 +7797,96 @@
         {
           "lead_days": 1,
           "high": {
-            "samples": 8,
-            "mae": 1.75,
-            "bias": -0.75,
-            "rmse": 2.65,
-            "within_2f": 62.5,
-            "within_5f": 87.5
+            "samples": 10,
+            "mae": 2.3,
+            "bias": -1.5,
+            "rmse": 3.18,
+            "within_2f": 50.0,
+            "within_5f": 80.0
           },
           "low": {
-            "samples": 8,
-            "mae": 2.75,
-            "bias": -1.75,
-            "rmse": 3.0,
-            "within_2f": 25.0,
-            "within_5f": 100.0
+            "samples": 10,
+            "mae": 4.0,
+            "bias": -3.2,
+            "rmse": 4.86,
+            "within_2f": 20.0,
+            "within_5f": 80.0
           }
         },
         {
           "lead_days": 2,
           "high": {
-            "samples": 7,
-            "mae": 2.57,
-            "bias": -1.43,
-            "rmse": 3.55,
-            "within_2f": 57.1,
-            "within_5f": 85.7
+            "samples": 9,
+            "mae": 3.0,
+            "bias": -2.11,
+            "rmse": 3.84,
+            "within_2f": 44.4,
+            "within_5f": 77.8
           },
           "low": {
-            "samples": 7,
-            "mae": 2.29,
-            "bias": -1.14,
-            "rmse": 2.56,
-            "within_2f": 57.1,
-            "within_5f": 100.0
+            "samples": 9,
+            "mae": 4.44,
+            "bias": -3.56,
+            "rmse": 6.09,
+            "within_2f": 44.4,
+            "within_5f": 77.8
           }
         },
         {
           "lead_days": 3,
           "high": {
-            "samples": 6,
-            "mae": 2.67,
-            "bias": -2.33,
-            "rmse": 5.0,
-            "within_2f": 83.3,
-            "within_5f": 83.3
+            "samples": 8,
+            "mae": 3.38,
+            "bias": -3.12,
+            "rmse": 5.14,
+            "within_2f": 62.5,
+            "within_5f": 75.0
           },
           "low": {
-            "samples": 6,
-            "mae": 1.5,
-            "bias": -0.83,
-            "rmse": 1.58,
-            "within_2f": 100.0,
-            "within_5f": 100.0
+            "samples": 8,
+            "mae": 4.0,
+            "bias": -3.5,
+            "rmse": 5.96,
+            "within_2f": 75.0,
+            "within_5f": 75.0
           }
         },
         {
           "lead_days": 4,
           "high": {
-            "samples": 5,
-            "mae": 3.4,
-            "bias": -3.4,
-            "rmse": 5.42,
-            "within_2f": 60.0,
-            "within_5f": 80.0
+            "samples": 7,
+            "mae": 4.14,
+            "bias": -4.14,
+            "rmse": 5.82,
+            "within_2f": 42.9,
+            "within_5f": 71.4
           },
           "low": {
-            "samples": 5,
-            "mae": 1.8,
-            "bias": -0.2,
-            "rmse": 2.41,
-            "within_2f": 60.0,
-            "within_5f": 100.0
+            "samples": 7,
+            "mae": 5.29,
+            "bias": -4.14,
+            "rmse": 7.83,
+            "within_2f": 42.9,
+            "within_5f": 71.4
           }
         },
         {
           "lead_days": 5,
           "high": {
-            "samples": 4,
-            "mae": 5.5,
-            "bias": -2.5,
-            "rmse": 6.4,
+            "samples": 6,
+            "mae": 5.67,
+            "bias": -3.67,
+            "rmse": 6.3,
             "within_2f": 0.0,
-            "within_5f": 75.0
+            "within_5f": 66.7
           },
           "low": {
-            "samples": 4,
-            "mae": 1.75,
-            "bias": 0.75,
-            "rmse": 2.69,
-            "within_2f": 75.0,
-            "within_5f": 100.0
+            "samples": 6,
+            "mae": 5.83,
+            "bias": -4.17,
+            "rmse": 8.4,
+            "within_2f": 50.0,
+            "within_5f": 66.7
           }
         },
         {
@@ -6662,96 +7932,96 @@
         {
           "lead_days": 1,
           "high": {
-            "samples": 8,
-            "mae": 1.75,
-            "bias": -0.75,
-            "rmse": 2.65,
-            "within_2f": 62.5,
-            "within_5f": 87.5
+            "samples": 10,
+            "mae": 2.3,
+            "bias": -1.5,
+            "rmse": 3.18,
+            "within_2f": 50.0,
+            "within_5f": 80.0
           },
           "low": {
-            "samples": 8,
-            "mae": 2.75,
-            "bias": -1.75,
-            "rmse": 3.0,
-            "within_2f": 25.0,
-            "within_5f": 100.0
+            "samples": 10,
+            "mae": 4.0,
+            "bias": -3.2,
+            "rmse": 4.86,
+            "within_2f": 20.0,
+            "within_5f": 80.0
           }
         },
         {
           "lead_days": 2,
           "high": {
-            "samples": 7,
-            "mae": 2.57,
-            "bias": -1.43,
-            "rmse": 3.55,
-            "within_2f": 57.1,
-            "within_5f": 85.7
+            "samples": 9,
+            "mae": 3.0,
+            "bias": -2.11,
+            "rmse": 3.84,
+            "within_2f": 44.4,
+            "within_5f": 77.8
           },
           "low": {
-            "samples": 7,
-            "mae": 2.29,
-            "bias": -1.14,
-            "rmse": 2.56,
-            "within_2f": 57.1,
-            "within_5f": 100.0
+            "samples": 9,
+            "mae": 4.44,
+            "bias": -3.56,
+            "rmse": 6.09,
+            "within_2f": 44.4,
+            "within_5f": 77.8
           }
         },
         {
           "lead_days": 3,
           "high": {
-            "samples": 6,
-            "mae": 2.67,
-            "bias": -2.33,
-            "rmse": 5.0,
-            "within_2f": 83.3,
-            "within_5f": 83.3
+            "samples": 8,
+            "mae": 3.38,
+            "bias": -3.12,
+            "rmse": 5.14,
+            "within_2f": 62.5,
+            "within_5f": 75.0
           },
           "low": {
-            "samples": 6,
-            "mae": 1.5,
-            "bias": -0.83,
-            "rmse": 1.58,
-            "within_2f": 100.0,
-            "within_5f": 100.0
+            "samples": 8,
+            "mae": 4.0,
+            "bias": -3.5,
+            "rmse": 5.96,
+            "within_2f": 75.0,
+            "within_5f": 75.0
           }
         },
         {
           "lead_days": 4,
           "high": {
-            "samples": 5,
-            "mae": 3.4,
-            "bias": -3.4,
-            "rmse": 5.42,
-            "within_2f": 60.0,
-            "within_5f": 80.0
+            "samples": 7,
+            "mae": 4.14,
+            "bias": -4.14,
+            "rmse": 5.82,
+            "within_2f": 42.9,
+            "within_5f": 71.4
           },
           "low": {
-            "samples": 5,
-            "mae": 1.8,
-            "bias": -0.2,
-            "rmse": 2.41,
-            "within_2f": 60.0,
-            "within_5f": 100.0
+            "samples": 7,
+            "mae": 5.29,
+            "bias": -4.14,
+            "rmse": 7.83,
+            "within_2f": 42.9,
+            "within_5f": 71.4
           }
         },
         {
           "lead_days": 5,
           "high": {
-            "samples": 4,
-            "mae": 5.5,
-            "bias": -2.5,
-            "rmse": 6.4,
+            "samples": 6,
+            "mae": 5.67,
+            "bias": -3.67,
+            "rmse": 6.3,
             "within_2f": 0.0,
-            "within_5f": 75.0
+            "within_5f": 66.7
           },
           "low": {
-            "samples": 4,
-            "mae": 1.75,
-            "bias": 0.75,
-            "rmse": 2.69,
-            "within_2f": 75.0,
-            "within_5f": 100.0
+            "samples": 6,
+            "mae": 5.83,
+            "bias": -4.17,
+            "rmse": 8.4,
+            "within_2f": 50.0,
+            "within_5f": 66.7
           }
         },
         {
@@ -6797,96 +8067,96 @@
         {
           "lead_days": 1,
           "high": {
-            "samples": 8,
-            "mae": 1.75,
-            "bias": -0.75,
-            "rmse": 2.65,
-            "within_2f": 62.5,
-            "within_5f": 87.5
+            "samples": 10,
+            "mae": 2.3,
+            "bias": -1.5,
+            "rmse": 3.18,
+            "within_2f": 50.0,
+            "within_5f": 80.0
           },
           "low": {
-            "samples": 8,
-            "mae": 2.75,
-            "bias": -1.75,
-            "rmse": 3.0,
-            "within_2f": 25.0,
-            "within_5f": 100.0
+            "samples": 10,
+            "mae": 4.0,
+            "bias": -3.2,
+            "rmse": 4.86,
+            "within_2f": 20.0,
+            "within_5f": 80.0
           }
         },
         {
           "lead_days": 2,
           "high": {
-            "samples": 7,
-            "mae": 2.57,
-            "bias": -1.43,
-            "rmse": 3.55,
-            "within_2f": 57.1,
-            "within_5f": 85.7
+            "samples": 9,
+            "mae": 3.0,
+            "bias": -2.11,
+            "rmse": 3.84,
+            "within_2f": 44.4,
+            "within_5f": 77.8
           },
           "low": {
-            "samples": 7,
-            "mae": 2.29,
-            "bias": -1.14,
-            "rmse": 2.56,
-            "within_2f": 57.1,
-            "within_5f": 100.0
+            "samples": 9,
+            "mae": 4.44,
+            "bias": -3.56,
+            "rmse": 6.09,
+            "within_2f": 44.4,
+            "within_5f": 77.8
           }
         },
         {
           "lead_days": 3,
           "high": {
-            "samples": 6,
-            "mae": 2.67,
-            "bias": -2.33,
-            "rmse": 5.0,
-            "within_2f": 83.3,
-            "within_5f": 83.3
+            "samples": 8,
+            "mae": 3.38,
+            "bias": -3.12,
+            "rmse": 5.14,
+            "within_2f": 62.5,
+            "within_5f": 75.0
           },
           "low": {
-            "samples": 6,
-            "mae": 1.5,
-            "bias": -0.83,
-            "rmse": 1.58,
-            "within_2f": 100.0,
-            "within_5f": 100.0
+            "samples": 8,
+            "mae": 4.0,
+            "bias": -3.5,
+            "rmse": 5.96,
+            "within_2f": 75.0,
+            "within_5f": 75.0
           }
         },
         {
           "lead_days": 4,
           "high": {
-            "samples": 5,
-            "mae": 3.4,
-            "bias": -3.4,
-            "rmse": 5.42,
-            "within_2f": 60.0,
-            "within_5f": 80.0
+            "samples": 7,
+            "mae": 4.14,
+            "bias": -4.14,
+            "rmse": 5.82,
+            "within_2f": 42.9,
+            "within_5f": 71.4
           },
           "low": {
-            "samples": 5,
-            "mae": 1.8,
-            "bias": -0.2,
-            "rmse": 2.41,
-            "within_2f": 60.0,
-            "within_5f": 100.0
+            "samples": 7,
+            "mae": 5.29,
+            "bias": -4.14,
+            "rmse": 7.83,
+            "within_2f": 42.9,
+            "within_5f": 71.4
           }
         },
         {
           "lead_days": 5,
           "high": {
-            "samples": 4,
-            "mae": 5.5,
-            "bias": -2.5,
-            "rmse": 6.4,
+            "samples": 6,
+            "mae": 5.67,
+            "bias": -3.67,
+            "rmse": 6.3,
             "within_2f": 0.0,
-            "within_5f": 75.0
+            "within_5f": 66.7
           },
           "low": {
-            "samples": 4,
-            "mae": 1.75,
-            "bias": 0.75,
-            "rmse": 2.69,
-            "within_2f": 75.0,
-            "within_5f": 100.0
+            "samples": 6,
+            "mae": 5.83,
+            "bias": -4.17,
+            "rmse": 8.4,
+            "within_2f": 50.0,
+            "within_5f": 66.7
           }
         },
         {
@@ -6932,96 +8202,96 @@
         {
           "lead_days": 1,
           "high": {
-            "samples": 8,
-            "mae": 1.75,
-            "bias": -0.75,
-            "rmse": 2.65,
-            "within_2f": 62.5,
-            "within_5f": 87.5
+            "samples": 10,
+            "mae": 2.3,
+            "bias": -1.5,
+            "rmse": 3.18,
+            "within_2f": 50.0,
+            "within_5f": 80.0
           },
           "low": {
-            "samples": 8,
-            "mae": 2.75,
-            "bias": -1.75,
-            "rmse": 3.0,
-            "within_2f": 25.0,
-            "within_5f": 100.0
+            "samples": 10,
+            "mae": 4.0,
+            "bias": -3.2,
+            "rmse": 4.86,
+            "within_2f": 20.0,
+            "within_5f": 80.0
           }
         },
         {
           "lead_days": 2,
           "high": {
-            "samples": 7,
-            "mae": 2.57,
-            "bias": -1.43,
-            "rmse": 3.55,
-            "within_2f": 57.1,
-            "within_5f": 85.7
+            "samples": 9,
+            "mae": 3.0,
+            "bias": -2.11,
+            "rmse": 3.84,
+            "within_2f": 44.4,
+            "within_5f": 77.8
           },
           "low": {
-            "samples": 7,
-            "mae": 2.29,
-            "bias": -1.14,
-            "rmse": 2.56,
-            "within_2f": 57.1,
-            "within_5f": 100.0
+            "samples": 9,
+            "mae": 4.44,
+            "bias": -3.56,
+            "rmse": 6.09,
+            "within_2f": 44.4,
+            "within_5f": 77.8
           }
         },
         {
           "lead_days": 3,
           "high": {
-            "samples": 6,
-            "mae": 2.67,
-            "bias": -2.33,
-            "rmse": 5.0,
-            "within_2f": 83.3,
-            "within_5f": 83.3
+            "samples": 8,
+            "mae": 3.38,
+            "bias": -3.12,
+            "rmse": 5.14,
+            "within_2f": 62.5,
+            "within_5f": 75.0
           },
           "low": {
-            "samples": 6,
-            "mae": 1.5,
-            "bias": -0.83,
-            "rmse": 1.58,
-            "within_2f": 100.0,
-            "within_5f": 100.0
+            "samples": 8,
+            "mae": 4.0,
+            "bias": -3.5,
+            "rmse": 5.96,
+            "within_2f": 75.0,
+            "within_5f": 75.0
           }
         },
         {
           "lead_days": 4,
           "high": {
-            "samples": 5,
-            "mae": 3.4,
-            "bias": -3.4,
-            "rmse": 5.42,
-            "within_2f": 60.0,
-            "within_5f": 80.0
+            "samples": 7,
+            "mae": 4.14,
+            "bias": -4.14,
+            "rmse": 5.82,
+            "within_2f": 42.9,
+            "within_5f": 71.4
           },
           "low": {
-            "samples": 5,
-            "mae": 1.8,
-            "bias": -0.2,
-            "rmse": 2.41,
-            "within_2f": 60.0,
-            "within_5f": 100.0
+            "samples": 7,
+            "mae": 5.29,
+            "bias": -4.14,
+            "rmse": 7.83,
+            "within_2f": 42.9,
+            "within_5f": 71.4
           }
         },
         {
           "lead_days": 5,
           "high": {
-            "samples": 4,
-            "mae": 5.5,
-            "bias": -2.5,
-            "rmse": 6.4,
+            "samples": 6,
+            "mae": 5.67,
+            "bias": -3.67,
+            "rmse": 6.3,
             "within_2f": 0.0,
-            "within_5f": 75.0
+            "within_5f": 66.7
           },
           "low": {
-            "samples": 4,
-            "mae": 1.75,
-            "bias": 0.75,
-            "rmse": 2.69,
-            "within_2f": 75.0,
-            "within_5f": 100.0
+            "samples": 6,
+            "mae": 5.83,
+            "bias": -4.17,
+            "rmse": 8.4,
+            "within_2f": 50.0,
+            "within_5f": 66.7
           }
         },
         {
@@ -7069,159 +8339,159 @@
     "Boulder": [
       {
         "location": "Boulder",
-        "snapshot_date": "2026-12-09",
-        "target_date": "2026-12-09",
+        "snapshot_date": "2026-12-11",
+        "target_date": "2026-12-11",
         "lead_days": 0,
         "high": null,
         "low": null,
         "hours_available": 16,
-        "issued_at": "2026-12-09T14:40:52+00:00",
-        "retrieved_at": "2026-12-09T08:00:03.900649-07:00"
+        "issued_at": "2026-12-11T06:45:55+00:00",
+        "retrieved_at": "2026-12-11T08:00:04.275996-07:00"
       },
       {
         "location": "Boulder",
-        "snapshot_date": "2026-12-09",
-        "target_date": "2026-12-10",
-        "lead_days": 1,
-        "high": 50.0,
-        "low": 31.0,
-        "hours_available": 24,
-        "issued_at": "2026-12-09T14:40:52+00:00",
-        "retrieved_at": "2026-12-09T08:00:03.900649-07:00"
-      },
-      {
-        "location": "Boulder",
-        "snapshot_date": "2026-12-09",
-        "target_date": "2026-12-11",
-        "lead_days": 2,
-        "high": 56.0,
-        "low": 32.0,
-        "hours_available": 24,
-        "issued_at": "2026-12-09T14:40:52+00:00",
-        "retrieved_at": "2026-12-09T08:00:03.900649-07:00"
-      },
-      {
-        "location": "Boulder",
-        "snapshot_date": "2026-12-09",
+        "snapshot_date": "2026-12-11",
         "target_date": "2026-12-12",
-        "lead_days": 3,
-        "high": 32.0,
+        "lead_days": 1,
+        "high": 33.0,
         "low": 19.0,
         "hours_available": 24,
-        "issued_at": "2026-12-09T14:40:52+00:00",
-        "retrieved_at": "2026-12-09T08:00:03.900649-07:00"
+        "issued_at": "2026-12-11T06:45:55+00:00",
+        "retrieved_at": "2026-12-11T08:00:04.275996-07:00"
       },
       {
         "location": "Boulder",
-        "snapshot_date": "2026-12-09",
+        "snapshot_date": "2026-12-11",
         "target_date": "2026-12-13",
-        "lead_days": 4,
-        "high": 33.0,
-        "low": 14.0,
+        "lead_days": 2,
+        "high": 34.0,
+        "low": 12.0,
         "hours_available": 24,
-        "issued_at": "2026-12-09T14:40:52+00:00",
-        "retrieved_at": "2026-12-09T08:00:03.900649-07:00"
+        "issued_at": "2026-12-11T06:45:55+00:00",
+        "retrieved_at": "2026-12-11T08:00:04.275996-07:00"
       },
       {
         "location": "Boulder",
-        "snapshot_date": "2026-12-09",
+        "snapshot_date": "2026-12-11",
         "target_date": "2026-12-14",
-        "lead_days": 5,
-        "high": 35.0,
-        "low": 21.0,
+        "lead_days": 3,
+        "high": 41.0,
+        "low": 22.0,
         "hours_available": 24,
-        "issued_at": "2026-12-09T14:40:52+00:00",
-        "retrieved_at": "2026-12-09T08:00:03.900649-07:00"
+        "issued_at": "2026-12-11T06:45:55+00:00",
+        "retrieved_at": "2026-12-11T08:00:04.275996-07:00"
       },
       {
         "location": "Boulder",
-        "snapshot_date": "2026-12-09",
+        "snapshot_date": "2026-12-11",
         "target_date": "2026-12-15",
+        "lead_days": 4,
+        "high": 49.0,
+        "low": 30.0,
+        "hours_available": 24,
+        "issued_at": "2026-12-11T06:45:55+00:00",
+        "retrieved_at": "2026-12-11T08:00:04.275996-07:00"
+      },
+      {
+        "location": "Boulder",
+        "snapshot_date": "2026-12-11",
+        "target_date": "2026-12-16",
+        "lead_days": 5,
+        "high": 45.0,
+        "low": 28.0,
+        "hours_available": 24,
+        "issued_at": "2026-12-11T06:45:55+00:00",
+        "retrieved_at": "2026-12-11T08:00:04.275996-07:00"
+      },
+      {
+        "location": "Boulder",
+        "snapshot_date": "2026-12-11",
+        "target_date": "2026-12-17",
         "lead_days": 6,
         "high": null,
         "low": null,
         "hours_available": 20,
-        "issued_at": "2026-12-09T14:40:52+00:00",
-        "retrieved_at": "2026-12-09T08:00:03.900649-07:00"
+        "issued_at": "2026-12-11T06:45:55+00:00",
+        "retrieved_at": "2026-12-11T08:00:04.275996-07:00"
       }
     ],
     "Superior": [
       {
         "location": "Superior",
-        "snapshot_date": "2026-12-09",
-        "target_date": "2026-12-09",
+        "snapshot_date": "2026-12-11",
+        "target_date": "2026-12-11",
         "lead_days": 0,
         "high": null,
         "low": null,
         "hours_available": 16,
-        "issued_at": "2026-12-09T14:40:52+00:00",
-        "retrieved_at": "2026-12-09T08:00:16.289883-07:00"
+        "issued_at": "2026-12-11T06:45:55+00:00",
+        "retrieved_at": "2026-12-11T08:00:12.068359-07:00"
       },
       {
         "location": "Superior",
-        "snapshot_date": "2026-12-09",
-        "target_date": "2026-12-10",
-        "lead_days": 1,
-        "high": 50.0,
-        "low": 31.0,
-        "hours_available": 24,
-        "issued_at": "2026-12-09T14:40:52+00:00",
-        "retrieved_at": "2026-12-09T08:00:16.289883-07:00"
-      },
-      {
-        "location": "Superior",
-        "snapshot_date": "2026-12-09",
-        "target_date": "2026-12-11",
-        "lead_days": 2,
-        "high": 54.0,
-        "low": 31.0,
-        "hours_available": 24,
-        "issued_at": "2026-12-09T14:40:52+00:00",
-        "retrieved_at": "2026-12-09T08:00:16.289883-07:00"
-      },
-      {
-        "location": "Superior",
-        "snapshot_date": "2026-12-09",
+        "snapshot_date": "2026-12-11",
         "target_date": "2026-12-12",
-        "lead_days": 3,
-        "high": 32.0,
+        "lead_days": 1,
+        "high": 33.0,
         "low": 20.0,
         "hours_available": 24,
-        "issued_at": "2026-12-09T14:40:52+00:00",
-        "retrieved_at": "2026-12-09T08:00:16.289883-07:00"
+        "issued_at": "2026-12-11T06:45:55+00:00",
+        "retrieved_at": "2026-12-11T08:00:12.068359-07:00"
       },
       {
         "location": "Superior",
-        "snapshot_date": "2026-12-09",
+        "snapshot_date": "2026-12-11",
         "target_date": "2026-12-13",
-        "lead_days": 4,
-        "high": 33.0,
-        "low": 15.0,
+        "lead_days": 2,
+        "high": 34.0,
+        "low": 14.0,
         "hours_available": 24,
-        "issued_at": "2026-12-09T14:40:52+00:00",
-        "retrieved_at": "2026-12-09T08:00:16.289883-07:00"
+        "issued_at": "2026-12-11T06:45:55+00:00",
+        "retrieved_at": "2026-12-11T08:00:12.068359-07:00"
       },
       {
         "location": "Superior",
-        "snapshot_date": "2026-12-09",
+        "snapshot_date": "2026-12-11",
         "target_date": "2026-12-14",
-        "lead_days": 5,
-        "high": 34.0,
+        "lead_days": 3,
+        "high": 41.0,
         "low": 22.0,
         "hours_available": 24,
-        "issued_at": "2026-12-09T14:40:52+00:00",
-        "retrieved_at": "2026-12-09T08:00:16.289883-07:00"
+        "issued_at": "2026-12-11T06:45:55+00:00",
+        "retrieved_at": "2026-12-11T08:00:12.068359-07:00"
       },
       {
         "location": "Superior",
-        "snapshot_date": "2026-12-09",
+        "snapshot_date": "2026-12-11",
         "target_date": "2026-12-15",
+        "lead_days": 4,
+        "high": 49.0,
+        "low": 30.0,
+        "hours_available": 24,
+        "issued_at": "2026-12-11T06:45:55+00:00",
+        "retrieved_at": "2026-12-11T08:00:12.068359-07:00"
+      },
+      {
+        "location": "Superior",
+        "snapshot_date": "2026-12-11",
+        "target_date": "2026-12-16",
+        "lead_days": 5,
+        "high": 44.0,
+        "low": 28.0,
+        "hours_available": 24,
+        "issued_at": "2026-12-11T06:45:55+00:00",
+        "retrieved_at": "2026-12-11T08:00:12.068359-07:00"
+      },
+      {
+        "location": "Superior",
+        "snapshot_date": "2026-12-11",
+        "target_date": "2026-12-17",
         "lead_days": 6,
         "high": null,
         "low": null,
         "hours_available": 20,
-        "issued_at": "2026-12-09T14:40:52+00:00",
-        "retrieved_at": "2026-12-09T08:00:16.289883-07:00"
+        "issued_at": "2026-12-11T06:45:55+00:00",
+        "retrieved_at": "2026-12-11T08:00:12.068359-07:00"
       }
     ]
   }

@@ -166,18 +166,20 @@ footer {
     .chartbox { height: 270px; }
 }
 </style>
-<link rel="stylesheet" href="weather_ai.css?v=1">
+<link rel="stylesheet" href="weather_ai.css?v=2">
+<link rel="stylesheet" href="superior_navigation.css?v=1">
 </head>
 
 <body>
 <main>
 
-<nav>
+<nav data-superior-navigation>
     <a href="index.html?v=71">Superior Weather</a>
     <a href="kbjc.html?v=71">KBJC Airport</a>
     <a href="forecast.html?v=71">Forecast Accuracy</a>
     <a href="backyard.html?v=71">My Backyard</a>
     <a class="active" href="home_climate.html?v=71">Home Climate</a>
+    <a href="aviation.html?v=72">Aviation</a>
 </nav>
 
 <h1>Home Climate</h1>
@@ -189,7 +191,7 @@ footer {
 
 <details id="weatherAI" data-dashboard="climate">
 </details>
-<script src="weather_ai.js?v=1"></script>
+<script src="weather_ai.js?v=2"></script>
 <div class="controls" id="historyWindows">
     <button data-hours="1">1 Hour</button>
     <button data-hours="3" class="active">3 Hours</button>
@@ -3645,5 +3647,6 @@ setInterval(load, 300000);
 
 })();
 </script>
+<script src="superior_navigation.js?v=1"></script>
 </body>
 </html>

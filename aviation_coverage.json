@@ -1,0 +1,1290 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-12T07:10:03.166404-07:00",
+  "timezone": "America/Denver",
+  "visibility": "public_aggregate",
+  "methodology": {
+    "daily_eligibility_pct": 95,
+    "source_selection": "One source per airport-day; prefer greater heartbeat coverage, with live source preferred on ties.",
+    "event_definition": "Tracker-classified aircraft movements. Touch-and-go is one recorded event.",
+    "coverage_limitation": "Heartbeat coverage is not a guarantee of complete airport-specific ADS-B reception.",
+    "historical_scope_limitation": "Airport configuration and track radius changed during historical collection.",
+    "current_day": "Preliminary",
+    "hourly_dst_limitation": "Repeated local clock hours on the fall DST transition are combined.",
+    "data_attribution": [
+      "adsb.lol",
+      "adsb.fi",
+      "airplanes.live",
+      "Iowa Environmental Mesonet"
+    ]
+  },
+  "daily": [
+    {
+      "date": "2026-08-09",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 360,
+      "overlap_minutes": 0,
+      "combined_minutes": 360,
+      "coverage_pct": 25.0,
+      "status": "partial"
+    },
+    {
+      "date": "2026-08-10",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-11",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-12",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 866,
+      "overlap_minutes": 0,
+      "combined_minutes": 866,
+      "coverage_pct": 60.14,
+      "status": "partial"
+    },
+    {
+      "date": "2026-08-13",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1354,
+      "overlap_minutes": 0,
+      "combined_minutes": 1354,
+      "coverage_pct": 94.03,
+      "status": "partial"
+    },
+    {
+      "date": "2026-08-14",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-15",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-16",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-17",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-18",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-19",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-20",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-21",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-22",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-23",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-24",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-25",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-26",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-27",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-28",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-29",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-30",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-08-31",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-01",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-02",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-03",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-04",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-05",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-06",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-07",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-08",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1380,
+      "overlap_minutes": 0,
+      "combined_minutes": 1380,
+      "coverage_pct": 95.83,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-09",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-10",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-11",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-12",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-13",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-14",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-15",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-16",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-17",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-18",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-19",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-20",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-21",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-22",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-23",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-24",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-25",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-26",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-27",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-28",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-29",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-09-30",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-01",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-02",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-03",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-04",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-05",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-06",
+      "expected_minutes": 1440,
+      "live_minutes": 0,
+      "history_minutes": 1440,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-07",
+      "expected_minutes": 1440,
+      "live_minutes": 792,
+      "history_minutes": 1440,
+      "overlap_minutes": 792,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-08",
+      "expected_minutes": 1440,
+      "live_minutes": 1437,
+      "history_minutes": 1440,
+      "overlap_minutes": 1437,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-09",
+      "expected_minutes": 1440,
+      "live_minutes": 1435,
+      "history_minutes": 1440,
+      "overlap_minutes": 1435,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-10",
+      "expected_minutes": 1440,
+      "live_minutes": 1435,
+      "history_minutes": 1440,
+      "overlap_minutes": 1435,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-11",
+      "expected_minutes": 1440,
+      "live_minutes": 1438,
+      "history_minutes": 1081,
+      "overlap_minutes": 1079,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-12",
+      "expected_minutes": 1440,
+      "live_minutes": 1427,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1427,
+      "coverage_pct": 99.1,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-13",
+      "expected_minutes": 1440,
+      "live_minutes": 1429,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1429,
+      "coverage_pct": 99.24,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-14",
+      "expected_minutes": 1440,
+      "live_minutes": 1349,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1349,
+      "coverage_pct": 93.68,
+      "status": "partial"
+    },
+    {
+      "date": "2026-10-15",
+      "expected_minutes": 1440,
+      "live_minutes": 1434,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1434,
+      "coverage_pct": 99.58,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-16",
+      "expected_minutes": 1440,
+      "live_minutes": 1425,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1425,
+      "coverage_pct": 98.96,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-17",
+      "expected_minutes": 1440,
+      "live_minutes": 943,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 943,
+      "coverage_pct": 65.49,
+      "status": "partial"
+    },
+    {
+      "date": "2026-10-18",
+      "expected_minutes": 1440,
+      "live_minutes": 881,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 881,
+      "coverage_pct": 61.18,
+      "status": "partial"
+    },
+    {
+      "date": "2026-10-19",
+      "expected_minutes": 1440,
+      "live_minutes": 825,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 825,
+      "coverage_pct": 57.29,
+      "status": "partial"
+    },
+    {
+      "date": "2026-10-20",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-21",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-22",
+      "expected_minutes": 1440,
+      "live_minutes": 1423,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1423,
+      "coverage_pct": 98.82,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-23",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-24",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-25",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-26",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-27",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-28",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-29",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-30",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-10-31",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-01",
+      "expected_minutes": 1500,
+      "live_minutes": 1500,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1500,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-02",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-03",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-04",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-05",
+      "expected_minutes": 1440,
+      "live_minutes": 1439,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1439,
+      "coverage_pct": 99.93,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-06",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-07",
+      "expected_minutes": 1440,
+      "live_minutes": 1434,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1434,
+      "coverage_pct": 99.58,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-08",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-09",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-10",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-11",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-12",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-13",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-14",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-15",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-16",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-17",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-18",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-19",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-20",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-21",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-22",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-23",
+      "expected_minutes": 1440,
+      "live_minutes": 1438,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1438,
+      "coverage_pct": 99.86,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-24",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-25",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-26",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-27",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-28",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-29",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-11-30",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-12-01",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-12-02",
+      "expected_minutes": 1440,
+      "live_minutes": 1355,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1355,
+      "coverage_pct": 94.1,
+      "status": "partial"
+    },
+    {
+      "date": "2026-12-03",
+      "expected_minutes": 1440,
+      "live_minutes": 1403,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1403,
+      "coverage_pct": 97.43,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-12-04",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-12-05",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-12-06",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-12-07",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-12-08",
+      "expected_minutes": 1440,
+      "live_minutes": 1412,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1412,
+      "coverage_pct": 98.06,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-12-09",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-12-10",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-12-11",
+      "expected_minutes": 1440,
+      "live_minutes": 1440,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 1440,
+      "coverage_pct": 100.0,
+      "status": "eligible"
+    },
+    {
+      "date": "2026-12-12",
+      "expected_minutes": 1440,
+      "live_minutes": 429,
+      "history_minutes": 0,
+      "overlap_minutes": 0,
+      "combined_minutes": 429,
+      "coverage_pct": 29.79,
+      "status": "in_progress"
+    }
+  ],
+  "summary": {
+    "calendar_days": 126,
+    "eligible_days": 117,
+    "partial_days": 8,
+    "unknown_days": 0,
+    "unique_heartbeat_minutes": 176706
+  }
+}

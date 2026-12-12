@@ -1,0 +1,486 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-11T10:02:18.486544-07:00",
+  "timezone": "America/Denver",
+  "visibility": "public_aggregate",
+  "model_generated_at": "2026-12-11T09:56:50.076559-07:00",
+  "targets": {
+    "audible_minutes": {
+      "target": "audible_minutes",
+      "model": "M5",
+      "hourly_test_samples": 294,
+      "hourly_test_mae": 12.248073578017038,
+      "hourly_test_skill_pct": 30.763502423575627,
+      "original_interval_coverage_pct": 64.96598639455782,
+      "recalibrated_residual_interval": {
+        "lower": -17.91539658919353,
+        "upper": 21.50109215545464,
+        "samples": 294,
+        "nominal_coverage_pct": 80,
+        "status": "post_test_calibration_not_independently_validated"
+      },
+      "matched_daytime_evaluation": {
+        "minimum_hours": 13,
+        "days": 19,
+        "mae": 83.91790675094518,
+        "rmse": 103.48782687979086,
+        "bias": -21.176105439845628,
+        "records": [
+          {
+            "date": "2026-11-19",
+            "matched_hours": 14,
+            "actual_matched_minutes": 651.0,
+            "predicted_matched_minutes": 425.25466704673704,
+            "error": -225.74533295326296
+          },
+          {
+            "date": "2026-11-20",
+            "matched_hours": 15,
+            "actual_matched_minutes": 351.0,
+            "predicted_matched_minutes": 366.0815379774608,
+            "error": 15.081537977460812
+          },
+          {
+            "date": "2026-11-21",
+            "matched_hours": 15,
+            "actual_matched_minutes": 265.0,
+            "predicted_matched_minutes": 251.69474577001196,
+            "error": -13.305254229988037
+          },
+          {
+            "date": "2026-11-22",
+            "matched_hours": 15,
+            "actual_matched_minutes": 340.0,
+            "predicted_matched_minutes": 300.4576608007422,
+            "error": -39.54233919925781
+          },
+          {
+            "date": "2026-11-23",
+            "matched_hours": 14,
+            "actual_matched_minutes": 456.1379310344828,
+            "predicted_matched_minutes": 394.30735919745644,
+            "error": -61.830571837026355
+          },
+          {
+            "date": "2026-11-24",
+            "matched_hours": 15,
+            "actual_matched_minutes": 485.0,
+            "predicted_matched_minutes": 461.4029805879307,
+            "error": -23.5970194120693
+          },
+          {
+            "date": "2026-11-25",
+            "matched_hours": 13,
+            "actual_matched_minutes": 563.0,
+            "predicted_matched_minutes": 385.9135109369159,
+            "error": -177.08648906308412
+          },
+          {
+            "date": "2026-11-27",
+            "matched_hours": 15,
+            "actual_matched_minutes": 43.0,
+            "predicted_matched_minutes": 162.7350365078625,
+            "error": 119.7350365078625
+          },
+          {
+            "date": "2026-11-28",
+            "matched_hours": 15,
+            "actual_matched_minutes": 47.0,
+            "predicted_matched_minutes": 180.35469066873873,
+            "error": 133.35469066873873
+          },
+          {
+            "date": "2026-11-29",
+            "matched_hours": 15,
+            "actual_matched_minutes": 449.0,
+            "predicted_matched_minutes": 391.72919000134834,
+            "error": -57.27080999865166
+          },
+          {
+            "date": "2026-11-30",
+            "matched_hours": 15,
+            "actual_matched_minutes": 470.0,
+            "predicted_matched_minutes": 406.9269067071252,
+            "error": -63.07309329287477
+          },
+          {
+            "date": "2026-12-01",
+            "matched_hours": 15,
+            "actual_matched_minutes": 606.0,
+            "predicted_matched_minutes": 444.9353755754858,
+            "error": -161.0646244245142
+          },
+          {
+            "date": "2026-12-04",
+            "matched_hours": 15,
+            "actual_matched_minutes": 446.0,
+            "predicted_matched_minutes": 359.5335228387948,
+            "error": -86.4664771612052
+          },
+          {
+            "date": "2026-12-05",
+            "matched_hours": 15,
+            "actual_matched_minutes": 9.0,
+            "predicted_matched_minutes": 52.853639896231286,
+            "error": 43.853639896231286
+          },
+          {
+            "date": "2026-12-06",
+            "matched_hours": 15,
+            "actual_matched_minutes": 135.0,
+            "predicted_matched_minutes": 214.9037163273692,
+            "error": 79.90371632736921
+          },
+          {
+            "date": "2026-12-07",
+            "matched_hours": 15,
+            "actual_matched_minutes": 486.0,
+            "predicted_matched_minutes": 407.93331559037046,
+            "error": -78.06668440962954
+          },
+          {
+            "date": "2026-12-08",
+            "matched_hours": 13,
+            "actual_matched_minutes": 386.0,
+            "predicted_matched_minutes": 374.65558016905123,
+            "error": -11.344419830948766
+          },
+          {
+            "date": "2026-12-09",
+            "matched_hours": 15,
+            "actual_matched_minutes": 83.0,
+            "predicted_matched_minutes": 242.75227717081884,
+            "error": 159.75227717081884
+          },
+          {
+            "date": "2026-12-10",
+            "matched_hours": 15,
+            "actual_matched_minutes": 320.0,
+            "predicted_matched_minutes": 364.3662139069644,
+            "error": 44.36621390696439
+          }
+        ]
+      }
+    },
+    "above_10_minutes": {
+      "target": "above_10_minutes",
+      "model": "M5",
+      "hourly_test_samples": 294,
+      "hourly_test_mae": 11.741356630675325,
+      "hourly_test_skill_pct": 29.4127234062021,
+      "original_interval_coverage_pct": 65.98639455782313,
+      "recalibrated_residual_interval": {
+        "lower": -15.509587509348764,
+        "upper": 23.287214376878183,
+        "samples": 294,
+        "nominal_coverage_pct": 80,
+        "status": "post_test_calibration_not_independently_validated"
+      },
+      "matched_daytime_evaluation": {
+        "minimum_hours": 13,
+        "days": 19,
+        "mae": 85.38682093996576,
+        "rmse": 106.0483460450834,
+        "bias": -30.628313609734857,
+        "records": [
+          {
+            "date": "2026-11-19",
+            "matched_hours": 14,
+            "actual_matched_minutes": 609.0,
+            "predicted_matched_minutes": 362.97814070476903,
+            "error": -246.02185929523097
+          },
+          {
+            "date": "2026-11-20",
+            "matched_hours": 15,
+            "actual_matched_minutes": 310.0,
+            "predicted_matched_minutes": 310.4767635084792,
+            "error": 0.4767635084792232
+          },
+          {
+            "date": "2026-11-21",
+            "matched_hours": 15,
+            "actual_matched_minutes": 236.0,
+            "predicted_matched_minutes": 212.9519146957028,
+            "error": -23.04808530429719
+          },
+          {
+            "date": "2026-11-22",
+            "matched_hours": 15,
+            "actual_matched_minutes": 297.0,
+            "predicted_matched_minutes": 250.86316018847035,
+            "error": -46.136839811529654
+          },
+          {
+            "date": "2026-11-23",
+            "matched_hours": 14,
+            "actual_matched_minutes": 414.0,
+            "predicted_matched_minutes": 333.38977747566537,
+            "error": -80.61022252433463
+          },
+          {
+            "date": "2026-11-24",
+            "matched_hours": 15,
+            "actual_matched_minutes": 420.0,
+            "predicted_matched_minutes": 400.72460648560866,
+            "error": -19.27539351439134
+          },
+          {
+            "date": "2026-11-25",
+            "matched_hours": 13,
+            "actual_matched_minutes": 529.0,
+            "predicted_matched_minutes": 330.25911590345436,
+            "error": -198.74088409654564
+          },
+          {
+            "date": "2026-11-27",
+            "matched_hours": 15,
+            "actual_matched_minutes": 28.0,
+            "predicted_matched_minutes": 123.84646744881746,
+            "error": 95.84646744881746
+          },
+          {
+            "date": "2026-11-28",
+            "matched_hours": 15,
+            "actual_matched_minutes": 43.0,
+            "predicted_matched_minutes": 152.55571800762425,
+            "error": 109.55571800762425
+          },
+          {
+            "date": "2026-11-29",
+            "matched_hours": 15,
+            "actual_matched_minutes": 423.0,
+            "predicted_matched_minutes": 332.9733395302293,
+            "error": -90.02666046977072
+          },
+          {
+            "date": "2026-11-30",
+            "matched_hours": 15,
+            "actual_matched_minutes": 395.0,
+            "predicted_matched_minutes": 345.39184773478996,
+            "error": -49.60815226521004
+          },
+          {
+            "date": "2026-12-01",
+            "matched_hours": 15,
+            "actual_matched_minutes": 542.0,
+            "predicted_matched_minutes": 389.4819533232736,
+            "error": -152.51804667672639
+          },
+          {
+            "date": "2026-12-04",
+            "matched_hours": 15,
+            "actual_matched_minutes": 411.0,
+            "predicted_matched_minutes": 302.57721852925465,
+            "error": -108.42278147074535
+          },
+          {
+            "date": "2026-12-05",
+            "matched_hours": 15,
+            "actual_matched_minutes": 9.0,
+            "predicted_matched_minutes": 44.204475680718524,
+            "error": 35.204475680718524
+          },
+          {
+            "date": "2026-12-06",
+            "matched_hours": 15,
+            "actual_matched_minutes": 118.0,
+            "predicted_matched_minutes": 179.82973830647484,
+            "error": 61.82973830647484
+          },
+          {
+            "date": "2026-12-07",
+            "matched_hours": 15,
+            "actual_matched_minutes": 424.0,
+            "predicted_matched_minutes": 342.25194309572885,
+            "error": -81.74805690427115
+          },
+          {
+            "date": "2026-12-08",
+            "matched_hours": 13,
+            "actual_matched_minutes": 328.0,
+            "predicted_matched_minutes": 322.0132041108972,
+            "error": -5.98679588910278
+          },
+          {
+            "date": "2026-12-09",
+            "matched_hours": 15,
+            "actual_matched_minutes": 60.0,
+            "predicted_matched_minutes": 199.97968974223573,
+            "error": 139.97968974223573
+          },
+          {
+            "date": "2026-12-10",
+            "matched_hours": 15,
+            "actual_matched_minutes": 230.0,
+            "predicted_matched_minutes": 307.31296694284356,
+            "error": 77.31296694284356
+          }
+        ]
+      }
+    },
+    "above_20_minutes": {
+      "target": "above_20_minutes",
+      "model": "M4",
+      "hourly_test_samples": 294,
+      "hourly_test_mae": 10.634793237842526,
+      "hourly_test_skill_pct": 9.05844290372767,
+      "original_interval_coverage_pct": 43.197278911564624,
+      "recalibrated_residual_interval": {
+        "lower": -12.749589074270705,
+        "upper": 19.791749343005534,
+        "samples": 294,
+        "nominal_coverage_pct": 80,
+        "status": "post_test_calibration_not_independently_validated"
+      },
+      "matched_daytime_evaluation": {
+        "minimum_hours": 13,
+        "days": 19,
+        "mae": 77.1976154106176,
+        "rmse": 94.91857762336761,
+        "bias": -1.9586978503104913,
+        "records": [
+          {
+            "date": "2026-11-19",
+            "matched_hours": 14,
+            "actual_matched_minutes": 404.0,
+            "predicted_matched_minutes": 217.70947771885753,
+            "error": -186.29052228114247
+          },
+          {
+            "date": "2026-11-20",
+            "matched_hours": 15,
+            "actual_matched_minutes": 187.0,
+            "predicted_matched_minutes": 199.25455637113922,
+            "error": 12.254556371139216
+          },
+          {
+            "date": "2026-11-21",
+            "matched_hours": 15,
+            "actual_matched_minutes": 149.0,
+            "predicted_matched_minutes": 157.82887354087643,
+            "error": 8.82887354087643
+          },
+          {
+            "date": "2026-11-22",
+            "matched_hours": 15,
+            "actual_matched_minutes": 189.0,
+            "predicted_matched_minutes": 182.0363859554075,
+            "error": -6.963614044592504
+          },
+          {
+            "date": "2026-11-23",
+            "matched_hours": 14,
+            "actual_matched_minutes": 301.62068965517244,
+            "predicted_matched_minutes": 215.49125344828195,
+            "error": -86.12943620689049
+          },
+          {
+            "date": "2026-11-24",
+            "matched_hours": 15,
+            "actual_matched_minutes": 246.0,
+            "predicted_matched_minutes": 255.49882179334585,
+            "error": 9.498821793345854
+          },
+          {
+            "date": "2026-11-25",
+            "matched_hours": 13,
+            "actual_matched_minutes": 366.0,
+            "predicted_matched_minutes": 215.07958239374963,
+            "error": -150.92041760625037
+          },
+          {
+            "date": "2026-11-27",
+            "matched_hours": 15,
+            "actual_matched_minutes": 8.0,
+            "predicted_matched_minutes": 138.59838345494055,
+            "error": 130.59838345494055
+          },
+          {
+            "date": "2026-11-28",
+            "matched_hours": 15,
+            "actual_matched_minutes": 11.0,
+            "predicted_matched_minutes": 111.38468581395567,
+            "error": 100.38468581395567
+          },
+          {
+            "date": "2026-11-29",
+            "matched_hours": 15,
+            "actual_matched_minutes": 323.0,
+            "predicted_matched_minutes": 210.6097898659034,
+            "error": -112.3902101340966
+          },
+          {
+            "date": "2026-11-30",
+            "matched_hours": 15,
+            "actual_matched_minutes": 251.0,
+            "predicted_matched_minutes": 223.99039179407745,
+            "error": -27.009608205922547
+          },
+          {
+            "date": "2026-12-01",
+            "matched_hours": 15,
+            "actual_matched_minutes": 303.0,
+            "predicted_matched_minutes": 242.22908324325445,
+            "error": -60.77091675674555
+          },
+          {
+            "date": "2026-12-04",
+            "matched_hours": 15,
+            "actual_matched_minutes": 281.0,
+            "predicted_matched_minutes": 191.86118030192037,
+            "error": -89.13881969807963
+          },
+          {
+            "date": "2026-12-05",
+            "matched_hours": 15,
+            "actual_matched_minutes": 0.0,
+            "predicted_matched_minutes": 86.09497903119829,
+            "error": 86.09497903119829
+          },
+          {
+            "date": "2026-12-06",
+            "matched_hours": 15,
+            "actual_matched_minutes": 64.0,
+            "predicted_matched_minutes": 146.86224650196957,
+            "error": 82.86224650196957
+          },
+          {
+            "date": "2026-12-07",
+            "matched_hours": 15,
+            "actual_matched_minutes": 254.0,
+            "predicted_matched_minutes": 221.62856895490324,
+            "error": -32.371431045096756
+          },
+          {
+            "date": "2026-12-08",
+            "matched_hours": 13,
+            "actual_matched_minutes": 201.0,
+            "predicted_matched_minutes": 214.05913953520627,
+            "error": 13.05913953520627
+          },
+          {
+            "date": "2026-12-09",
+            "matched_hours": 15,
+            "actual_matched_minutes": 15.0,
+            "predicted_matched_minutes": 178.1038398539363,
+            "error": 163.1038398539363
+          },
+          {
+            "date": "2026-12-10",
+            "matched_hours": 15,
+            "actual_matched_minutes": 101.0,
+            "predicted_matched_minutes": 209.08419092634944,
+            "error": 108.08419092634944
+          }
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Residual bounds recalibrated using previously held-out test observations.",
+    "Recalibrated intervals require prospective independent verification.",
+    "Daily comparisons include identical matched daytime hours only, not complete daily totals.",
+    "Historical evaluation uses observed METAR conditions rather than archived forecasts."
+  ]
+}

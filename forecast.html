@@ -159,7 +159,122 @@ footer {
     .panel { padding: 14px; }
     h1 { font-size: 22px; }
 }
+
+/* VERIFIED FORECAST EXPLORER */
+
+.vf-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.vf-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1 1 140px;
+}
+
+.vf-filter label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.vf-filter select {
+    width: 100%;
+}
+
+.vf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.vf-actions button {
+    font-size: 12px;
+    min-height: 36px;
+}
+
+.vf-group {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 9px;
+    overflow: hidden;
+}
+
+.vf-group summary {
+    cursor: pointer;
+    padding: 14px;
+    background: var(--bg);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.vf-group[open] summary {
+    border-bottom: 1px solid var(--border);
+}
+
+.vf-summary-date {
+    display: inline-block;
+    margin-right: 12px;
+}
+
+.vf-summary-stats {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 7px 14px;
+    font-size: 12px;
+    font-weight: normal;
+    color: var(--muted);
+}
+
+.vf-table {
+    overflow-x: auto;
+    padding: 0 10px 10px;
+}
+
+.vf-table table {
+    font-size: 13px;
+}
+
+.vf-table th,
+.vf-table td {
+    padding: 10px 12px;
+}
+
+.vf-count {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 10px 0;
+}
+
+@media(max-width: 600px) {
+
+    .vf-filter {
+        flex: 1 1 42%;
+    }
+
+    .vf-summary-stats {
+        display: flex;
+        margin-top: 8px;
+        margin-left: 15px;
+    }
+
+    .vf-table th,
+    .vf-table td {
+        padding: 9px 8px;
+    }
+}
+
 </style>
+<link rel="stylesheet" href="weather_ai.css?v=2">
+<link rel="stylesheet" href="provider_intelligence.css?v=2">
+<link rel="stylesheet" href="superior_navigation.css?v=1">
+<link rel="stylesheet" href="provider_weather.css?v=1">
 </head>
 
 <body>
@@ -170,16 +285,29 @@ footer {
     National Weather Service forecasts vs. Superior backyard observations
 </p>
 
-<nav>
+<nav data-superior-navigation>
     <a href="index.html?v=71">Superior Weather</a>
     <a href="kbjc.html?v=71">KBJC Airport</a>
     <a href="forecast.html?v=71"><strong>Forecast Accuracy</strong></a>
     <a href="backyard.html?v=71">My Backyard</a>
     <a href="home_climate.html?v=71">Home Climate</a>
     <button onclick="loadData()">Refresh</button>
+    <a href="aviation.html?v=72">Aviation</a>
 </nav>
 
 <p id="status" class="muted">Loading forecast data...</p>
+
+<details id="weatherAI" data-dashboard="forecast">
+</details>
+<script src="weather_ai.js?v=2"></script>
+
+<section id="providerIntelligence">
+    Loading multi-provider forecast intelligence...
+</section>
+
+<script src="provider_intelligence.js?v=wu1"></script>
+
+
 
 <div class="cards" id="cards"></div>
 
@@ -226,7 +354,83 @@ footer {
 </section>
 
 <section class="panel">
-    <h2>Most Recent Verified Forecasts</h2>
+    <h2>Verified Forecast Explorer</h2>
+
+    <p class="muted">
+        Explore completed NWS temperature forecasts by
+        location, target date and forecast lead time.
+    </p>
+
+    <div class="vf-controls">
+
+        <div class="vf-filter">
+            <label for="vfLocation">Location</label>
+            <select id="vfLocation" onchange="vfFilterChanged()">
+                <option value="Superior">Superior</option>
+                <option value="Boulder">Boulder</option>
+                <option value="all">Both locations</option>
+            </select>
+        </div>
+
+        <div class="vf-filter">
+            <label for="vfDays">History</label>
+            <select id="vfDays" onchange="vfFilterChanged()">
+                <option value="1">Latest day</option>
+                <option value="3" selected>Last 3 days</option>
+                <option value="7">Last 7 days</option>
+                <option value="14">Last 14 days</option>
+                <option value="30">Last 30 days</option>
+                <option value="all">All history</option>
+            </select>
+        </div>
+
+        <div class="vf-filter">
+            <label for="vfLead">Forecast Lead</label>
+            <select id="vfLead" onchange="vfFilterChanged()">
+                <option value="all">All lead times</option>
+                <option value="0">D+0</option>
+                <option value="1">D+1</option>
+                <option value="2">D+2</option>
+                <option value="3">D+3</option>
+                <option value="4">D+4</option>
+                <option value="5">D+5</option>
+                <option value="6">D+6</option>
+                <option value="7">D+7</option>
+            </select>
+        </div>
+
+        <div class="vf-filter">
+            <label for="vfSort">Sort Within Day</label>
+            <select id="vfSort" onchange="vfFilterChanged()">
+                <option value="lead">Forecast lead</option>
+                <option value="high">Largest high error</option>
+                <option value="low">Largest low error</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="vf-actions">
+
+        <button type="button" onclick="vfSetExpanded(true)">
+            Expand All
+        </button>
+
+        <button type="button" onclick="vfSetExpanded(false)">
+            Collapse All
+        </button>
+
+        <button type="button" onclick="vfExportCSV()">
+            Export CSV
+        </button>
+
+        <button type="button" onclick="vfReset()">
+            Reset Filters
+        </button>
+
+    </div>
+
+    <div id="vfCount" class="vf-count"></div>
     <div id="verified"></div>
 </section>
 
@@ -328,6 +532,44 @@ footer {
     Boulder comparisons include geographical differences
     between Boulder and the observation station.
 </footer>
+
+
+<div id="wuAttribution"
+     style="display:none;font-size:12px;color:#64748b;
+            padding:10px 0">
+    Data provided by Weather Underground.
+    Forecast accuracy statistics are independently
+    calculated by Superior Intelligence.
+</div>
+
+<script>
+(async function(){
+    try {
+        const r = await fetch(
+            "provider_verification.json?t="+Date.now(),
+            {cache:"no-store"}
+        );
+        if(!r.ok)return;
+        const d = await r.json();
+        if(d.providers.includes("weather_underground")){
+            document.getElementById(
+                "wuAttribution"
+            ).style.display="block";
+        }
+    } catch(e) {}
+})();
+</script>
+
+
+<details id="providerWeatherIntelligence">
+    <summary>Wind &amp; Precipitation Intelligence</summary>
+</details>
+<script src="provider_weather.js?v=1"></script>
+<details id="wuPeriodVerification">
+    <summary>Weather Underground — Experimental Accuracy</summary>
+</details>
+<script src="wu_period_verification.js?v=1"></script>
+
 
 </main>
 
@@ -999,35 +1241,384 @@ function renderChart(records) {
     element.innerHTML = svg + "</svg>";
 }
 
+
+let vfInitialized = false;
+
+const VF_STORAGE = "superior-wx-verified-filters-v1";
+
+function vfSettings() {
+
+    return {
+        location: document.getElementById("vfLocation").value,
+        days: document.getElementById("vfDays").value,
+        lead: document.getElementById("vfLead").value,
+        sort: document.getElementById("vfSort").value
+    };
+}
+
+function vfRestoreSettings() {
+
+    if (vfInitialized) return;
+
+    vfInitialized = true;
+
+    try {
+
+        const saved = JSON.parse(
+            localStorage.getItem(VF_STORAGE) || "{}"
+        );
+
+        for (const [key, id] of [
+
+            ["location", "vfLocation"],
+            ["days", "vfDays"],
+            ["lead", "vfLead"],
+            ["sort", "vfSort"]
+
+        ]) {
+
+            const select = document.getElementById(id);
+
+            if ([...select.options].some(
+                o => o.value === saved[key]
+            )) {
+
+                select.value = saved[key];
+
+            }
+        }
+
+    } catch (error) {
+
+        console.warn("Forecast filter preferences unavailable.");
+
+    }
+}
+
+function vfFilterChanged() {
+
+    try {
+
+        localStorage.setItem(
+            VF_STORAGE,
+            JSON.stringify(vfSettings())
+        );
+
+    } catch (error) {}
+
+    renderVerified();
+}
+
+function vfReset() {
+
+    document.getElementById("vfLocation").value = "Superior";
+    document.getElementById("vfDays").value = "3";
+    document.getElementById("vfLead").value = "all";
+    document.getElementById("vfSort").value = "lead";
+
+    vfFilterChanged();
+}
+
+function vfFilteredRecords() {
+
+    if (!DATA || !Array.isArray(DATA.verified)) return [];
+
+    const settings = vfSettings();
+
+    let records = DATA.verified.filter(r =>
+        settings.location === "all" ||
+        r.location === settings.location
+    );
+
+    const dates = [...new Set(
+        records.map(r => r.target_date)
+    )].sort().reverse();
+
+    if (settings.days !== "all" && dates.length) {
+
+        const latest = new Date(dates[0] + "T00:00:00Z");
+
+        latest.setUTCDate(
+            latest.getUTCDate() - Number(settings.days) + 1
+        );
+
+        const cutoff = latest.toISOString().slice(0, 10);
+
+        records = records.filter(r =>
+            r.target_date >= cutoff
+        );
+    }
+
+    if (settings.lead !== "all") {
+
+        records = records.filter(r =>
+            Number(r.lead_days) === Number(settings.lead)
+        );
+    }
+
+    function magnitude(value) {
+
+        return value == null || !Number.isFinite(Number(value))
+            ? -1
+            : Math.abs(Number(value));
+    }
+
+    records.sort((a, b) => {
+
+        const dateOrder =
+            b.target_date.localeCompare(a.target_date);
+
+        if (dateOrder) return dateOrder;
+
+        const locationOrder =
+            a.location.localeCompare(b.location);
+
+        if (locationOrder) return locationOrder;
+
+        if (settings.sort === "high") {
+
+            return magnitude(b.high_error) -
+                   magnitude(a.high_error) ||
+                   b.lead_days - a.lead_days;
+        }
+
+        if (settings.sort === "low") {
+
+            return magnitude(b.low_error) -
+                   magnitude(a.low_error) ||
+                   b.lead_days - a.lead_days;
+        }
+
+        return b.lead_days - a.lead_days;
+    });
+
+    return records;
+}
+
+function vfMAE(records, field) {
+
+    const values = records
+        .map(r => r[field])
+        .filter(v => v != null && Number.isFinite(Number(v)))
+        .map(v => Math.abs(Number(v)));
+
+    if (!values.length) return "—";
+
+    return (
+        values.reduce((a, b) => a + b, 0) / values.length
+    ).toFixed(1) + "°";
+}
+
+function vfActual(records, field) {
+
+    const values = [...new Set(
+        records.map(r => r[field]).filter(v => v != null)
+    )];
+
+    if (values.length === 0) return "—";
+    if (values.length > 1) return "Mixed";
+
+    return temp(values[0]);
+}
+
+function vfSetExpanded(expanded) {
+
+    document.querySelectorAll("#verified .vf-group")
+        .forEach(group => {
+
+            group.open = expanded;
+
+        });
+}
+
+function vfExportCSV() {
+
+    const records = vfFilteredRecords();
+
+    if (!records.length) return;
+
+    const fields = [
+
+        "target_date",
+        "location",
+        "snapshot_date",
+        "lead_days",
+        "forecast_high",
+        "actual_high",
+        "high_error",
+        "forecast_low",
+        "actual_low",
+        "low_error"
+
+    ];
+
+    function csvCell(value) {
+
+        return '"' +
+            String(value ?? "").replace(/"/g, '""') +
+            '"';
+    }
+
+    const csv = [
+
+        fields.join(","),
+
+        ...records.map(r =>
+            fields.map(f => csvCell(r[f])).join(",")
+        )
+
+    ].join("\r\n");
+
+    const blob = new Blob(
+        [csv],
+        {type: "text/csv;charset=utf-8;"}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "verified_forecasts.csv";
+
+    document.body.appendChild(link);
+
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function renderVerified() {
-    const records = DATA.verified.slice().reverse().slice(0, 50);
+
+    vfRestoreSettings();
+
+    const records = vfFilteredRecords();
+
+    const container = document.getElementById("verified");
+
+    const count = document.getElementById("vfCount");
+
+    const groups = new Map();
+
+    for (const record of records) {
+
+        const key = record.target_date + "|" + record.location;
+
+        if (!groups.has(key)) groups.set(key, []);
+
+        groups.get(key).push(record);
+    }
+
+    const dates = new Set(
+        records.map(r => r.target_date)
+    );
+
+    count.textContent =
+        records.length + " matching records · " +
+        dates.size + " target dates · " +
+        DATA.verified.length + " total archived records";
 
     if (!records.length) {
-        document.getElementById("verified").innerHTML =
-            '<p class="muted">No completed forecast comparisons yet.</p>';
+
+        container.innerHTML =
+            '<p class="muted">No verified forecasts match these filters.</p>';
+
         return;
     }
 
-    const rows = records.map(r => [
-        r.target_date,
-        r.location,
-        r.snapshot_date,
-        "D+" + r.lead_days,
-        temp(r.forecast_high),
-        temp(r.actual_high),
-        errorCell(r.high_error),
-        temp(r.forecast_low),
-        temp(r.actual_low),
-        errorCell(r.low_error)
-    ]);
+    let output = "";
+    let index = 0;
 
-    document.getElementById("verified").innerHTML = table(
-        ["Target Date", "Location", "Forecast Date", "Lead",
-         "Predicted High", "Actual High", "High Error",
-         "Predicted Low", "Actual Low", "Low Error"],
-        rows
-    );
+    for (const [key, rows] of groups) {
+
+        const first = rows[0];
+
+        const highMAE = vfMAE(rows, "high_error");
+        const lowMAE = vfMAE(rows, "low_error");
+
+        const actualHigh = vfActual(rows, "actual_high");
+        const actualLow = vfActual(rows, "actual_low");
+
+        const day = new Date(
+            first.target_date + "T12:00:00Z"
+        ).toLocaleDateString("en-US", {
+
+            weekday: "short",
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+            timeZone: "UTC"
+
+        });
+
+        const tableRows = rows.map(r => [
+
+            "D+" + r.lead_days,
+            r.snapshot_date,
+            temp(r.forecast_high),
+            errorCell(r.high_error),
+            temp(r.forecast_low),
+            errorCell(r.low_error)
+
+        ]);
+
+        output += `
+
+            <details class="vf-group"
+                ${index === 0 ? "open" : ""}>
+
+                <summary>
+
+                    <span class="vf-summary-date">
+                        ${day} — ${first.location}
+                    </span>
+
+                    <span class="vf-summary-stats">
+
+                        <span>Actual H/L:
+                            <strong>${actualHigh} / ${actualLow}</strong>
+                        </span>
+
+                        <span>High MAE:
+                            <strong>${highMAE}</strong>
+                        </span>
+
+                        <span>Low MAE:
+                            <strong>${lowMAE}</strong>
+                        </span>
+
+                        <span>${rows.length} forecasts</span>
+
+                    </span>
+
+                </summary>
+
+                <div class="vf-table">
+
+                    ${table(
+                        [
+                            "Lead",
+                            "Forecast Date",
+                            "Predicted High",
+                            "High Error",
+                            "Predicted Low",
+                            "Low Error"
+                        ],
+                        tableRows
+                    )}
+
+                </div>
+
+            </details>
+        `;
+
+        index++;
+    }
+
+    container.innerHTML = output;
 }
+
 
 function renderObservations() {
     const rows = DATA.observations.slice().reverse().slice(0, 30)
@@ -1049,5 +1640,6 @@ function renderObservations() {
 loadData();
 
 </script>
+<script src="superior_navigation.js?v=1"></script>
 </body>
 </html>

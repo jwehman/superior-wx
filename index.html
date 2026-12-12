@@ -41,13 +41,17 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:26px}}
 </style>
+<link rel="stylesheet" href="weather_ai.css?v=2">
+<link rel="stylesheet" href="superior_navigation.css?v=1">
 </head>
 <body>
 <div class="wrap">
   <header>
     <div><h1 id="name">Weather station</h1><div class="sub" id="stamp">Loading…</div></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="kbjc.html?v=71" style="align-self:center;color:var(--blue)">KBJC airport</a><a href="forecast.html?v=71" style="align-self:center;color:var(--blue)">Forecast Accuracy</a><a href="backyard.html?v=71" style="align-self:center;color:var(--blue)">My Backyard</a><a href="home_climate.html?v=71" style="align-self:center;color:var(--blue)">Home Climate</a><button id="refresh" type="button">Refresh</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="refresh" type="button">Refresh</button></div>
   </header>
+<nav data-superior-navigation class="superior-nav"></nav>
+
   <div id="err"></div>
   <div class="top">
     <div class="card">
@@ -56,7 +60,11 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
     </div>
     <div class="card dial"><svg viewBox="-110 -110 220 220" id="dial" aria-label="Wind direction"></svg></div>
   </div>
-  <div class="bar">
+  <details id="weatherAI" data-dashboard="superior">
+</details>
+<script src="weather_ai.js?v=2"></script>
+
+<div class="bar">
     <h2>History</h2>
     <button type="button" data-h="24">24 h</button>
     <button type="button" data-h="72">3 d</button>
@@ -272,5 +280,6 @@ load();
 setInterval(load,5*60*1000);
 }
 </script>
+<script src="superior_navigation.js?v=1"></script>
 </body>
 </html>

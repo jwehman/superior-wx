@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Aviation Intelligence | Superior</title>
+
+<style>
+
+:root {
+    --blue:#2563eb;
+    --text:#172b44;
+    --muted:#64748b;
+    --border:#dbe3ed;
+    --background:#f4f7fb;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    background:var(--background);
+    color:var(--text);
+    font-family:system-ui,-apple-system,
+        BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+main {
+    max-width:1400px;
+    margin:auto;
+    padding:20px;
+}
+
+h1 {
+    font-size:28px;
+    margin:8px 0;
+}
+
+h2 {
+    font-size:20px;
+    margin:0 0 16px;
+}
+
+nav {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:16px 0;
+    padding:12px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:10px;
+}
+
+nav a {
+    text-decoration:none;
+    color:var(--blue);
+    font-size:14px;
+    padding:5px 8px;
+}
+
+nav a.active {
+    font-weight:700;
+    background:#eaf1ff;
+    border-radius:5px;
+}
+
+.subtitle {
+    color:var(--muted);
+    font-size:14px;
+}
+
+.panel {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    margin:18px 0;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(255px,1fr));
+    gap:14px;
+}
+
+.card {
+    display:flex;
+    flex-direction:column;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:17px;
+    background:#fafcff;
+}
+
+.card h3 {
+    font-size:16px;
+    margin:0 0 8px;
+}
+
+.card p {
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.6;
+    flex-grow:1;
+}
+
+.card a {
+    display:inline-block;
+    align-self:flex-start;
+    text-decoration:none;
+    background:var(--blue);
+    color:white;
+    border-radius:6px;
+    padding:8px 13px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.card a.disabled {
+    pointer-events:none;
+    background:#94a3b8;
+}
+
+.notice {
+    padding:13px;
+    border:1px solid #bfdbfe;
+    background:#eff6ff;
+    border-radius:8px;
+    font-size:13px;
+    line-height:1.7;
+    margin:12px 0;
+}
+
+.settings {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px;
+}
+
+input {
+    border:1px solid #cbd5e1;
+    border-radius:6px;
+    padding:9px;
+    min-width:260px;
+    max-width:100%;
+    font-size:14px;
+}
+
+button {
+    padding:9px 14px;
+    border:0;
+    background:var(--blue);
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+footer {
+    font-size:12px;
+    color:var(--muted);
+    margin:24px 0;
+}
+
+@media(max-width:600px) {
+    main {padding:10px;}
+    .panel {padding:13px;}
+    h1 {font-size:23px;}
+}
+
+</style>
+<link rel="stylesheet" href="aviation_dashboard.css?v=1">
+<link rel="stylesheet" href="aviation_ai.css?v=1">
+<link rel="stylesheet" href="superior_navigation.css?v=1">
+<link rel="stylesheet" href="aviation_live_map.css?v=2">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="aviation_density.css?v=3">
+</head>
+
+<body>
+
+<main>
+
+<h1>Aviation Intelligence</h1>
+
+<div class="subtitle">
+Superior, Colorado · Rocky Mountain Metropolitan Airport
+· Regional aviation and residential noise analysis
+</div>
+
+<nav data-superior-navigation>
+<a href="index.html?v=72">Superior Weather</a>
+<a href="kbjc.html?v=72">KBJC Airport</a>
+<a href="backyard.html?v=72">My Backyard</a>
+<a href="forecast.html?v=72">Forecast Accuracy</a>
+<a href="home_climate.html?v=72">Home Climate</a>
+<a class="active" href="aviation.html?v=72">Aviation</a>
+<a href="aviation_noise.html?v=74">Aircraft Noise</a>
+<a href="aviation_weather.html?v=75">Aviation Weather</a>
+<a href="aviation_policy.html?v=76">Airport Policy</a>
+<a href="aviation_forecast.html?v=77">Aircraft Forecast</a>
+</nav>
+<details class="aviation-ai" id="aviationAI" data-dashboard="aviation">
+<summary>Aviation AI Analyst</summary>
+</details>
+
+
+<details id="aviationLiveMap">
+    <summary>Live Aircraft Tracking</summary>
+</details>
+<script src="aviation_live_map.js?v=2"></script>
+<details id="aviationHistoricalMap">
+    <summary>Historical Aircraft Traffic Maps</summary>
+</details>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="aviation_heatmap.js?v=1"></script>
+<script src="aviation_density.js?v=4"></script>
+
+<section id="adDashboard">Loading Aviation Intelligence...</section>
+
+<section class="panel">
+
+<h2>Aircraft Intelligence</h2>
+
+<div class="notice">
+The original aviation analysis application runs independently
+on the local Linux server. Its detailed reports remain private
+and are not copied to GitHub Pages.
+</div>
+
+<div class="settings">
+
+<label for="server">Local aircraft server:</label>
+
+<input id="server"
+       placeholder="http://ceph-node:8642"
+       autocomplete="off">
+
+<button id="save">Save server</button>
+
+<button id="clear">Clear</button>
+
+</div>
+
+<p id="serverStatus" class="subtitle"></p>
+
+</section>
+
+<section class="panel">
+
+<h2>Airport Operations</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Airport Traffic Report</h3>
+<p>Departures, landings, touch-and-goes, runway utilization,
+aircraft classes and daily traffic trends.</p>
+<a data-route="/">Open report</a>
+</div>
+
+<div class="card">
+<h3>Regional Airport Comparison</h3>
+<p>Compare KBJC, KAPA, KBDU, KEIK and KLMO.
+Analyze historical changes in airport activity.</p>
+<a data-route="/airports?days=90">Open comparison</a>
+</div>
+
+<div class="card">
+<h3>Traffic Circuits</h3>
+<p>Residential overflight statistics and flight-training
+circuit activity near Superior.</p>
+<a data-route="/circuits?days=30">Open analysis</a>
+</div>
+
+<div class="card">
+<h3>Jets Overhead</h3>
+<p>Jet traffic, altitude distributions and historical
+overflight patterns.</p>
+<a data-route="/overhead?days=30">Open analysis</a>
+</div>
+
+</div>
+</section>
+
+<section class="panel">
+
+<h2>Flight Maps and Historical Reports</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Interactive Flight Tracks</h3>
+<p>Explore historical aircraft tracks using the
+existing interactive mapping application.</p>
+<a data-route="/tracks">Open track map</a>
+</div>
+
+<div class="card">
+<h3>Daily Flight Map</h3>
+<p>Yesterday's archived aircraft activity map.</p>
+<a data-route="/tracks.jpg">Open daily map</a>
+</div>
+
+<div class="card">
+<h3>Evening Circuits</h3>
+<p>Evening flight-training activity and historical
+circuit summaries.</p>
+<a data-route="/evening.jpg">Open evening report</a>
+</div>
+
+<div class="card">
+<h3>Aircraft Owner Comparison</h3>
+<p>Compare historical airport activity by aircraft
+operator or registered owner.</p>
+<a data-route="/compare?days=30">Open comparison</a>
+</div>
+
+</div>
+</section>
+
+<section class="panel">
+
+<h2>Aircraft Noise Intelligence</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Noise Exposure</h3>
+<p>Estimated residential aircraft noise, audible minutes,
+pattern congestion and measured town acoustic data.</p>
+<a data-route="/">Open noise report</a>
+</div>
+
+<div class="card">
+<h3>Residential Irritation</h3>
+<p>Private historical noise exposure scores and
+subjective residential assessments.</p>
+<a data-route="/irritation?days=60">Open analysis</a>
+</div>
+
+</div>
+
+<div class="notice">
+Estimated aircraft noise is not equivalent to a calibrated
+sound-level measurement. Future integrated analysis will
+distinguish modeled exposure from measured acoustic data.
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>Integrated Aviation and Weather Analytics</h2>
+
+<p class="subtitle">
+Development planned for this section:
+</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>Wind and Runway Utilization</h3>
+<p>Correlate airport operations with observed wind speed
+and direction.</p>
+</div>
+
+<div class="card">
+<h3>Weather and Flight Training</h3>
+<p>Evaluate the relationship between flight categories,
+temperature, visibility, wind and aircraft activity.</p>
+</div>
+
+<div class="card">
+<h3>Historical Traffic Trends</h3>
+<p>Coverage-qualified daily and monthly comparisons
+across regional airports.</p>
+</div>
+
+<div class="card">
+<h3>Atmospheric Noise Analysis</h3>
+<p>Explore the relationship between atmospheric conditions,
+aircraft activity and residential noise exposure.</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+Superior Intelligence · Aviation, Weather and Home Climate
+</footer>
+
+</main>
+
+<script>
+
+"use strict";
+
+const storageKey="superior-aviation-server-v1";
+const input=document.getElementById("server");
+const status=document.getElementById("serverStatus");
+
+function loadServer(){
+
+    try {
+        return localStorage.getItem(storageKey)||"";
+    } catch (_) {
+        return "";
+    }
+}
+
+function normalize(value){
+
+    value=value.trim().replace(/\/+$/,"");
+
+    if(!value) return "";
+
+    const url=new URL(value);
+
+    if(!["http:","https:"].includes(url.protocol))
+        throw new Error("Use an HTTP or HTTPS address.");
+
+    if(url.username||url.password)
+        throw new Error("Do not include credentials.");
+
+    if(url.pathname!=="/"||url.search||url.hash)
+        throw new Error("Enter only the server address and port.");
+
+    return url.origin;
+}
+
+function updateLinks(){
+
+    const base=loadServer();
+
+    document.querySelectorAll("[data-route]").forEach(a=>{
+
+        if(base){
+
+            a.href=base+a.dataset.route;
+            a.target="_blank";
+            a.rel="noopener noreferrer";
+            a.classList.remove("disabled");
+
+        } else {
+
+            a.removeAttribute("href");
+            a.classList.add("disabled");
+        }
+
+    });
+
+    status.textContent=base
+        ? "Local server configured. Reports open in a new tab."
+        : "Configure your local server to enable private reports.";
+}
+
+input.value=loadServer();
+
+document.getElementById("save").onclick=()=>{
+
+    try {
+
+        const value=normalize(input.value);
+
+        localStorage.setItem(storageKey,value);
+
+        input.value=value;
+
+        updateLinks();
+
+    } catch(e) {
+
+        status.textContent=e.message;
+    }
+};
+
+document.getElementById("clear").onclick=()=>{
+
+    localStorage.removeItem(storageKey);
+
+    input.value="";
+
+    updateLinks();
+};
+
+updateLinks();
+
+</script>
+
+<script src="aviation_dashboard.js?v=1"></script>
+<script src="aviation_ai.js?v=1"></script>
+<script src="superior_navigation.js?v=1"></script>
+</body>
+</html>

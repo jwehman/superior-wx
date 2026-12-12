@@ -396,3 +396,89 @@
     pointer-events: none;
 }
 
+
+
+/* WIND FORECAST ENHANCEMENTS */
+
+.wx-wind-icon {
+    display: block;
+    width: 42px;
+    height: 42px;
+    margin: 10px auto 7px;
+}
+
+.wx-day .wx-wind-icon {
+    width: 36px;
+    height: 36px;
+    margin: 0;
+}
+
+.wx-hero-wind {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 15px 22px;
+    margin: 18px auto;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 14px;
+    background: rgba(0,0,0,.12);
+    text-align: left;
+}
+
+.wx-hero-wind .wx-wind-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.wx-hero-wind-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--wx-muted);
+}
+
+.wx-hero-wind-speed {
+    font-size: 24px;
+    font-weight: 550;
+    margin: 4px 0;
+}
+
+.wx-hour-wind {
+    font-size: 11px;
+    color: var(--wx-muted);
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+.wx-hour .wx-gust {
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.wx-day-gust {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 3px;
+}
+
+@media(max-width:650px) {
+
+    .wx-day .wx-wind-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .wx-day-gust {
+        font-size: 10px;
+    }
+
+    .wx-hero-wind {
+        padding: 12px;
+    }
+}
