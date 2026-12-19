@@ -41,35 +41,44 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:26px}}
 </style>
-<link rel="stylesheet" href="backyard_forecast.css?v=3">
-<link rel="stylesheet" href="weather_ai.css?v=1">
+
+
+<link rel="stylesheet" href="weather_ai.css?v=2">
+<link rel="stylesheet" href="superior_navigation.css?v=1">
+<link rel="stylesheet" href="station_hero.css?v=2">
+<style>.top{grid-template-columns:minmax(0,1fr)}</style>
+<script src="station_hero.js?v=2"></script>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div><h1 id="name">Weather station</h1><div class="sub" id="stamp">Loading…</div></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="kbjc.html?v=71" style="align-self:center;color:var(--blue)">KBJC airport</a><a href="forecast.html?v=71" style="align-self:center;color:var(--blue)">Forecast Accuracy</a><a href="index.html?v=71" style="align-self:center;color:var(--blue)">Superior Weather</a><a href="home_climate.html?v=71" style="align-self:center;color:var(--blue)">Home Climate</a><button id="refresh" type="button">Refresh</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="refresh" type="button">Refresh</button></div>
   </header>
+  <div id="stationHero" class="station-hero" aria-live="polite"></div>
+<nav data-superior-navigation class="superior-nav"></nav>
+
   <div id="err"></div>
   <div class="top">
     <div class="card">
-      <div class="big"><div class="t" id="temp">--</div><div class="d" id="feels"></div></div>
       <div class="grid" id="stats"></div>
     </div>
-    <div class="card dial"><svg viewBox="-110 -110 220 220" id="dial" aria-label="Wind direction"></svg></div>
   </div>
   <div class="bar">
     <details id="weatherAI" data-dashboard="weather">
 </details>
-<script src="weather_ai.js?v=1"></script>
-<section id="wxForecast">Loading forecast...</section>
-<script src="backyard_forecast_charts.js?v=2"></script>
-<script src="backyard_forecast.js?v=3"></script>
+<script src="weather_ai.js?v=4"></script>
+
+
+
+
 
 <h2>History</h2>
     <button type="button" data-h="24">24 h</button>
     <button type="button" data-h="72">3 d</button>
     <button type="button" data-h="168">7 d</button>
+    <button type="button" data-h="336">14 d</button>
+    <button type="button" data-h="720">1 mo</button>
     
   </div>
   <p class="hint">Touch or hover a chart to read values.<br>
@@ -77,6 +86,8 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
     Solid lines: current station samples.<br>
     Historical gusts and solar radiation represent hourly peaks.
     Historical pressure is estimated from hourly extrema.</p>
+  <p class="hint" id="historyCoverage"
+           aria-live="polite"></p>
   <div class="charts" id="charts"></div>
   <p class="note" id="foot">Data: Backyard Tempest weather station via Weather Underground. Updated every 10 minutes.</p>
 </div>
@@ -87,7 +98,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const TZ='America/Denver';
 const hFmt=new Intl.DateTimeFormat([], {hour:'numeric',timeZone:TZ});
 const dayFmt=new Intl.DateTimeFormat([], {month:'short',day:'numeric',timeZone:TZ});
-const fullFmt=new Intl.DateTimeFormat([], {weekday:'short',hour:'numeric',minute:'2-digit',timeZone:TZ});
+const fullFmt=new Intl.DateTimeFormat([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:TZ});
 const UNIT={Fahrenheit:'°F',Celsius:'°C','Miles/hour':'mph','Knots':'kt','m/s':'m/s',Degrees:'°','%':'%',Millibars:'mb',mb:'mb',INHG:'inHg',Inches:'in','W/m**2':'W/m²',Pascals:'Pa'};
 const LABEL={kbjc_altimeter:'Altimeter (KBJC airport)',air_temp:'Temperature',dew_point_temperature:'Dew point',relative_humidity:'Humidity',wind_speed:'Wind speed',wind_gust:'Wind gust',wind_direction:'Wind direction',
   pressure:'Barometric pressure',sea_level_pressure:'Sea-level pressure',altimeter:'Altimeter',solar_radiation:'Solar radiation',precip_accum:'Precip accumulated',
@@ -106,12 +117,12 @@ function renderNow(){
   const t=last('air_temp');
   const lastTs=Math.max(0,...Object.values(data.series).map(s=>s.length?s[s.length-1][0]:0));
   $('stamp').textContent=lastTs?'Observed '+fullFmt.format(new Date(lastTs*1000))+' MT · '+Math.round((data.now-lastTs)/60)+' min ago':'No observations stored yet';
-  $('temp').textContent=t?fx(t[1])+'°':'--';
+  if($('temp'))$('temp').textContent=t?fx(t[1])+'°':'--';
   const extra=[];
   const wc=last('wind_chill'),hi=last('heat_index');
   if(wc&&t&&wc[1]<t[1]-1) extra.push('Wind chill '+fx(wc[1])+'°');
   if(hi&&t&&hi[1]>t[1]+1) extra.push('Heat index '+fx(hi[1])+'°');
-  $('feels').textContent=extra.join(' · ');
+  if($('feels'))$('feels').textContent=extra.join(' · ');
   const ws=last('wind_speed'),wg=last('wind_gust'),wd=last('wind_direction');
   const items=[];
     const today=data.today||{};
@@ -139,7 +150,15 @@ function renderNow(){
   const calm=!ws||ws[1]<1;
   if(!calm&&wd) s+='<g transform="rotate('+wd[1]+')"><line x1="0" y1="-92" x2="0" y2="20" stroke="var(--acc)" stroke-width="5" stroke-linecap="round"/><path d="M0 34 L-11 14 L11 14 Z" fill="var(--acc)"/></g>';
   s+='<circle r="28" fill="var(--card)" stroke="var(--line)"/><text y="3" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">'+esc(!ws?'--':calm?'CALM':fx(ws[1]))+'</text><text y="17" text-anchor="middle" font-size="9" fill="var(--mute)">'+esc(calm?'':unit('wind_speed')+(wd?' '+card(wd[1]):''))+'</text>';
-  $('dial').innerHTML=s;
+  if($('dial'))$('dial').innerHTML=s;
+  StationHero.render($('stationHero'),{
+    name:(st.NAME||'Weather station'),
+    temp:t&&t[1], rh:(last('relative_humidity')||[])[1],
+    ws:ws&&ws[1], wg:wg&&wg[1], wd:wd&&wd[1],
+    wc:wc&&wc[1], hi:hi&&hi[1],
+    windUnit:unit('wind_speed')||'mph',
+    observed:$('stamp').textContent
+  });
 }
 
 const DEN=new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:TZ});
@@ -180,7 +199,7 @@ function chart(fig,series,opts){
     let g='';
     for(let v=y0;v<=y1+step/1e6;v+=step){const y=Y(v).toFixed(1);g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(+y+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+esc(opts.ylab?opts.ylab(v):v.toFixed(dec))+'</text>';}
     const pxPerH=(W-L-R)/hours,minor=pxPerH>=6?1:pxPerH>=1?6:24;
-    const labH=[1,2,3,6,12,24,48,72,168].find(k=>k*pxPerH>=62)||168;
+    const labH=[1,2,3,6,12,24,48,72,120,168,240].find(k=>k*pxPerH>=62)||168;
     for(let t=Math.ceil(x0/36e5)*36e5;t<=x1;t+=36e5){
       const h=hourOf(t);if(h%minor) continue;
       const mid=h===0;let major=labH<24?h%labH===0:mid&&Math.round((t-x0)/864e5)%(labH/24)===0;
@@ -202,7 +221,33 @@ function chart(fig,series,opts){
                     prev.type==='hourly_summary';
                 const maxGap=historical?4500000:1800000;
 
-                if(p.x-prev.x<=maxGap){
+                 let continuous=true;
+                 let prior=prev;
+
+                 for(const raw of all){
+
+                     if(raw.x<=prev.x)continue;
+                     if(raw.x>p.x)break;
+
+                     const historicalPair=
+                         raw.type==='hourly_summary' ||
+                         prior.type==='hourly_summary';
+
+                     const allowed=
+                         historicalPair?4500000:1800000;
+
+                     if(raw.x-prior.x>allowed){
+
+                         continuous=false;
+                         break;
+
+                     }
+
+                     prior=raw;
+
+                 }
+
+                if(continuous){
                     g+='<line x1="'+X(prev.x)+'" y1="'+Y(prev.y)+
                     '" x2="'+X(p.x)+'" y2="'+Y(p.y)+
                     '" stroke="'+s.c+'" stroke-width="1.8"'+
@@ -244,7 +289,64 @@ function chart(fig,series,opts){
 }
 const ro=new ResizeObserver(es=>es.forEach(e=>{const s=e.target.querySelector('svg');s&&s._draw&&s._draw();}));
 
+
+function renderHistoryCoverage(){
+
+    const target=document.getElementById("historyCoverage");
+
+    if(!target || !data)return;
+
+    const now=Number(data.now)||Date.now()/1000;
+
+    const start=now-hours*3600;
+
+    const rows=(data.series?.air_temp || []).filter(
+        r=>r[0]>=start &&
+           r[0]<=now &&
+           r[1]!=null
+    );
+
+    if(!rows.length){
+
+        target.textContent=
+            "No observations available for this period.";
+
+        return;
+
+    }
+
+    const first=rows[0][0];
+
+    const last=rows[rows.length-1][0];
+
+    const formatter=new Intl.DateTimeFormat("en-US",{
+        month:"short",
+        day:"numeric",
+        timeZone:"America/Denver"
+    });
+
+    const historical=rows.filter(
+        r=>r[2]==="hourly_summary"
+    ).length;
+
+    const current=rows.length-historical;
+
+    target.textContent=
+        "Requested: "+hours/24+" day"+
+        (hours===24?"":"s")+
+        " · Observation span: "+
+        ((last-first)/86400).toFixed(2)+" days"+
+        " · "+rows.length.toLocaleString()+" samples"+
+        " · "+formatter.format(new Date(first*1000))+
+        "–"+formatter.format(new Date(last*1000))+
+        (first-start>5400?" · Partial history":"")+
+        " · "+current.toLocaleString()+" station samples"+
+        " · "+historical.toLocaleString()+" hourly summaries";
+
+}
+
 function renderCharts(){
+  renderHistoryCoverage();
   const S=data.series,x0=(data.now-hours*3600)*1000,used=new Set(),groups=[];
   const pts=v=>(S[v]||[]).map(([t,y,type])=>({x:t*1000,y,type}));
   const has=v=>pts(v).some(p=>p.x>=x0);
@@ -298,7 +400,11 @@ async function getData(){
         uv:['uv','']
     };
 
-    const readings=j.history_7d || j.history_24h || [];
+    const readings=
+        j.history_30d ||
+        j.history_7d ||
+        j.history_24h ||
+        [];
     const series={};
     const units={};
 
@@ -316,7 +422,7 @@ async function getData(){
             STID:j.station
         },
         now:Date.now()/1000,
-        hours:168,
+        hours:720,
         series,
         units,
         indoor,
@@ -345,5 +451,6 @@ load();
 setInterval(load,5*60*1000);
 }
 </script>
+<script src="superior_navigation.js?v=2"></script>
 </body>
 </html>

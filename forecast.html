@@ -159,7 +159,122 @@ footer {
     .panel { padding: 14px; }
     h1 { font-size: 22px; }
 }
+
+/* VERIFIED FORECAST EXPLORER */
+
+.vf-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.vf-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1 1 140px;
+}
+
+.vf-filter label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.vf-filter select {
+    width: 100%;
+}
+
+.vf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.vf-actions button {
+    font-size: 12px;
+    min-height: 36px;
+}
+
+.vf-group {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 9px;
+    overflow: hidden;
+}
+
+.vf-group summary {
+    cursor: pointer;
+    padding: 14px;
+    background: var(--bg);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.vf-group[open] summary {
+    border-bottom: 1px solid var(--border);
+}
+
+.vf-summary-date {
+    display: inline-block;
+    margin-right: 12px;
+}
+
+.vf-summary-stats {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 7px 14px;
+    font-size: 12px;
+    font-weight: normal;
+    color: var(--muted);
+}
+
+.vf-table {
+    overflow-x: auto;
+    padding: 0 10px 10px;
+}
+
+.vf-table table {
+    font-size: 13px;
+}
+
+.vf-table th,
+.vf-table td {
+    padding: 10px 12px;
+}
+
+.vf-count {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 10px 0;
+}
+
+@media(max-width: 600px) {
+
+    .vf-filter {
+        flex: 1 1 42%;
+    }
+
+    .vf-summary-stats {
+        display: flex;
+        margin-top: 8px;
+        margin-left: 15px;
+    }
+
+    .vf-table th,
+    .vf-table td {
+        padding: 9px 8px;
+    }
+}
+
 </style>
+<link rel="stylesheet" href="weather_ai.css?v=2">
+<link rel="stylesheet" href="provider_intelligence.css?v=2">
+<link rel="stylesheet" href="superior_navigation.css?v=1">
+<link rel="stylesheet" href="provider_weather.css?v=1">
 </head>
 
 <body>
@@ -170,16 +285,456 @@ footer {
     National Weather Service forecasts vs. Superior backyard observations
 </p>
 
-<nav>
+<nav data-superior-navigation>
     <a href="index.html?v=71">Superior Weather</a>
     <a href="kbjc.html?v=71">KBJC Airport</a>
     <a href="forecast.html?v=71"><strong>Forecast Accuracy</strong></a>
     <a href="backyard.html?v=71">My Backyard</a>
     <a href="home_climate.html?v=71">Home Climate</a>
     <button onclick="loadData()">Refresh</button>
+    <a href="aviation.html?v=72">Aviation</a>
 </nav>
 
 <p id="status" class="muted">Loading forecast data...</p>
+
+<details id="weatherAI" data-dashboard="forecast">
+</details>
+<script src="weather_ai.js?v=4"></script>
+
+<section id="apple-weatherkit-live" aria-labelledby="apple-weatherkit-title">
+  <div class="awk-heading">
+    <div>
+      <h2 id="apple-weatherkit-title">
+        Apple and Weather Underground — D+0 to D+6
+      </h2>
+      <p id="awk-status" class="awk-status">
+        Loading the provider forecasts…
+      </p>
+    </div>
+    <button id="awk-refresh" type="button">Refresh</button>
+  </div>
+
+  <div id="awk-current" class="awk-current" aria-live="polite"></div>
+
+  <div class="awk-table-wrap">
+    <table class="awk-table">
+      <thead id="awk-head"></thead>
+      <tbody id="awk-rows">
+        <tr><td>Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="awk-note">
+    Apple−WU is Apple minus Weather Underground; positive means Apple forecasts
+    warmer temperatures. Full spread is the highest forecast minus the lowest
+    forecast among the available providers for that day. It measures provider
+    disagreement, not a statistical probability. D+0 is an in-progress day.
+  </p>
+
+  <p class="awk-credit">
+    Apple WeatherKit modeled forecast for Superior, Colorado.
+    Apple data is fetched live and is not added to the historical archive.
+    <a href="https://developer.apple.com/weatherkit/data-source-attribution/"
+       target="_blank" rel="noopener noreferrer">Apple WeatherKit attribution</a>
+  </p>
+</section>
+
+<style>
+#apple-weatherkit-live {
+  margin: 18px 0;
+  padding: 16px;
+  color: #e2e8f0;
+  background: linear-gradient(145deg, #111e33, #17283d);
+  border: 1px solid #334155;
+  border-radius: 16px;
+}
+#apple-weatherkit-live * { box-sizing: border-box; }
+#apple-weatherkit-live h2 {
+  margin: 0;
+  color: #f1f5f9;
+  font-size: 1.2rem;
+}
+.awk-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.awk-heading button {
+  padding: 8px 14px;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  color: #f1f5f9;
+  background: #1e293b;
+  cursor: pointer;
+}
+.awk-heading button:disabled { opacity: .6; }
+.awk-status, .awk-note, .awk-credit {
+  color: #cbd5e1;
+  font-size: .84rem;
+  line-height: 1.5;
+}
+.awk-current {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.awk-stat {
+  padding: 11px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  background: rgba(255,255,255,.04);
+}
+.awk-stat span {
+  display: block;
+  color: #94a3b8;
+  font-size: .76rem;
+}
+.awk-stat strong {
+  display: block;
+  margin-top: 3px;
+  color: #f8fafc;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.awk-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.awk-table {
+  width: 100%;
+  min-width: 970px;
+  border-collapse: collapse;
+  font-size: .83rem;
+  white-space: nowrap;
+}
+.awk-table th, .awk-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #334155;
+  text-align: right;
+  vertical-align: top;
+}
+.awk-table th:first-child, .awk-table td:first-child {
+  text-align: left;
+}
+.awk-table th {
+  color: #cbd5e1;
+  font-size: .76rem;
+}
+.awk-table .awk-primary { color: #fbbf24; }
+.awk-table .awk-apple { color: #93c5fd; }
+.awk-condition {
+  display: block;
+  margin-top: 3px;
+  color: #94a3b8;
+  font-size: .72rem;
+  white-space: normal;
+}
+.awk-note { margin-bottom: 4px; }
+.awk-credit a { color: #93c5fd; }
+@media (max-width: 600px) {
+  #apple-weatherkit-live { padding: 12px; }
+  .awk-table { font-size: .78rem; }
+  .awk-table th, .awk-table td { padding: 8px 7px; }
+}
+</style>
+
+<script>
+(() => {
+  "use strict";
+
+  const APPLE_URL =
+    "https://superior-weatherkit.jwehman.workers.dev/weather";
+  const PROVIDER_FILE =
+    "provider_verification.json?t=" + Date.now();
+  const TIME_ZONE = "America/Denver";
+
+  const statusNode = document.getElementById("awk-status");
+  const currentNode = document.getElementById("awk-current");
+  const headNode = document.getElementById("awk-head");
+  const rowsNode = document.getElementById("awk-rows");
+  const refreshButton = document.getElementById("awk-refresh");
+
+  if (!statusNode || !currentNode || !headNode || !rowsNode || !refreshButton) {
+    return;
+  }
+
+  const PROVIDER_NAMES = {
+    nws: "NWS",
+    gfs: "GFS",
+    ecmwf: "ECMWF",
+    weather_underground: "Weather Underground"
+  };
+
+  const safe = value => String(value ?? "").replace(
+    /[&<>"']/g,
+    character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[character]
+  );
+
+  const isNumber = value =>
+    typeof value === "number" && Number.isFinite(value);
+
+  const cToF = value =>
+    isNumber(value) ? value * 9 / 5 + 32 : null;
+
+  const kmhToMph = value =>
+    isNumber(value) ? value / 1.609344 : null;
+
+  const f = value =>
+    isNumber(value) ? `${value.toFixed(1)}°` : "—";
+
+  function localDateKey(value) {
+    if (!value) return "";
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: TIME_ZONE,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(new Date(value));
+    const part = Object.fromEntries(parts.map(item => [item.type, item.value]));
+    return `${part.year}-${part.month}-${part.day}`;
+  }
+
+  function dateLabel(value) {
+    if (!value) return "—";
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: TIME_ZONE,
+      weekday: "short",
+      month: "short",
+      day: "numeric"
+    }).format(new Date(`${value}T12:00:00Z`));
+  }
+
+  function timeLabel(value) {
+    if (!value) return "time unavailable";
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: TIME_ZONE,
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZoneName: "short"
+    }).format(new Date(value));
+  }
+
+  function providerCell(value, retrievedAt) {
+    const title = retrievedAt
+      ? ` title="Retrieved ${safe(timeLabel(retrievedAt))}"`
+      : "";
+    const high = isNumber(value?.high_f) ? f(value.high_f) : "—";
+    const low = isNumber(value?.low_f) ? f(value.low_f) : "—";
+    return `<td${title}>${high} / ${low}</td>`;
+  }
+
+  function delta(appleValue, wuValue) {
+    if (!isNumber(appleValue) || !isNumber(wuValue)) return "—";
+    const difference = appleValue - wuValue;
+    const sign = difference > 0 ? "+" : "";
+    return `${sign}${difference.toFixed(1)}°`;
+  }
+
+  function spread(values) {
+    const valid = values.filter(isNumber);
+    if (valid.length < 2) return "—";
+
+    const low = Math.min(...valid);
+    const high = Math.max(...valid);
+    return `${(high - low).toFixed(1)}° (${low.toFixed(1)}–${high.toFixed(1)}°)`;
+  }
+
+  function currentStat(label, value) {
+    return `
+      <div class="awk-stat">
+        <span>${safe(label)}</span>
+        <strong>${safe(value)}</strong>
+      </div>`;
+  }
+
+  async function readJSON(url) {
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`Request failed with HTTP ${response.status}`);
+    }
+    return response.json();
+  }
+
+  async function refresh() {
+    refreshButton.disabled = true;
+    statusNode.textContent = "Getting Apple and provider forecasts…";
+
+    try {
+      const [verification, apple, wuOutlook] = await Promise.all([
+        readJSON(PROVIDER_FILE),
+        readJSON(APPLE_URL),
+        readJSON("wu_outlook.json?t=" + Date.now()).catch(() => null)
+      ]);
+
+      const wuConditionByDate = new Map(
+        (Array.isArray(wuOutlook?.days) ? wuOutlook.days : [])
+          .filter(day => day.date && day.condition)
+          .map(day => [day.date, day.condition])
+      );
+
+      const comparisons = verification.latest_comparison;
+      const appleCurrent = apple.currentWeather;
+      const appleDays = apple.forecastDaily?.days;
+
+      if (!Array.isArray(comparisons) ||
+          !Array.isArray(verification.providers) ||
+          !appleCurrent ||
+          !Array.isArray(appleDays)) {
+        throw new Error("A forecast response is missing required data");
+      }
+
+      const providers = ["nws", "gfs", "ecmwf", "weather_underground"]
+        .filter(name => verification.providers.includes(name));
+
+      const appleByDate = new Map(
+        appleDays.map(day => [localDateKey(day.forecastStart), day])
+      );
+
+      const selectedRows = comparisons
+        .filter(row => Number(row.lead_days) >= 0 &&
+                       Number(row.lead_days) <= 6)
+        .sort((a, b) => Number(a.lead_days) - Number(b.lead_days));
+
+      headNode.innerHTML = `
+        <tr>
+          <th>Target date</th>
+          <th>Lead</th>
+          <th class="awk-wu">Weather Underground<br>High / Low</th>
+          <th class="awk-apple">Apple<br>High / Low</th>
+          ${providers.filter(name => name !== "weather_underground").map(name => `
+            <th>${safe(PROVIDER_NAMES[name] || name)}<br>High / Low</th>
+          `).join("")}
+          <th>Apple − WU<br>High / Low</th>
+          <th>All-source spread<br>High / Low</th>
+        </tr>`;
+
+      rowsNode.innerHTML = selectedRows.map(row => {
+        const appleDay = appleByDate.get(row.target_date);
+        const appleHigh = cToF(appleDay?.temperatureMax);
+        const appleLow = cToF(appleDay?.temperatureMin);
+        const wu = row.providers?.weather_underground || {};
+        const appleTitle = appleCurrent.metadata?.readTime
+          ? ` title="Apple read ${safe(timeLabel(appleCurrent.metadata.readTime))}"`
+          : "";
+
+        const providerValues = providers.map(name =>
+          row.providers?.[name] || {}
+        );
+        const highValues = providerValues
+          .map(value => value.high_f)
+          .filter(isNumber);
+        const lowValues = providerValues
+          .map(value => value.low_f)
+          .filter(isNumber);
+
+        if (isNumber(appleHigh)) highValues.push(appleHigh);
+        if (isNumber(appleLow)) lowValues.push(appleLow);
+
+        const condition = appleDay?.conditionCode
+          ? `<span class="awk-condition">${safe(
+              appleDay.conditionCode.replace(/([a-z])([A-Z])/g, "$1 $2")
+            )}</span>`
+          : "";
+
+        return `
+          <tr>
+            <td>${safe(dateLabel(row.target_date))}</td>
+            <td>D+${safe(row.lead_days)}</td>
+            <td class="awk-wu"${wu.retrieved_at
+              ? ` title="WU temperatures retrieved ${safe(timeLabel(wu.retrieved_at))}"`
+              : ""}>
+              ${f(wu.high_f)} / ${f(wu.low_f)}
+              ${wuConditionByDate.has(row.target_date)
+                ? `<span class="awk-condition">${safe(
+                    wuConditionByDate.get(row.target_date)
+                  )}</span>`
+                : ""}
+            </td>
+            <td class="awk-apple"${appleTitle}>
+              ${f(appleHigh)} / ${f(appleLow)}${condition}
+            </td>
+            ${providers.filter(name => name !== "weather_underground").map(name => providerCell(
+              row.providers?.[name],
+              row.providers?.[name]?.retrieved_at
+            )).join("")}
+            <td class="awk-primary">
+              ${delta(appleHigh, wu.high_f)} /
+              ${delta(appleLow, wu.low_f)}
+            </td>
+            <td>
+              ${spread(highValues)}<br>
+              ${spread(lowValues)}
+            </td>
+          </tr>`;
+      }).join("");
+
+      if (!selectedRows.length) {
+        rowsNode.innerHTML =
+          '<tr><td colspan="9">No D+0 through D+6 comparisons found.</td></tr>';
+      }
+
+      const temp = cToF(appleCurrent.temperature);
+      const feels = cToF(appleCurrent.temperatureApparent);
+      const wind = kmhToMph(appleCurrent.windSpeed);
+      const gust = kmhToMph(appleCurrent.windGust);
+      const conditionNow = String(
+        appleCurrent.conditionCode || "Unavailable"
+      ).replace(/([a-z])([A-Z])/g, "$1 $2");
+
+      currentNode.innerHTML =
+        currentStat("Apple current temperature", `${f(temp)}F`) +
+        currentStat("Feels like", `${f(feels)}F`) +
+        currentStat("Conditions", conditionNow) +
+        currentStat("Wind", `${isNumber(wind) ? wind.toFixed(1) : "—"} mph`) +
+        currentStat("Gust", `${isNumber(gust) ? gust.toFixed(1) : "—"} mph`);
+
+      statusNode.textContent =
+        `Apple updated ${timeLabel(
+          appleCurrent.metadata?.readTime || appleCurrent.asOf
+        )}; provider comparison built ${timeLabel(verification.generated_at)}. ` +
+        `Hover over a provider value to see its retrieval time.`;
+
+    } catch (error) {
+      statusNode.textContent =
+        `Comparison unavailable: ${error.message}`;
+      currentNode.innerHTML = "";
+      headNode.innerHTML = "";
+      rowsNode.innerHTML =
+        '<tr><td>Could not load the comparison. Use Refresh to try again.</td></tr>';
+    } finally {
+      refreshButton.disabled = false;
+    }
+  }
+
+  refreshButton.addEventListener("click", refresh);
+  refresh();
+  window.setInterval(refresh, 10 * 60 * 1000);
+})();
+</script>
+<section id="providerIntelligence">
+    Loading multi-provider forecast intelligence...
+</section>
+
+<script src="provider_intelligence.js?v=apple1"></script>
+
+
+
+
+
+
+
 
 <div class="cards" id="cards"></div>
 
@@ -226,7 +781,83 @@ footer {
 </section>
 
 <section class="panel">
-    <h2>Most Recent Verified Forecasts</h2>
+    <h2>Verified Forecast Explorer</h2>
+
+    <p class="muted">
+        Explore completed NWS temperature forecasts by
+        location, target date and forecast lead time.
+    </p>
+
+    <div class="vf-controls">
+
+        <div class="vf-filter">
+            <label for="vfLocation">Location</label>
+            <select id="vfLocation" onchange="vfFilterChanged()">
+                <option value="Superior">Superior</option>
+                <option value="Boulder">Boulder</option>
+                <option value="all">Both locations</option>
+            </select>
+        </div>
+
+        <div class="vf-filter">
+            <label for="vfDays">History</label>
+            <select id="vfDays" onchange="vfFilterChanged()">
+                <option value="1">Latest day</option>
+                <option value="3" selected>Last 3 days</option>
+                <option value="7">Last 7 days</option>
+                <option value="14">Last 14 days</option>
+                <option value="30">Last 30 days</option>
+                <option value="all">All history</option>
+            </select>
+        </div>
+
+        <div class="vf-filter">
+            <label for="vfLead">Forecast Lead</label>
+            <select id="vfLead" onchange="vfFilterChanged()">
+                <option value="all">All lead times</option>
+                <option value="0">D+0</option>
+                <option value="1">D+1</option>
+                <option value="2">D+2</option>
+                <option value="3">D+3</option>
+                <option value="4">D+4</option>
+                <option value="5">D+5</option>
+                <option value="6">D+6</option>
+                <option value="7">D+7</option>
+            </select>
+        </div>
+
+        <div class="vf-filter">
+            <label for="vfSort">Sort Within Day</label>
+            <select id="vfSort" onchange="vfFilterChanged()">
+                <option value="lead">Forecast lead</option>
+                <option value="high">Largest high error</option>
+                <option value="low">Largest low error</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="vf-actions">
+
+        <button type="button" onclick="vfSetExpanded(true)">
+            Expand All
+        </button>
+
+        <button type="button" onclick="vfSetExpanded(false)">
+            Collapse All
+        </button>
+
+        <button type="button" onclick="vfExportCSV()">
+            Export CSV
+        </button>
+
+        <button type="button" onclick="vfReset()">
+            Reset Filters
+        </button>
+
+    </div>
+
+    <div id="vfCount" class="vf-count"></div>
     <div id="verified"></div>
 </section>
 
@@ -328,6 +959,44 @@ footer {
     Boulder comparisons include geographical differences
     between Boulder and the observation station.
 </footer>
+
+
+<div id="wuAttribution"
+     style="display:none;font-size:12px;color:#64748b;
+            padding:10px 0">
+    Data provided by Weather Underground.
+    Forecast accuracy statistics are independently
+    calculated by Superior Intelligence.
+</div>
+
+<script>
+(async function(){
+    try {
+        const r = await fetch(
+            "provider_verification.json?t="+Date.now(),
+            {cache:"no-store"}
+        );
+        if(!r.ok)return;
+        const d = await r.json();
+        if(d.providers.includes("weather_underground")){
+            document.getElementById(
+                "wuAttribution"
+            ).style.display="block";
+        }
+    } catch(e) {}
+})();
+</script>
+
+
+<details id="providerWeatherIntelligence">
+    <summary>Wind &amp; Precipitation Intelligence</summary>
+</details>
+<script src="provider_weather.js?v=1"></script>
+<details id="wuPeriodVerification">
+    <summary>Weather Underground — Experimental Accuracy</summary>
+</details>
+<script src="wu_period_verification.js?v=1"></script>
+
 
 </main>
 
@@ -999,35 +1668,384 @@ function renderChart(records) {
     element.innerHTML = svg + "</svg>";
 }
 
+
+let vfInitialized = false;
+
+const VF_STORAGE = "superior-wx-verified-filters-v1";
+
+function vfSettings() {
+
+    return {
+        location: document.getElementById("vfLocation").value,
+        days: document.getElementById("vfDays").value,
+        lead: document.getElementById("vfLead").value,
+        sort: document.getElementById("vfSort").value
+    };
+}
+
+function vfRestoreSettings() {
+
+    if (vfInitialized) return;
+
+    vfInitialized = true;
+
+    try {
+
+        const saved = JSON.parse(
+            localStorage.getItem(VF_STORAGE) || "{}"
+        );
+
+        for (const [key, id] of [
+
+            ["location", "vfLocation"],
+            ["days", "vfDays"],
+            ["lead", "vfLead"],
+            ["sort", "vfSort"]
+
+        ]) {
+
+            const select = document.getElementById(id);
+
+            if ([...select.options].some(
+                o => o.value === saved[key]
+            )) {
+
+                select.value = saved[key];
+
+            }
+        }
+
+    } catch (error) {
+
+        console.warn("Forecast filter preferences unavailable.");
+
+    }
+}
+
+function vfFilterChanged() {
+
+    try {
+
+        localStorage.setItem(
+            VF_STORAGE,
+            JSON.stringify(vfSettings())
+        );
+
+    } catch (error) {}
+
+    renderVerified();
+}
+
+function vfReset() {
+
+    document.getElementById("vfLocation").value = "Superior";
+    document.getElementById("vfDays").value = "3";
+    document.getElementById("vfLead").value = "all";
+    document.getElementById("vfSort").value = "lead";
+
+    vfFilterChanged();
+}
+
+function vfFilteredRecords() {
+
+    if (!DATA || !Array.isArray(DATA.verified)) return [];
+
+    const settings = vfSettings();
+
+    let records = DATA.verified.filter(r =>
+        settings.location === "all" ||
+        r.location === settings.location
+    );
+
+    const dates = [...new Set(
+        records.map(r => r.target_date)
+    )].sort().reverse();
+
+    if (settings.days !== "all" && dates.length) {
+
+        const latest = new Date(dates[0] + "T00:00:00Z");
+
+        latest.setUTCDate(
+            latest.getUTCDate() - Number(settings.days) + 1
+        );
+
+        const cutoff = latest.toISOString().slice(0, 10);
+
+        records = records.filter(r =>
+            r.target_date >= cutoff
+        );
+    }
+
+    if (settings.lead !== "all") {
+
+        records = records.filter(r =>
+            Number(r.lead_days) === Number(settings.lead)
+        );
+    }
+
+    function magnitude(value) {
+
+        return value == null || !Number.isFinite(Number(value))
+            ? -1
+            : Math.abs(Number(value));
+    }
+
+    records.sort((a, b) => {
+
+        const dateOrder =
+            b.target_date.localeCompare(a.target_date);
+
+        if (dateOrder) return dateOrder;
+
+        const locationOrder =
+            a.location.localeCompare(b.location);
+
+        if (locationOrder) return locationOrder;
+
+        if (settings.sort === "high") {
+
+            return magnitude(b.high_error) -
+                   magnitude(a.high_error) ||
+                   b.lead_days - a.lead_days;
+        }
+
+        if (settings.sort === "low") {
+
+            return magnitude(b.low_error) -
+                   magnitude(a.low_error) ||
+                   b.lead_days - a.lead_days;
+        }
+
+        return b.lead_days - a.lead_days;
+    });
+
+    return records;
+}
+
+function vfMAE(records, field) {
+
+    const values = records
+        .map(r => r[field])
+        .filter(v => v != null && Number.isFinite(Number(v)))
+        .map(v => Math.abs(Number(v)));
+
+    if (!values.length) return "—";
+
+    return (
+        values.reduce((a, b) => a + b, 0) / values.length
+    ).toFixed(1) + "°";
+}
+
+function vfActual(records, field) {
+
+    const values = [...new Set(
+        records.map(r => r[field]).filter(v => v != null)
+    )];
+
+    if (values.length === 0) return "—";
+    if (values.length > 1) return "Mixed";
+
+    return temp(values[0]);
+}
+
+function vfSetExpanded(expanded) {
+
+    document.querySelectorAll("#verified .vf-group")
+        .forEach(group => {
+
+            group.open = expanded;
+
+        });
+}
+
+function vfExportCSV() {
+
+    const records = vfFilteredRecords();
+
+    if (!records.length) return;
+
+    const fields = [
+
+        "target_date",
+        "location",
+        "snapshot_date",
+        "lead_days",
+        "forecast_high",
+        "actual_high",
+        "high_error",
+        "forecast_low",
+        "actual_low",
+        "low_error"
+
+    ];
+
+    function csvCell(value) {
+
+        return '"' +
+            String(value ?? "").replace(/"/g, '""') +
+            '"';
+    }
+
+    const csv = [
+
+        fields.join(","),
+
+        ...records.map(r =>
+            fields.map(f => csvCell(r[f])).join(",")
+        )
+
+    ].join("\r\n");
+
+    const blob = new Blob(
+        [csv],
+        {type: "text/csv;charset=utf-8;"}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "verified_forecasts.csv";
+
+    document.body.appendChild(link);
+
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function renderVerified() {
-    const records = DATA.verified.slice().reverse().slice(0, 50);
+
+    vfRestoreSettings();
+
+    const records = vfFilteredRecords();
+
+    const container = document.getElementById("verified");
+
+    const count = document.getElementById("vfCount");
+
+    const groups = new Map();
+
+    for (const record of records) {
+
+        const key = record.target_date + "|" + record.location;
+
+        if (!groups.has(key)) groups.set(key, []);
+
+        groups.get(key).push(record);
+    }
+
+    const dates = new Set(
+        records.map(r => r.target_date)
+    );
+
+    count.textContent =
+        records.length + " matching records · " +
+        dates.size + " target dates · " +
+        DATA.verified.length + " total archived records";
 
     if (!records.length) {
-        document.getElementById("verified").innerHTML =
-            '<p class="muted">No completed forecast comparisons yet.</p>';
+
+        container.innerHTML =
+            '<p class="muted">No verified forecasts match these filters.</p>';
+
         return;
     }
 
-    const rows = records.map(r => [
-        r.target_date,
-        r.location,
-        r.snapshot_date,
-        "D+" + r.lead_days,
-        temp(r.forecast_high),
-        temp(r.actual_high),
-        errorCell(r.high_error),
-        temp(r.forecast_low),
-        temp(r.actual_low),
-        errorCell(r.low_error)
-    ]);
+    let output = "";
+    let index = 0;
 
-    document.getElementById("verified").innerHTML = table(
-        ["Target Date", "Location", "Forecast Date", "Lead",
-         "Predicted High", "Actual High", "High Error",
-         "Predicted Low", "Actual Low", "Low Error"],
-        rows
-    );
+    for (const [key, rows] of groups) {
+
+        const first = rows[0];
+
+        const highMAE = vfMAE(rows, "high_error");
+        const lowMAE = vfMAE(rows, "low_error");
+
+        const actualHigh = vfActual(rows, "actual_high");
+        const actualLow = vfActual(rows, "actual_low");
+
+        const day = new Date(
+            first.target_date + "T12:00:00Z"
+        ).toLocaleDateString("en-US", {
+
+            weekday: "short",
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+            timeZone: "UTC"
+
+        });
+
+        const tableRows = rows.map(r => [
+
+            "D+" + r.lead_days,
+            r.snapshot_date,
+            temp(r.forecast_high),
+            errorCell(r.high_error),
+            temp(r.forecast_low),
+            errorCell(r.low_error)
+
+        ]);
+
+        output += `
+
+            <details class="vf-group"
+                ${index === 0 ? "open" : ""}>
+
+                <summary>
+
+                    <span class="vf-summary-date">
+                        ${day} — ${first.location}
+                    </span>
+
+                    <span class="vf-summary-stats">
+
+                        <span>Actual H/L:
+                            <strong>${actualHigh} / ${actualLow}</strong>
+                        </span>
+
+                        <span>High MAE:
+                            <strong>${highMAE}</strong>
+                        </span>
+
+                        <span>Low MAE:
+                            <strong>${lowMAE}</strong>
+                        </span>
+
+                        <span>${rows.length} forecasts</span>
+
+                    </span>
+
+                </summary>
+
+                <div class="vf-table">
+
+                    ${table(
+                        [
+                            "Lead",
+                            "Forecast Date",
+                            "Predicted High",
+                            "High Error",
+                            "Predicted Low",
+                            "Low Error"
+                        ],
+                        tableRows
+                    )}
+
+                </div>
+
+            </details>
+        `;
+
+        index++;
+    }
+
+    container.innerHTML = output;
 }
+
 
 function renderObservations() {
     const rows = DATA.observations.slice().reverse().slice(0, 30)
@@ -1049,5 +2067,6 @@ function renderObservations() {
 loadData();
 
 </script>
+<script src="superior_navigation.js?v=2"></script>
 </body>
 </html>

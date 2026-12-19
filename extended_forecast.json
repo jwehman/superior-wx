@@ -1,0 +1,389 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-19T07:10:04.403265-07:00",
+  "timezone": "America/Denver",
+  "location": {
+    "name": "Superior, Colorado",
+    "latitude": 39.92,
+    "longitude": -105.155
+  },
+  "attribution": {
+    "service": "Open-Meteo",
+    "url": "https://open-meteo.com/",
+    "models": {
+      "gfs": "NOAA GFS via Open-Meteo",
+      "ecmwf": "ECMWF via Open-Meteo"
+    }
+  },
+  "providers": {
+    "gfs": {
+      "status": "ok",
+      "snapshot_hour": "2026-12-19T07:00:00-0700",
+      "retrieved_at": "2026-12-19T07:00:01.444427-07:00",
+      "issued_at": null,
+      "age_minutes": 10.0,
+      "grid_latitude": 39.9262,
+      "grid_longitude": -105.147285,
+      "grid_elevation_m": 1701.0,
+      "record_count": 16,
+      "complete_temperature_days": 15,
+      "days": [
+        {
+          "target_date": "2026-12-19",
+          "lead_days": 0,
+          "high_f": 59.2,
+          "low_f": 43.3,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 27.5,
+          "gust_max_mph": 44.3,
+          "weather_code": 3,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-20",
+          "lead_days": 1,
+          "high_f": 63.7,
+          "low_f": 38.8,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 13.7,
+          "gust_max_mph": 21.3,
+          "weather_code": 3,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-21",
+          "lead_days": 2,
+          "high_f": 55.7,
+          "low_f": 34.5,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 13.5,
+          "gust_max_mph": 44.3,
+          "weather_code": 3,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-22",
+          "lead_days": 3,
+          "high_f": 36.1,
+          "low_f": 23.9,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 16.9,
+          "gust_max_mph": 21.5,
+          "weather_code": 3,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-23",
+          "lead_days": 4,
+          "high_f": 24.3,
+          "low_f": 19.4,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 21.1,
+          "gust_max_mph": 43.0,
+          "weather_code": 3,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-24",
+          "lead_days": 5,
+          "high_f": 37.8,
+          "low_f": 19.6,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 14.7,
+          "gust_max_mph": 39.4,
+          "weather_code": 2,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-25",
+          "lead_days": 6,
+          "high_f": 44.8,
+          "low_f": 33.1,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 11.4,
+          "gust_max_mph": 21.9,
+          "weather_code": 3,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-26",
+          "lead_days": 7,
+          "high_f": 41.6,
+          "low_f": 31.5,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 15.0,
+          "gust_max_mph": 28.2,
+          "weather_code": 3,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-27",
+          "lead_days": 8,
+          "high_f": 43.0,
+          "low_f": 31.2,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 12.9,
+          "gust_max_mph": 30.6,
+          "weather_code": 3,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-28",
+          "lead_days": 9,
+          "high_f": 41.1,
+          "low_f": 31.2,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 13.3,
+          "gust_max_mph": 34.4,
+          "weather_code": 3,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-29",
+          "lead_days": 10,
+          "high_f": 43.7,
+          "low_f": 30.5,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 4.8,
+          "gust_max_mph": 9.6,
+          "weather_code": 1,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-30",
+          "lead_days": 11,
+          "high_f": 42.7,
+          "low_f": 35.0,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 3.2,
+          "gust_max_mph": 5.1,
+          "weather_code": 3,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-31",
+          "lead_days": 12,
+          "high_f": 51.3,
+          "low_f": 35.0,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 5.4,
+          "gust_max_mph": 9.6,
+          "weather_code": 3,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2027-01-01",
+          "lead_days": 13,
+          "high_f": 47.0,
+          "low_f": 38.1,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 3.4,
+          "gust_max_mph": 4.7,
+          "weather_code": 3,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2027-01-02",
+          "lead_days": 14,
+          "high_f": 39.0,
+          "low_f": 31.8,
+          "precipitation_in": 0.343,
+          "wind_max_mph": 6.8,
+          "gust_max_mph": 6.9,
+          "weather_code": 73,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2027-01-03",
+          "lead_days": 15,
+          "high_f": null,
+          "low_f": null,
+          "precipitation_in": 0.035,
+          "wind_max_mph": 5.2,
+          "gust_max_mph": 9.4,
+          "weather_code": 71,
+          "temperature_complete": false
+        }
+      ]
+    },
+    "ecmwf": {
+      "status": "ok",
+      "snapshot_hour": "2026-12-19T07:00:00-0700",
+      "retrieved_at": "2026-12-19T07:00:01.562031-07:00",
+      "issued_at": null,
+      "age_minutes": 10.0,
+      "grid_latitude": 40.0,
+      "grid_longitude": -105.25,
+      "grid_elevation_m": 1701.0,
+      "record_count": 15,
+      "complete_temperature_days": 14,
+      "days": [
+        {
+          "target_date": "2026-12-19",
+          "lead_days": 0,
+          "high_f": 55.4,
+          "low_f": 34.2,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 14.8,
+          "gust_max_mph": 28.2,
+          "weather_code": 3,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-20",
+          "lead_days": 1,
+          "high_f": 59.0,
+          "low_f": 34.3,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 6.3,
+          "gust_max_mph": 22.6,
+          "weather_code": 2,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-21",
+          "lead_days": 2,
+          "high_f": 59.4,
+          "low_f": 31.0,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 9.2,
+          "gust_max_mph": 23.7,
+          "weather_code": 2,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-22",
+          "lead_days": 3,
+          "high_f": 31.2,
+          "low_f": 8.1,
+          "precipitation_in": 0.169,
+          "wind_max_mph": 8.3,
+          "gust_max_mph": 21.3,
+          "weather_code": 73,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-23",
+          "lead_days": 4,
+          "high_f": 23.3,
+          "low_f": 7.9,
+          "precipitation_in": 0.024,
+          "wind_max_mph": 9.4,
+          "gust_max_mph": 21.7,
+          "weather_code": 71,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-24",
+          "lead_days": 5,
+          "high_f": 37.8,
+          "low_f": 14.5,
+          "precipitation_in": 0.008,
+          "wind_max_mph": 12.1,
+          "gust_max_mph": 43.0,
+          "weather_code": 51,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-25",
+          "lead_days": 6,
+          "high_f": 46.1,
+          "low_f": 23.0,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 11.0,
+          "gust_max_mph": 28.6,
+          "weather_code": 71,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-26",
+          "lead_days": 7,
+          "high_f": 41.3,
+          "low_f": 21.0,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 7.4,
+          "gust_max_mph": 18.3,
+          "weather_code": 2,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-27",
+          "lead_days": 8,
+          "high_f": 53.8,
+          "low_f": 24.0,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 7.5,
+          "gust_max_mph": 22.4,
+          "weather_code": 2,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-28",
+          "lead_days": 9,
+          "high_f": 44.0,
+          "low_f": 24.6,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 7.7,
+          "gust_max_mph": 21.9,
+          "weather_code": 3,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-29",
+          "lead_days": 10,
+          "high_f": 51.5,
+          "low_f": 26.0,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 8.8,
+          "gust_max_mph": 19.7,
+          "weather_code": 3,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-30",
+          "lead_days": 11,
+          "high_f": 43.5,
+          "low_f": 18.6,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 2.5,
+          "gust_max_mph": 10.7,
+          "weather_code": 3,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2026-12-31",
+          "lead_days": 12,
+          "high_f": 45.2,
+          "low_f": 19.7,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 5.9,
+          "gust_max_mph": 15.2,
+          "weather_code": 3,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2027-01-01",
+          "lead_days": 13,
+          "high_f": 47.4,
+          "low_f": 23.3,
+          "precipitation_in": 0.0,
+          "wind_max_mph": 6.8,
+          "gust_max_mph": 15.2,
+          "weather_code": 1,
+          "temperature_complete": true
+        },
+        {
+          "target_date": "2027-01-02",
+          "lead_days": 14,
+          "high_f": null,
+          "low_f": null,
+          "precipitation_in": null,
+          "wind_max_mph": null,
+          "gust_max_mph": null,
+          "weather_code": null,
+          "temperature_complete": false
+        }
+      ]
+    }
+  }
+}

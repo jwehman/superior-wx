@@ -1,0 +1,170 @@
+
+.aw-controls {
+    display:flex;
+    gap:12px 20px;
+    flex-wrap:wrap;
+    align-items:flex-end;
+    margin:16px 0;
+}
+
+.aw-controls label {
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    font-size:12px;
+    font-weight:600;
+    color:#475569;
+}
+
+.aw-controls select {
+    padding:9px;
+    min-width:150px;
+    border:1px solid #cbd5e1;
+    border-radius:6px;
+    background:white;
+    font-size:13px;
+    color:#172b44;
+}
+
+.aw-matrix {
+    border-collapse:separate;
+    border-spacing:4px;
+    min-width:650px;
+    width:100%;
+    font-size:12px;
+}
+
+.aw-matrix th {
+    padding:8px;
+    color:#475569;
+}
+
+.aw-matrix td {
+    padding:12px 7px;
+    text-align:center;
+    border-radius:6px;
+    cursor:pointer;
+    min-width:85px;
+}
+
+.aw-matrix td small {
+    display:block;
+    margin-top:3px;
+    font-size:10px;
+}
+
+.aw-matrix td:hover {
+    outline:2px solid #64748b;
+}
+
+.aw-matrix td.aw-selected {
+    outline:3px solid #172b44;
+}
+
+.aw-highlight {
+    background:#eff6ff;
+    border:1px solid #bfdbfe;
+    border-radius:8px;
+    padding:13px;
+    margin:12px 0;
+    font-size:13px;
+    line-height:1.7;
+}
+
+.aw-chart {
+    width:100%;
+    min-width:620px;
+    display:block;
+}
+
+.aw-axis {
+    font-size:12px;
+    fill:#475569;
+}
+
+.aw-bar {
+    height:23px;
+    min-width:150px;
+    background:#f1f5f9;
+    border-radius:5px;
+    overflow:hidden;
+}
+
+.aw-bar i {
+    display:block;
+    height:100%;
+    border-radius:5px;
+}
+
+.aw-sample-limited {
+    color:#b45309;
+    font-weight:600;
+}
+
+.aw-heatmap {
+    width:100%;
+    min-width:850px;
+    table-layout:fixed;
+    border-spacing:3px;
+}
+
+.aw-heatmap td {
+    height:35px;
+    text-align:center;
+    border-radius:4px;
+    font-size:11px;
+}
+
+.aw-heatmap th {
+    font-size:11px;
+    padding:4px;
+    color:#475569;
+}
+
+.aw-heatmap th:first-child {
+    width:100px;
+}
+
+.aw-legend {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:9px;
+    font-size:12px;
+    margin:10px 0;
+}
+
+.aw-correlation-scale {
+    width:230px;
+    height:12px;
+    background:linear-gradient(
+        to right,#b91c1c,#fff,#1d4ed8
+    );
+    border:1px solid #e2e8f0;
+    border-radius:4px;
+}
+
+.aw-methodology {
+    font-size:13px;
+    line-height:1.8;
+    color:#475569;
+}
+
+.aw-table-button {
+    cursor:pointer;
+    border:0;
+    background:transparent;
+    color:#2563eb;
+    text-decoration:underline;
+    font:inherit;
+}
+
+@media(max-width:650px) {
+    .aw-controls label {
+        width:100%;
+    }
+    .aw-controls select {
+        width:100%;
+    }
+}
+

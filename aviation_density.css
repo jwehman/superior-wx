@@ -1,0 +1,196 @@
+
+#aviationHistoricalMap {
+    border:1px solid #94a3b8;
+    border-radius:9px;
+    margin:16px 0;
+    padding:14px;
+    min-width:0;
+}
+
+#aviationHistoricalMap > summary {
+    cursor:pointer;
+    font-size:1.15rem;
+    font-weight:700;
+}
+
+#aviationHistoricalMap [hidden] {
+    display:none !important;
+}
+
+.ahm-controls {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:14px 0;
+}
+
+.ahm-controls label {
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    font-weight:600;
+    font-size:.85rem;
+    min-width:0;
+}
+
+.ahm-controls select,
+.ahm-controls input {
+    font-size:16px;
+    padding:8px;
+    min-height:40px;
+    max-width:100%;
+    box-sizing:border-box;
+}
+
+#ahmMap {
+    height:620px;
+    width:100%;
+    border:1px solid #94a3b8;
+    border-radius:8px;
+    z-index:0;
+}
+
+#ahmStatus {
+    font-size:.85rem;
+    line-height:1.5;
+    margin:10px 0;
+}
+
+.ahm-legend {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:.8rem;
+    margin-top:12px;
+}
+
+.ahm-legend div {
+    flex:1;
+    max-width:300px;
+    height:12px;
+    border-radius:4px;
+    background:linear-gradient(
+        90deg,
+        #2563eb,
+        #06b6d4,
+        #eab308,
+        #f97316,
+        #dc2626
+    );
+}
+
+.ahm-note {
+    font-size:.8rem;
+    line-height:1.5;
+    opacity:.85;
+}
+
+@media(max-width:600px){
+
+    #aviationHistoricalMap {
+        padding:10px;
+    }
+
+    .ahm-controls label {
+        width:calc(50% - 6px);
+    }
+
+    #ahmMap {
+        height:480px;
+    }
+
+}
+
+
+
+/* Enhanced aviation heatmap */
+
+.ahm-enhanced {
+
+    padding:12px;
+
+    border:1px solid #cbd5e1;
+
+    border-radius:8px;
+
+    background:rgba(148,163,184,.07);
+
+}
+
+.ahm-enhanced label {
+
+    flex:1 1 140px;
+
+}
+
+#ahmMap.ahm-muted .leaflet-tile-pane {
+
+    filter:grayscale(1)
+           brightness(1.07)
+           contrast(.86);
+
+}
+
+.superior-heatmap-canvas {
+
+    pointer-events:none !important;
+
+}
+
+.ahm-smooth-legend div {
+
+    background:linear-gradient(
+
+        90deg,
+
+        #0000b4,
+        #0064ff,
+        #00dcdc,
+        #1ed246,
+        #ffe600,
+        #ff7300,
+        #d20019
+
+    ) !important;
+
+}
+
+#ahmOpacity,
+#ahmIntensity {
+
+    width:100%;
+
+    accent-color:#2563eb;
+
+    cursor:pointer;
+
+}
+
+#ahmMap {
+
+    height:680px;
+
+}
+
+@media(max-width:600px){
+
+    #ahmMap {
+
+        height:540px;
+
+    }
+
+    .ahm-enhanced {
+
+        padding:8px;
+
+    }
+
+    .ahm-enhanced label {
+
+        flex:1 1 120px;
+
+    }
+
+}
+

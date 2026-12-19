@@ -1,0 +1,86 @@
+#providerWeatherIntelligence {
+    margin:16px 0;
+    padding:14px;
+    border:1px solid #94a3b8;
+    border-radius:9px;
+}
+
+#providerWeatherIntelligence > summary {
+    font-size:1.15rem;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.pw-content {
+    margin-top:14px;
+}
+
+.pw-controls {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:12px 0;
+}
+
+.pw-controls label {
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    font-size:.85rem;
+    font-weight:600;
+}
+
+.pw-controls select {
+    padding:8px;
+    max-width:100%;
+}
+
+.pw-scroll {
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    margin:8px 0 16px;
+}
+
+.pw-table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:.85rem;
+    white-space:nowrap;
+}
+
+.pw-table th,
+.pw-table td {
+    padding:8px 10px;
+    border-bottom:1px solid #94a3b855;
+    text-align:right;
+}
+
+.pw-table th:first-child,
+.pw-table td:first-child {
+    text-align:left;
+}
+
+.pw-note {
+    font-size:.8rem;
+    opacity:.8;
+    line-height:1.5;
+}
+
+.pw-content details {
+    padding:10px 0;
+}
+
+.pw-content details summary {
+    cursor:pointer;
+    font-weight:600;
+}
+
+@media(max-width:600px){
+    #providerWeatherIntelligence{
+        padding:10px;
+    }
+
+    .pw-controls label{
+        width:100%;
+    }
+}

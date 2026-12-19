@@ -1,0 +1,58 @@
+
+.ap-positive {
+    color:#b91c1c;
+    font-weight:700;
+}
+
+.ap-negative {
+    color:#047857;
+    font-weight:700;
+}
+
+.ap-neutral {
+    color:#64748b;
+}
+
+.ap-limited {
+    background:#fff7ed;
+}
+
+.ap-pairs {
+    display:grid;
+    grid-template-columns:90px 1fr;
+    gap:8px;
+    align-items:center;
+    margin:12px 0;
+}
+
+.ap-track {
+    height:28px;
+    background:#f1f5f9;
+    border-radius:5px;
+    overflow:hidden;
+}
+
+.ap-track span {
+    display:block;
+    height:100%;
+    border-radius:5px;
+}
+
+.ap-event {
+    border-left:4px solid #2563eb;
+    padding:12px 15px;
+    background:#eff6ff;
+    border-radius:6px;
+    margin:12px 0;
+    font-size:13px;
+    line-height:1.7;
+}
+
+.ap-windows td {
+    text-align:center;
+}
+
+.ap-windows td:first-child {
+    text-align:left;
+}
+

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forecast Scorecard | Superior Weather</title>
+<!-- One question: which forecast provider gets Superior's daily high and low
+     right most often, and by how much, from 7 days out to 1 day out.
+     Data: provider_verification.json ("verified" records, built by
+     verify_provider_forecasts.py from the 8 AM forecasts). -->
+<style>
+:root{--bg:#e9eaec;--card:#fff;--ink:#111;--mute:#5f646b;--line:#d3d5d9;--good:#15803d;--goodbg:#dcfce7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:30px;margin:4px 0 2px}
+.sub{color:var(--mute);font-size:14px}
+.card{background:var(--card);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.hero{color:#fff;background:linear-gradient(160deg,#3978b8,#78add2);border-radius:24px;padding:24px 22px;margin:14px 0;text-align:center}
+.hero .k{font-size:12px;font-weight:650;letter-spacing:1.3px;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.hero .who{font-size:40px;font-weight:300;letter-spacing:-1px;margin:4px 0}
+.hero .why{font-size:17px;line-height:1.45}
+.hero .fine{font-size:13px;color:rgba(255,255,255,.8);margin-top:10px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 10px;font-size:12px;margin-top:8px}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-start}
+.ctl .k{font-size:12px;color:var(--mute);margin-bottom:5px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;color:var(--ink)}
+.pills button.on{background:#1d6fd6;border-color:#1d6fd6;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+td:first-child,th:first-child{text-align:left;white-space:nowrap}
+td .pct{font-size:19px;font-weight:600}
+td .sm{display:block;font-size:12px;color:var(--mute)}
+td.best{background:var(--goodbg)}
+td.best .pct{color:var(--good)}
+td.none{color:var(--mute)}
+tr.total td{font-weight:600;border-top:2px solid var(--line)}
+h2{font-size:18px;margin:0 0 4px}
+.note{color:var(--mute);font-size:13px;line-height:1.5}
+.scroll{overflow-x:auto}
+#err{color:#b91c1c}
+@media(max-width:600px){h1{font-size:24px}.hero .who{font-size:32px}td .pct{font-size:16px}th,td{padding:8px 3px}}
+</style>
+<link rel="stylesheet" href="superior_navigation.css?v=1">
+</head>
+<body>
+<div class="wrap">
+  <h1>Forecast Scorecard</h1>
+  <div class="sub" id="stamp">Loading…</div>
+  <nav data-superior-navigation class="superior-nav"></nav>
+
+  <div class="hero" id="hero"><div class="k">Most reliable so far</div><div class="who">…</div></div>
+
+  <div class="card">
+    <div class="controls">
+      <div class="ctl"><div class="k">Compare</div><div class="pills" id="provPills"></div></div>
+      <div class="ctl"><div class="k">Temperature</div><div class="pills" id="paramPills"></div></div>
+      <div class="ctl"><div class="k">Counts as right if within</div><div class="pills" id="tolPills"></div></div>
+      <div class="ctl"><div class="k">Checked against</div><div class="pills" id="stationPills"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Head to head, same days only</h2>
+    <div class="note" id="h2hNote"></div>
+    <div class="scroll"><table id="h2h"></table></div>
+  </div>
+
+  <div class="card">
+    <h2>Every provider, each on its own days</h2>
+    <div class="note">Includes days the other providers lack, so it is less fair than the table above, but it uses all the data.</div>
+    <div class="scroll"><table id="all"></table></div>
+  </div>
+
+  <div class="card note" id="how">
+    <b>How this is scored.</b> Each morning at 8 AM the forecasts for the next days are saved.
+    Once a day has passed, each forecast high and low is compared with what the station measured.
+    A forecast counts as <i>right</i> if it was within the chosen number of degrees; the
+    <i>average miss</i> is how far off it was on average, either direction.
+    "Head to head" only uses days where every selected provider made a forecast for the same day
+    and the same number of days ahead, so no provider gets easier weather.
+    A provider is only called the leader once there are at least 30 head-to-head forecasts
+    (our own threshold); before that it is marked provisional.
+    <span id="since"></span>
+  </div>
+  <div id="err"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const NAMES={weather_underground:"Weather Underground",apple:"Apple Weather",nws:"National Weather Service",gfs:"GFS model",ecmwf:"ECMWF model"};
+const SHORT={weather_underground:"WU",apple:"Apple",nws:"NWS",gfs:"GFS",ecmwf:"ECMWF"};
+const LEADS=[1,2,3,4,5,6,7];
+const MIN_CALL=30;
+const state={providers:new Set(["weather_underground","apple"]),param:"both",tol:3,station:"XL163"};
+let data=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function pills(id,items,isOn,onClick){
+  $(id).innerHTML=items.map(([v,l])=>'<button type="button" data-v="'+esc(v)+'" class="'+(isOn(v)?"on":"")+'">'+esc(l)+'</button>').join("");
+  $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{onClick(b.dataset.v);draw();});
+}
+
+function rows(){
+  return data.verified.filter(r=>r.station===state.station && r.lead_days>=1 && r.lead_days<=7 &&
+    (state.param==="both"||r.parameter===(state.param==="high"?"high_f":"low_f")) &&
+    Number.isFinite(r.absolute_error));
+}
+
+function stats(list){
+  if(!list.length)return null;
+  const hits=list.filter(r=>r.absolute_error<=state.tol).length;
+  const miss=list.reduce((s,r)=>s+r.absolute_error,0)/list.length;
+  return {n:list.length,hits,rate:hits/list.length,miss};
+}
+
+function cell(s,best){
+  if(!s)return '<td class="none">—</td>';
+  return '<td class="'+(best?"best":"")+'"><span class="pct">'+Math.round(100*s.rate)+'%</span>'
+    +'<span class="sm">avg miss '+s.miss.toFixed(1)+'° · '+s.n+'</span></td>';
+}
+
+function better(a,b){ // is a better than b
+  if(!b)return true;
+  if(a.rate!==b.rate)return a.rate>b.rate;
+  return a.miss<b.miss;
+}
+
+function table(id,provs,byLead,total){
+  let h='<tr><th>Days ahead</th>'+provs.map(p=>'<th>'+esc(SHORT[p]||p)+'</th>').join("")+'</tr>';
+  const line=(label,get,cls)=>{
+    const ss=provs.map(get);
+    let bi=-1;ss.forEach((s,i)=>{if(s&&s.n>0&&(bi<0||better(s,ss[bi])))bi=i;});
+    const tie=bi>=0&&ss.filter(s=>s&&s.rate===ss[bi].rate&&s.miss===ss[bi].miss).length>1;
+    return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+label+'</td>'+ss.map((s,i)=>cell(s,i===bi&&!tie&&provs.length>1)).join("")+'</tr>';
+  };
+  for(const L of LEADS)h+=line(L===1?"1 day":L+" days",p=>byLead(p,L));
+  h+=line("All 1–7 days",p=>total(p),"total");
+  $(id).innerHTML=h;
+}
+
+function draw(){
+  pills("provPills",Object.keys(NAMES).filter(p=>data.providers.includes(p)).map(p=>[p,SHORT[p]]),
+    p=>state.providers.has(p),p=>{state.providers.has(p)?state.providers.delete(p):state.providers.add(p);if(!state.providers.size)state.providers.add(p);});
+  pills("paramPills",[["both","Highs and lows"],["high","Highs"],["low","Lows"]],v=>v===state.param,v=>state.param=v);
+  pills("tolPills",[["2","±2°"],["3","±3°"],["5","±5°"]],v=>Number(v)===state.tol,v=>state.tol=Number(v));
+  pills("stationPills",[["XL163","Superior XL163"],["KCOSUPER57","My Backyard"]],v=>v===state.station,v=>state.station=v);
+
+  const all=rows();
+  const provs=[...state.providers];
+
+  // Head to head: keep only forecasts whose day and lead every selected provider has.
+  const key=r=>r.target_date+"|"+r.lead_days+"|"+r.parameter;
+  const have=new Map();
+  for(const r of all){if(!state.providers.has(r.provider))continue;
+    if(!have.has(key(r)))have.set(key(r),new Set());have.get(key(r)).add(r.provider);}
+  const matched=all.filter(r=>state.providers.has(r.provider)&&have.get(key(r)).size===provs.length);
+  const by=(list,p,L)=>stats(list.filter(r=>r.provider===p&&(L==null||r.lead_days===L)));
+  table("h2h",provs,(p,L)=>by(matched,p,L),p=>by(matched,p,null));
+  const days=new Set(matched.map(r=>r.target_date)).size;
+  const perProv=provs.length?matched.length/provs.length:0;
+  $("h2hNote").textContent=provs.length<2
+    ?"Select at least two providers to compare them."
+    :perProv+" forecast"+(perProv===1?"":"s")+" each, on "+days+" day"+(days===1?"":"s")+". Percent = how often it was right; green = best in that row.";
+
+  const allProvs=Object.keys(NAMES).filter(p=>data.providers.includes(p));
+  table("all",allProvs,(p,L)=>by(all,p,L),p=>by(all,p,null));
+
+  // Hero: leader of the head to head, plus how often each was the closest.
+  const tot=provs.map(p=>[p,by(matched,p,null)]).filter(x=>x[1]);
+  let lead=null;for(const x of tot)if(!lead||better(x[1],lead[1]))lead=x;
+  const closest=new Map(provs.map(p=>[p,0]));let ties=0;
+  const groups=new Map();for(const r of matched){if(!groups.has(key(r)))groups.set(key(r),[]);groups.get(key(r)).push(r);}
+  for(const g of groups.values()){const m=Math.min(...g.map(r=>r.absolute_error));const w=g.filter(r=>r.absolute_error===m);
+    if(w.length>1)ties++;else closest.set(w[0].provider,closest.get(w[0].provider)+1);}
+  const hero=$("hero");
+  if(provs.length<2||!lead){
+    hero.innerHTML='<div class="k">Most reliable so far</div><div class="who">Not enough data yet</div>'
+      +'<div class="why">'+(provs.length<2?'Select at least two providers.':'No day yet has a checked forecast from every selected provider.')+'</div>';
+  }else{
+    const s=lead[1];
+    const others=tot.filter(x=>x!==lead).map(x=>esc(SHORT[x[0]])+' '+x[1].hits+' of '+x[1].n+', avg miss '+x[1].miss.toFixed(1)+'°').join(' · ');
+    const close=provs.map(p=>esc(SHORT[p])+' '+closest.get(p)).join(', ')+(ties?', ties '+ties:'');
+    hero.innerHTML='<div class="k">'+(perProv>=MIN_CALL?'Most reliable':'Leading so far')+'</div>'
+      +'<div class="who">'+esc(NAMES[lead[0]])+'</div>'
+      +'<div class="why">Right (within ±'+state.tol+'°) on '+s.hits+' of '+s.n+' forecasts, '+Math.round(100*s.rate)+'%, average miss '+s.miss.toFixed(1)+'°.'
+      +(others?'<br>'+others+'.':'')+'</div>'
+      +'<div class="fine">Closest to the actual temperature: '+close+'.</div>'
+      +(perProv<MIN_CALL?'<div class="tag">Provisional: '+perProv+' head-to-head forecasts each, '+MIN_CALL+' needed to call it</div>':'');
+  }
+}
+
+async function load(){
+  try{
+    const r=await fetch("provider_verification.json?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok)throw Error("provider_verification.json returned "+r.status);
+    data=await r.json();
+    $("stamp").textContent="Updated "+new Date(data.generated_at).toLocaleString([], {dateStyle:"medium",timeStyle:"short"})
+      +" · "+data.verified.length.toLocaleString()+" checked forecasts";
+    const first={};for(const r of data.verified){if(!first[r.provider]||r.target_date<first[r.provider])first[r.provider]=r.target_date;}
+    $("since").textContent=" First checked day per provider: "+Object.entries(first).map(([p,d])=>(SHORT[p]||p)+" "+d).join(", ")+".";
+    draw();
+  }catch(e){$("err").textContent="Could not load the scorecard data: "+e.message;}
+}
+load();
+})();
+</script>
+<script src="superior_navigation.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+
+.aviation-ai {
+    margin:16px 0;
+    border:1px solid #bfdbfe;
+    border-radius:10px;
+    background:#fff;
+    color:#172b44;
+    overflow:hidden;
+}
+
+.aviation-ai > summary {
+    cursor:pointer;
+    padding:15px 18px;
+    font-size:16px;
+    font-weight:700;
+    background:#eff6ff;
+    color:#1e40af;
+}
+
+.aai-body {
+    padding:18px;
+}
+
+.aai-description {
+    font-size:13px;
+    color:#64748b;
+    line-height:1.7;
+    margin:0 0 14px;
+}
+
+.aai-presets {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:12px 0;
+}
+
+.aai-presets button {
+    background:#f8fafc;
+    border:1px solid #cbd5e1;
+    color:#334155;
+    padding:8px 12px;
+    border-radius:6px;
+    font-size:12px;
+    cursor:pointer;
+}
+
+.aai-presets button:hover {
+    background:#eaf1ff;
+    border-color:#93c5fd;
+}
+
+.aai-label {
+    display:block;
+    font-weight:600;
+    font-size:13px;
+    margin:14px 0 6px;
+}
+
+.aai-question,
+.aai-prompt {
+    display:block;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:7px;
+    font-family:inherit;
+    font-size:14px;
+    line-height:1.6;
+    resize:vertical;
+    color:#172b44;
+    background:#fff;
+}
+
+.aai-question {
+    min-height:95px;
+}
+
+.aai-prompt {
+    min-height:260px;
+    font-family:monospace;
+    font-size:12px;
+    background:#f8fafc;
+}
+
+.aai-actions {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:12px 0;
+}
+
+.aai-actions button,
+.aai-actions a {
+    border:1px solid #2563eb;
+    border-radius:6px;
+    background:#2563eb;
+    color:white;
+    padding:10px 15px;
+    font-size:13px;
+    text-decoration:none;
+    cursor:pointer;
+}
+
+.aai-actions .aai-secondary {
+    background:white;
+    color:#2563eb;
+}
+
+.aai-status {
+    min-height:22px;
+    color:#047857;
+    font-size:13px;
+}
+
+.aai-preview {
+    margin-top:14px;
+}
+
+.aai-preview summary {
+    cursor:pointer;
+    color:#475569;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
