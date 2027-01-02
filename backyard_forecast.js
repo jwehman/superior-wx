@@ -49,6 +49,246 @@
         return finite(value) ? value : null;
     }
 
+
+    function windColor(speed) {
+
+        if (!finite(speed)) return "#ffffff";
+        if (speed >= 60) return "#e9a8ff";
+        if (speed >= 50) return "#ff8585";
+        if (speed >= 40) return "#ffb36b";
+        if (speed >= 30) return "#ffe16b";
+        if (speed >= 20) return "#a5e7ff";
+
+        return "#ffffff";
+    }
+
+    function windCategory(speed) {
+
+        if (!finite(speed)) return "";
+        if (speed >= 60) return "Severe gusts";
+        if (speed >= 50) return "Very strong winds";
+        if (speed >= 40) return "Strong winds";
+        if (speed >= 30) return "Windy";
+        if (speed >= 20) return "Breezy";
+
+        return "Light winds";
+    }
+
+    function windIcon(color = "#e0f2fe") {
+
+        return `
+            <svg class="wx-wind-icon"
+                 viewBox="0 0 50 50"
+                 role="img"
+                 aria-label="Wind">
+
+                <g fill="none"
+                   stroke="${color}"
+                   stroke-width="3.4"
+                   stroke-linecap="round">
+
+                    <path d="M5 14H33
+                             C46 14 46 2 36 5"/>
+
+                    <path d="M3 25H41
+                             C50 25 50 38 39 36"/>
+
+                    <path d="M9 36H23
+                             C33 36 33 48 24 45"/>
+
+                </g>
+            </svg>`;
+    }
+
+    let windForecast = [];
+
+    function windDuration(value) {
+
+        const m = String(value || "").match(
+            /^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/
+        );
+
+        if (!m) return 0;
+
+        return (
+            Number(m[1] || 0)*86400 +
+            Number(m[2] || 0)*3600 +
+            Number(m[3] || 0)*60 +
+            Number(m[4] || 0)
+        )*1000;
+    }
+
+    function windIntervals(forecast, key) {
+
+        const series = forecast.grid?.series?.[key];
+
+        if (!series?.values) return [];
+
+        const unit = String(series.unit || "");
+
+        let factor;
+
+        if (key === "windDirection") {
+
+            if (!unit.includes("degree")) return [];
+
+            factor = 1;
+
+        } else if (unit.endsWith(":km_h-1")) {
+
+            factor = 0.621371192;
+
+        } else if (unit.endsWith(":m_s-1")) {
+
+            factor = 2.23693629;
+
+        } else {
+
+            return [];
+        }
+
+        return series.values.map(p => {
+
+            const [start,duration] =
+                String(p.validTime || "").split("/");
+
+            const a = Date.parse(start);
+            const b = a + windDuration(duration);
+
+            return {
+                start: a,
+                end: b,
+                value: finite(p.value)
+                    ? p.value*factor
+                    : null
+            };
+
+        }).filter(p =>
+            finite(p.start) &&
+            finite(p.end) &&
+            p.end > p.start &&
+            finite(p.value)
+        );
+    }
+
+    function windAt(intervals, time) {
+
+        return intervals.find(p =>
+            time >= p.start && time < p.end
+        )?.value ?? null;
+    }
+
+    function compass(degrees) {
+
+        if (!finite(degrees)) return "";
+
+        const directions = [
+            "N","NNE","NE","ENE",
+            "E","ESE","SE","SSE",
+            "S","SSW","SW","WSW",
+            "W","WNW","NW","NNW"
+        ];
+
+        return directions[
+            Math.round(((degrees%360+360)%360)/22.5)%16
+        ];
+    }
+
+    function buildWindForecast(forecast, hourly) {
+
+        const speeds = windIntervals(forecast,"windSpeed");
+        const gusts = windIntervals(forecast,"windGust");
+        const directions = windIntervals(forecast,"windDirection");
+
+        return hourly.map(p => {
+
+            const time = Date.parse(p.startTime);
+
+            return {
+                time,
+                speed: windAt(speeds,time),
+                gust: windAt(gusts,time),
+                direction: compass(
+                    windAt(directions,time)
+                ) || p.windDirection || ""
+            };
+
+        });
+    }
+
+    function hourlyWind(period) {
+
+        // NWS hours carry their own wind; Weather Underground's is looked up.
+        if (period?.wind) return period.wind;
+
+        return windForecast.find(w =>
+            w.time === Date.parse(period.startTime)
+        ) || {};
+    }
+
+    function dailyGust(day) {
+        return finite(day.gust) ? day.gust : null;
+    }
+
+    function windBadge(period) {
+
+        const w = hourlyWind(period);
+
+        const speed = finite(w.speed)
+            ? Math.round(w.speed) + " mph"
+            : period.windSpeed || "—";
+
+        return `
+            <div class="wx-hour-wind">
+
+                <div>
+                    ${esc(w.direction || period.windDirection || "")}
+                    ${esc(speed)}
+                </div>
+
+                ${finite(w.gust) ? `
+                    <div class="wx-gust"
+                         style="color:${windColor(w.gust)}">
+                        G ${Math.round(w.gust)}
+                    </div>
+                ` : ""}
+
+            </div>`;
+    }
+
+    function currentWindPanel(period) {
+
+        const w = hourlyWind(period);
+
+        return `
+            <div class="wx-hero-wind">
+
+                ${icon(period)}
+
+                <div>
+
+                    <div class="wx-hero-wind-title">
+                        Weather Underground Wind Forecast
+                    </div>
+
+                    <div class="wx-hero-wind-speed">
+                        ${esc(w.direction || period.windDirection || "")}
+                        ${finite(w.speed)
+                            ? Math.round(w.speed) + " mph"
+                            : esc(period.windSpeed || "—")}
+                    </div>
+
+                    ${finite(w.gust) ? `
+                        <div style="color:${windColor(w.gust)}">
+                            Gusts ${Math.round(w.gust)} mph
+                            · ${windCategory(w.gust)}
+                        </div>
+                    ` : ""}
+
+                </div>
+            </div>`;
+    }
+
     function icon(period) {
 
         const description =
@@ -133,6 +373,23 @@
             body = cloud;
         }
 
+
+        const w = hourlyWind(period);
+
+        const windy =
+            /wind|breez|blowing dust/.test(description) ||
+            (finite(w.gust) && w.gust >= 30);
+
+        if (windy) {
+
+            if (!/snow|rain|shower|thunder/.test(description)) {
+
+                return windIcon(windColor(w.gust));
+
+            }
+
+        }
+
         return `
             <svg class="wx-icon"
                  viewBox="0 0 50 50"
@@ -158,9 +415,7 @@
                         <div class="wx-hour-temp">
                             ${temperature(p.temperature)}
                         </div>
-                        <div class="wx-source">
-                            ${esc(p.windSpeed || "")}
-                        </div>
+                        ${windBadge(p)}
                     </div>
                 `).join("")}
             </div>`;
@@ -259,7 +514,7 @@
         try {
 
             const response = await fetch(
-                "operational_forecast.json?t=" + Date.now(),
+                "wu_outlook.json?t=" + Date.now(),
                 {cache:"no-store"}
             );
 
@@ -270,19 +525,29 @@
 
             const now = Date.now();
 
-            const daily = (f.daily?.periods || [])
-                .filter(p => Date.parse(p.endTime) > now);
+            const daily = f.days || [];
 
             const hourly = (f.hourly?.periods || [])
                 .filter(p => Date.parse(p.endTime) > now);
 
             if (!hourly.length || !daily.length)
-                throw new Error("Forecast has expired");
+                throw new Error("Weather Underground forecast unavailable");
+
+            if (now - Date.parse(f.generated_at) > 3 * 3600000)
+                throw new Error("Weather Underground forecast is stale");
+
+            windForecast = hourly.map(p => ({
+                time: Date.parse(p.startTime),
+                speed: p.windSpeedMph,
+                gust: p.windGustMph,
+                direction: p.windDirection
+            }));
 
             const current = hourly[0];
 
             // Actual backyard Tempest observations.
             let observation = null;
+            let backyardHistory = [];
 
             try {
 
@@ -295,6 +560,10 @@
 
                     const backyard = await obsResponse.json();
                     observation = backyard.current || null;
+                    backyardHistory = [
+                        ...(backyard.history_7d || []),
+                        ...(backyard.history_24h || [])
+                    ];
                 }
 
             } catch (error) {
@@ -341,7 +610,7 @@
                 ? "Tempest · KCOSUPER57 · " +
                     observedTime + " MT · " +
                     Math.round(observationAge) + " min ago"
-                : "NWS current-hour forecast · " +
+                : "Weather Underground current-hour forecast · " +
                     "Tempest unavailable or stale";
 
             const feelsLike = observed
@@ -353,7 +622,111 @@
                 : null;
 
 
-            const days = makeDays(daily,hourly);
+
+            let wxYesterdayReading = null;
+
+            if (observed) {
+                const localParts = epoch => {
+                    const parts = new Intl.DateTimeFormat("en-CA", {
+                        timeZone: TZ,
+                        year: "numeric",
+                        month: "2-digit",
+                        day: "2-digit",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        hourCycle: "h23"
+                    }).formatToParts(new Date(epoch * 1000));
+
+                    return Object.fromEntries(
+                        parts.map(p => [p.type, p.value])
+                    );
+                };
+
+                const currentParts = localParts(observation.epoch);
+
+                const priorDate = new Date(Date.UTC(
+                    Number(currentParts.year),
+                    Number(currentParts.month) - 1,
+                    Number(currentParts.day) - 1
+                )).toISOString().slice(0, 10);
+
+                const targetMinute =
+                    Number(currentParts.hour) * 60 +
+                    Number(currentParts.minute);
+
+                let bestDifference = Infinity;
+
+                for (const reading of backyardHistory) {
+                    if (!finite(reading.epoch) ||
+                        !finite(reading.temperature)) continue;
+
+                    const parts = localParts(reading.epoch);
+
+                    const date =
+                        `${parts.year}-${parts.month}-${parts.day}`;
+
+                    if (date !== priorDate) continue;
+
+                    const minute =
+                        Number(parts.hour) * 60 + Number(parts.minute);
+
+                    const difference = Math.abs(minute - targetMinute);
+
+                    if (difference <= 10 &&
+                        difference < bestDifference) {
+                        wxYesterdayReading = reading;
+                        bestDifference = difference;
+                    }
+                }
+            }
+
+            const yesterdayChange = wxYesterdayReading
+                ? Math.round(
+                    displayedTemperature - wxYesterdayReading.temperature
+                  )
+                : null;
+
+            const yesterdayLabel = yesterdayChange === null
+                ? ""
+                : yesterdayChange === 0
+                    ? "Same temperature as yesterday"
+                    : `${Math.abs(yesterdayChange)}°F ` +
+                      (yesterdayChange > 0 ? "warmer" : "cooler") +
+                      " than yesterday";
+
+            const yesterdayTime = wxYesterdayReading
+                ? new Date(wxYesterdayReading.epoch * 1000)
+                    .toLocaleTimeString("en-US", {
+                        timeZone: TZ,
+                        hour: "numeric",
+                        minute: "2-digit"
+                    })
+                : "";
+
+            const nwsDetailsOpen = Boolean(
+                document.getElementById("wxNWSHourlyDetails")?.open
+            );
+
+            const days = daily.slice(0,7).map(d => ({
+                date: d.date + "T12:00:00Z",
+                high: d.high,
+                low: d.low,
+                pop: d.pop,
+                condition: {
+                    shortForecast: d.condition || "Cloudy",
+                    isDaytime: true
+                },
+                hours: hourly.filter(
+                    p => localDate(p.startTime) ===
+                         localDate(d.date + "T12:00:00Z")
+                ),
+                day: {
+                    name: "Weather Underground daily forecast",
+                    detailedForecast: d.narrative
+                },
+                night: null,
+                gust: null
+            }));
 
             const today = days[0];
 
@@ -381,7 +754,47 @@
                     `${key}: ${value.status}`
                 );
 
-            const alerts = (f.alerts?.items || [])
+            let nws = null;
+
+            try {
+                const response = await fetch(
+                    "operational_forecast.json?t=" + Date.now(),
+                    {cache:"no-store"}
+                );
+                if (response.ok) nws = await response.json();
+            } catch (_) {}
+
+            // Weather Underground supplies about one day of hours here. Use the
+            // NWS hours for any day where they cover more of it.
+            const nwsHours = nws &&
+                now - Date.parse(nws.generated_at) <= 3 * 3600000
+                ? (nws.hourly?.periods || [])
+                    .filter(p => Date.parse(p.endTime) > now)
+                : [];
+
+            const nwsWind = nwsHours.length
+                ? buildWindForecast(nws, nwsHours) : [];
+
+            const nwsByDay = {};
+
+            nwsHours.forEach((p,i) => {
+                (nwsByDay[localDate(p.startTime)] ||= [])
+                    .push({...p, wind: nwsWind[i]});
+            });
+
+            days.forEach(d => {
+
+                const other = nwsByDay[localDate(d.date)] || [];
+
+                d.hoursSource = "Weather Underground";
+
+                if (other.length > d.hours.length + 1) {
+                    d.hours = other;
+                    d.hoursSource = "National Weather Service";
+                }
+            });
+
+            const alerts = (nws?.alerts?.items || [])
                 .filter(a =>
                     Date.parse(a.ends || a.expires) > now
                 );
@@ -398,13 +811,32 @@
                         ${temperature(displayedTemperature)}
                     </div>
 
+                    <div style="margin:5px 0 12px; line-height:1.7;">
+                        ${finite(feelsLike) ? `
+                            <div style="font-size:1rem; opacity:.95;">
+                                Feels like ${temperature(feelsLike)}F
+                            </div>
+                        ` : ""}
+
+                        ${yesterdayLabel ? `
+                            <div style="font-size:.95rem; opacity:.95;"
+                                 title="Tempest observation yesterday at ${esc(yesterdayTime)} MT">
+                                ${yesterdayChange > 0 ? "↑" :
+                                  yesterdayChange < 0 ? "↓" : "↔"}
+                                ${esc(yesterdayLabel)}
+                            </div>
+                        ` : ""}
+                    </div>
+
                     <div class="wx-current-condition">
                         ${esc(current.shortForecast)}
                     </div>
 
                     <div class="wx-source">
-                        Weather condition from NWS
+                        Weather condition from Weather Underground
                     </div>
+
+                    ${currentWindPanel(current)}
 
                     <div class="wx-high-low">
                         H:${temperature(today.high)}
@@ -417,7 +849,7 @@
                     </div>
 
                     <div class="wx-source">
-                        NWS forecast:
+                        Weather Underground forecast:
                         ${temperature(current.temperature)}F
                         ${observed
                             ? " · Difference: " +
@@ -430,14 +862,7 @@
                             : ""}
                     </div>
 
-                    ${finite(feelsLike) &&
-                      Math.abs(feelsLike -
-                               displayedTemperature) >= 1
-                        ? `<div class="wx-source">
-                               Feels like
-                               ${temperature(feelsLike)}F
-                           </div>`
-                        : ""}
+
 
 
                 </div>
@@ -463,7 +888,7 @@
                 <div class="wx-panel">
 
                     <div class="wx-panel-title">
-                        Next 24 hours
+                        Next 24 hours · Weather Underground
                     </div>
 
                     ${renderHourly(hourly.slice(0,24))}
@@ -473,7 +898,7 @@
                 <div class="wx-panel">
 
                     <div class="wx-panel-title">
-                        Seven-day forecast · Tap a day for details
+                        Seven-day forecast · Weather Underground · Tap a day for details
                     </div>
 
                     ${days.map((d,i) => {
@@ -505,6 +930,14 @@
                                       localDate(now)
                                       ? "Today"
                                       : dayLabel(d.date)}
+
+                                    ${finite(dailyGust(d)) ? `
+                                        <span class="wx-day-gust"
+                                              style="color:${windColor(dailyGust(d))}">
+                                            G ${Math.round(dailyGust(d))} mph
+                                        </span>
+                                    ` : ""}
+
                                 </div>
 
                                 ${icon(d.condition)}
@@ -534,7 +967,8 @@
                                  id="wxDay${i}" hidden>
 
                                 ${d.hours.length
-                                    ? renderHourly(d.hours)
+                                    ? `<div class="wx-hours-source">Hourly forecast: ${esc(d.hoursSource)}</div>` +
+                                      renderHourly(d.hours)
                                     : "Hourly forecast unavailable."}
 
                                 ${[d.day,d.night]
@@ -553,7 +987,9 @@
 
                 </div>
 
-                <div id="wxForecastCharts"></div>
+                <div id="wxExtended"></div>
+                
+                <div id="wxExtended"></div>
 
                 <div class="wx-metric-grid">
 
@@ -582,7 +1018,7 @@
                                   ) + " mph"
                                 : "") + " · Tempest"
                             : (current.windDirection || "") +
-                              " · NWS forecast"
+                              " · Weather Underground forecast"
                     )}
 
                     ${metric(
@@ -599,7 +1035,7 @@
                         observed &&
                         finite(observation.humidity)
                             ? "Tempest observation"
-                            : "NWS hourly forecast"
+                            : "Weather Underground hourly forecast"
                     )}
 
                     ${metric(
@@ -626,36 +1062,32 @@
                         observed &&
                         finite(observation.dew_point)
                             ? "Tempest observation"
-                            : "NWS hourly forecast"
+                            : "Weather Underground hourly forecast"
                     )}
 
                 </div>
 
                 <div class="wx-footer">
 
-                    Forecast provided by the National Weather Service.
-                    Grid ${esc(f.location.grid_id)}
-                    ${esc(f.location.grid_x)},
-                    ${esc(f.location.grid_y)}.
+                    Forecast provided by The Weather Company
+                    / Weather Underground.
                     <br>
-
                     Retrieved:
                     ${esc(new Date(f.generated_at)
                         .toLocaleString("en-US",{timeZone:TZ}))}
                     Mountain Time.
                     <br>
-
+                    Official alerts from
                     <a href="https://www.weather.gov/bou/"
-                       target="_blank"
-                       rel="noopener">
-                        NWS Boulder
-                    </a>
-
+                       target="_blank" rel="noopener">NWS Boulder</a>.
                 </div>
             `;
 
-            if (window.renderForecastCharts) {
-                window.renderForecastCharts(f, hourly);
+
+            if (window.renderExtendedForecast && nws) {
+                const nwsHourly = (nws.hourly?.periods || [])
+                    .filter(p => Date.parse(p.endTime) > now);
+                window.renderExtendedForecast(nws, nwsHourly);
             }
 
             root.querySelectorAll("[data-day]").forEach(row => {

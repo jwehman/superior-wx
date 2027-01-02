@@ -56,6 +56,80 @@ window.renderForecastCharts = function(forecast, hourly) {
         .filter(p => finite(p.x));
 
 
+
+    function windPoints(key) {
+
+        const series = forecast.grid?.series?.[key];
+
+        if (!series?.values?.length) return [];
+
+        const unit = String(series.unit || "");
+
+        const factor = unit.endsWith(":km_h-1")
+            ? 0.621371192
+            : unit.endsWith(":m_s-1")
+                ? 2.23693629
+                : null;
+
+        if (factor === null) return [];
+
+        const intervals = series.values
+            .map(p => {
+
+                const [start,duration] =
+                    String(p.validTime || "").split("/");
+
+                const a = Date.parse(start);
+                const hours = durationHours(duration);
+
+                return {
+                    start: a,
+                    end: a + (hours || 0)*3600000,
+                    value: p.value
+                };
+
+            })
+            .filter(p =>
+                finite(p.start) &&
+                finite(p.end) &&
+                p.end > p.start &&
+                finite(p.value) &&
+                p.value >= 0
+            );
+
+        return hourly.map(p => {
+
+            const time = Date.parse(p.startTime);
+
+            const interval = intervals.find(i =>
+                time >= i.start && time < i.end
+            );
+
+            return {
+                x: time,
+                y: interval
+                    ? Math.round(interval.value*factor)
+                    : null
+            };
+
+        }).filter(p =>
+            finite(p.x) &&
+            finite(p.y)
+        );
+    }
+
+    const windSpeeds = windPoints("windSpeed");
+    const windGusts = windPoints("windGust");
+
+    const windMax = Math.max(
+        30,
+        Math.ceil(Math.max(
+            0,
+            ...windSpeeds.map(p => p.y),
+            ...windGusts.map(p => p.y)
+        )/10)*10
+    );
+
     const chartModels = [];
 
     function lineChart(
@@ -421,6 +495,27 @@ window.renderForecastCharts = function(forecast, hourly) {
             "%",
             0,
             100,
+            true
+        ) +
+
+
+        lineChart(
+            "Seven-day sustained wind outlook",
+            windSpeeds,
+            "#a5f3d0",
+            " mph",
+            0,
+            windMax,
+            true
+        ) +
+
+        lineChart(
+            "Seven-day wind gust outlook",
+            windGusts,
+            "#ffb36b",
+            " mph",
+            0,
+            windMax,
             true
         ) +
 

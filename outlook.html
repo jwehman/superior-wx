@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Superior Weather Outlook</title>
+<link rel="stylesheet" href="site.css?v=10">
+<link rel="stylesheet" href="backyard_forecast.css?v=12">
+<link rel="stylesheet" href="backyard_extended.css?v=2">
+<link rel="stylesheet" href="weather_ai.css?v=10">
+
+<style>
+
+.outlook-intro {
+    margin:18px 0;
+    color:var(--mute);
+    font-size:14px;
+}
+
+.outlook-intro a {
+    color:var(--blue);
+}
+
+#wxForecast {
+    margin-top:16px;
+    width:100%;
+    min-width:0;
+}
+
+#weatherAI {
+    margin:16px 0;
+    width:100%;
+}
+
+.outlook-header {
+    margin-bottom:12px;
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="site" aria-label="Pages"></nav>
+
+    <header class="head">
+
+        <div>
+            <h1>Weather Outlook</h1>
+            <div class="sub">
+                Superior, Colorado · America/Denver
+            </div>
+        </div>
+
+        <button id="outlookRefresh" type="button">
+            Refresh
+        </button>
+
+    </header>
+
+    <section id="wxForecast">
+        Loading forecast...
+    </section>
+
+    <script src="backyard_forecast_charts.js?v=4"></script>
+    <script src="backyard_extended.js?v=4"></script>
+    <script src="backyard_forecast.js?v=12"></script>
+
+
+
+    
+
+    <details id="weatherAI" data-dashboard="outlook">
+    </details>
+
+    <script src="weather_ai.js?v=10"></script>
+    <p class="note">
+        Forecasts are predictions, not observations.
+        Extended-range uncertainty increases with lead time.
+    </p>
+
+</div>
+
+<script>
+document.getElementById("outlookRefresh")
+    .addEventListener("click",async function(){
+
+        this.disabled=true;
+
+        try {
+            if(window.loadBackyardForecast){
+                await window.loadBackyardForecast();
+            }
+        }finally{
+            this.disabled=false;
+        }
+
+    });
+</script>
+
+<script src="site_nav.js?v=10"></script>
+
+
+<script>
+(() => {
+    const anchor = document.getElementById("wxForecast");
+    if (!anchor) return;
+
+    const panel = document.createElement("section");
+    panel.id = "xcel-comparison-panel";
+    panel.style.cssText =
+        "margin:20px 0;padding:18px;border-radius:16px;" +
+        "background:rgba(30,55,85,.10);";
+
+    panel.innerHTML = `
+        <h2 style="margin:0 0 6px">Foothills Weather Comparison</h2>
+        <p style="margin:0 0 12px;opacity:.8">
+            Live observations from two Xcel Energy stations
+        </p>
+        <div class="xcel-content">Loading station observations…</div>
+        <p style="font-size:.8rem;margin-bottom:0">
+            <a href="https://synopticdata.com/"
+               target="_blank" rel="noopener">
+                Weather observations aggregated by Synoptic Data
+            </a>
+        </p>
+    `;
+
+    anchor.insertAdjacentElement("afterend", panel);
+    const content = panel.querySelector(".xcel-content");
+
+    const metrics = [
+        ["temperature", "Temperature", "°F"],
+        ["wind_speed", "Wind speed", " mph"],
+        ["wind_direction", "Wind direction", ""],
+        ["wind_gust", "Wind gust", " mph"],
+        ["humidity", "Humidity", "%"],
+        ["dew_point", "Dew point", "°F"]
+    ];
+
+    const cardinal = degrees => [
+        "N","NNE","NE","ENE","E","ESE","SE","SSE",
+        "S","SSW","SW","WSW","W","WNW","NW","NNW"
+    ][Math.round(degrees / 22.5) % 16];
+
+    function addCell(row, tag, text) {
+        const cell = document.createElement(tag);
+        cell.textContent = text;
+        cell.style.cssText =
+            "padding:9px 8px;text-align:left;" +
+            "border-bottom:1px solid rgba(128,128,128,.25);";
+        row.appendChild(cell);
+        return cell;
+    }
+
+    function display(item, key, unit) {
+        if (!item || !Number.isFinite(item.value)) return "—";
+
+        const date = new Date(item.timestamp);
+        if (!Number.isFinite(date.getTime())) return "—";
+
+        const age = (Date.now() - date.getTime()) / 60000;
+        if (age > 30 || age < -5) return "Stale";
+
+        if (key === "wind_direction")
+            return cardinal(item.value) + " " +
+                Math.round(item.value) + "°";
+
+        return item.value.toFixed(1) + unit;
+    }
+
+    async function refresh() {
+        try {
+            const response = await fetch(
+                "xcel_comparison.json?t=" + Date.now(),
+                {cache:"no-store"}
+            );
+            if (!response.ok) throw new Error("Unavailable");
+
+            const data = await response.json();
+            const stations = data.stations || {};
+            const ids = ["XL163", "XL021"];
+
+            const wrapper = document.createElement("div");
+            wrapper.style.overflowX = "auto";
+
+            const table = document.createElement("table");
+            table.style.cssText = "width:100%;border-collapse:collapse";
+            const head = table.insertRow();
+
+            addCell(head, "th", "Measurement");
+            addCell(head, "th", "Superior · XL163");
+            addCell(head, "th", "Eldorado Springs · XL021");
+
+            for (const [key, label, unit] of metrics) {
+                const row = table.insertRow();
+                addCell(row, "td", label);
+
+                for (const id of ids) {
+                    const item = stations[id]?.measurements?.[key];
+                    const cell = addCell(
+                        row, "td", display(item, key, unit)
+                    );
+                    if (item?.timestamp)
+                        cell.title = item.timestamp;
+                }
+            }
+
+            const times = table.insertRow();
+            addCell(times, "td", "Temperature observed");
+
+            for (const id of ids) {
+                const stamp = stations[id]?.measurements?.temperature?.timestamp;
+                const date = stamp ? new Date(stamp) : null;
+                const label = date && Number.isFinite(date.getTime())
+                    ? date.toLocaleString("en-US", {
+                        timeZone:"America/Denver",
+                        month:"short", day:"numeric",
+                        hour:"numeric", minute:"2-digit"
+                      }) + " MT"
+                    : "Unavailable";
+                addCell(times, "td", label);
+            }
+
+            wrapper.appendChild(table);
+            content.replaceChildren(wrapper);
+        } catch (_) {
+            content.textContent =
+                "Station comparison is temporarily unavailable.";
+        }
+    }
+
+    refresh();
+    setInterval(refresh, 600000);
+})();
+</script>
+
+</body>
+</html>

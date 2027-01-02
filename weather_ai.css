@@ -94,3 +94,27 @@
         flex: 1;
     }
 }
+
+
+/* AI dashboard enhancements */
+
+.wx-ai {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.wx-ai button {
+    white-space: normal;
+    min-height: 38px;
+}
+
+.wx-ai[open] summary {
+    margin-bottom: 12px;
+}
+
+.wx-ai summary:focus-visible,
+.wx-ai button:focus-visible,
+.wx-ai textarea:focus-visible {
+    outline: 2px solid #67e8f9;
+    outline-offset: 3px;
+}
